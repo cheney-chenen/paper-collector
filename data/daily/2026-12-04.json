@@ -1,0 +1,555 @@
+{
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T01:20:42.088488+00:00",
+  "candidate_count": 180,
+  "selected_count": 12,
+  "papers": [
+    {
+      "paper_id": "2612.03651v1",
+      "title": "AutoCache: Agentic Search for LLM Prefix Cache Compression",
+      "abstract": "Storing and reusing computed states allows LLM serving systems to avoid redundant prefill computation for shared prefixes, reducing time to first token. As context lengths and the number of reusable prefixes grow, however, limited cache capacity forces evictions and expensive recomputation, making storage efficiency critical. This challenge is further complicated by modern hybrid architectures that maintain recurrent and sliding-window states in addition to KV caches, requiring compression strategies that account for model architecture, workload characteristics, and reconstruction cost. We present AutoCache, an agent-driven framework that automatically discovers compression and reconstruction programs for prefix caches. Given a model, dataset, and accuracy target, AutoCache explores a large combinatorial space of compression techniques to compose effective cache-compression recipes, refine existing methods, and discover data- and model-architecture-specific compression opportunities. On the RULER benchmark with 32K context, AutoCache achieves 291.1x KV-cache compression on Qwen3.5-9B, compared with 16.0x for the strongest evaluated baseline. It does so by composing factorization, quantization, entropy coding, and protection of high-saliency cache entries in ways that would be difficult to design manually. More importantly, AutoCache can seamlessly extend compression beyond KV caches to recurrent states in hybrid models. By discovering and exploiting a previously unexploited low-rank structure in these recurrent states, AutoCache achieves 222.6x compression of the total cache memory footprint. These results demonstrate the potential of automatically discovering compression algorithms that are tailored to the model architecture and workload, therefore enabling substantially more storage-efficient prefix caching for LLM serving.",
+      "authors": [
+        "Chi-Chih Chang",
+        "Chien-Yu Lin",
+        "Yahya Emara",
+        "Ziang Song",
+        "Zihao Lin",
+        "Xilai Dai",
+        "Xuan Kelvin Zou",
+        "Kai-Chiang Wu",
+        "Carole-Jean Wu",
+        "Yang Song",
+        "Qifan Wang",
+        "Ziheng Jiang",
+        "Mohamed S. Abdelfattah"
+      ],
+      "published": "2026-12-02T11:32:12Z",
+      "updated": "2026-12-02T11:32:12Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.03651v1",
+      "abs_url": "http://arxiv.org/abs/2612.03651v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.36,
+        "efficiency": 0.99
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 99.0,
+        "quality": 90,
+        "novelty": 85.7,
+        "practical": 68,
+        "credibility": 35
+      },
+      "confidence": 67,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 84.5,
+      "score_reasons": [
+        "命中主题：推理系统、压缩与高效推理",
+        "优势：匹配 99、质量 90"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.04034v1",
+      "title": "Sequential Stopping Rules for LLM Reasoning",
+      "abstract": "Long-context reasoning in large language models (LLMs) is sequential evidence accumulation: each added sample, token, or step contributes information, and when computation is costly, deciding when to stop is a statistical problem. Existing heuristics (fixed budgets, confidence thresholds, entropy-based early exit) lack formal guarantees. We develop a framework grounded in classical sequential analysis, testing whether accumulated evidence has positive drift, with Type I error controlled at any data-dependent stopping time via Ville's inequality. We study two test supermartingales: a Beta-mixture e-process, with an $O(\\sqrt{n \\log n})$ boundary, and a Robbins-stitched betting e-process, attaining the law-of-the-iterated-logarithm rate $O(\\sqrt{n \\log \\log n})$. Both give exact finite-sample control; the latter is rate-optimal (not constant-optimal), the lower bound imported from Wald (1945), Farrell (1964), and Lai (1976). We instantiate two settings: self-consistency certification (an i.i.d. $\\pm 1$ vote process) and a cross-context content-sensitivity certificate for PaTH attention (a per-input certificate is precluded by within-context dependence and left open). Simulations of the actual constructions confirm validity; the cross-context PaTH certificate controls Type I with power 0.994; and on 60 GSM8K problems the method certifies 59/60, including one incorrect plurality, since self-consistency certifies the mode, not correctness. The finite-sample efficiency gap is small and sign-varying, favoring the simpler Beta-mixture.",
+      "authors": [
+        "Terence D. Agbeyegbe",
+        "Toneukarin G. Agbeyegbe"
+      ],
+      "published": "2026-12-02T15:42:20Z",
+      "updated": "2026-12-02T15:42:20Z",
+      "categories": [
+        "stat.ME",
+        "cs.CL",
+        "cs.LG",
+        "stat.ML"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.04034v1",
+      "abs_url": "http://arxiv.org/abs/2612.04034v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "reasoning": 0.81
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 81.0,
+        "quality": 42,
+        "novelty": 80.1,
+        "practical": 27,
+        "credibility": 35
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 60.1,
+      "score_reasons": [
+        "命中主题：推理时扩展",
+        "优势：匹配 81、新颖 80"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.03656v1",
+      "title": "MedInstructBench: Vision-Audio-Language Benchmark Towards Procedural Step Segmentation and Captioning in Medical Instructional Videos",
+      "abstract": "Medical instructional videos are one of the main ways to learn health-related procedures. Yet, understanding them requires more than recognizing what is shown: a procedure unfolds as a sequence of steps that may be demonstrated on screen, spoken in narration, or shown as on-screen text, each at a precise moment in time. Existing medical video benchmarks focus on answer localization or vision-only captioning, and lack both a precise, modality-aware definition of a procedural step and training data at scale. To bridge this gap, we present MedInstructBench, a vision-audio-language benchmark for dense procedural video captioning. We define an explicit omni-modal step protocol, covering atomic instructions, a step's onset at its first appearance in any modality, and strict temporal continuity. Under this protocol, we build a test set of 1,974 question-clip pairs from 737 videos through a human-anchored pipeline, in which up to three human annotations per clip are fused with automatic boundary signals by an LLM, checked by an LLM judge and verified by human annotators. We further build a training corpus of 10.4K question-clip pairs, named MedInstruct10K. To provide a robust evaluation for our benchmark, we define a comprehensive framework with evaluation metrics measuring temporal grounding, annotation granularity and captioning quality of the models. We evaluate baseline models based on the Qwen2.5-Omni family, leveraging our corpus for supervised fine-tuning followed by GRPO with temporal, semantic, and granularity rewards. Comparative experiments show the importance of a holistic evaluation of the models' generated outputs, and that state-of-the-art open-source omni LLMs are outperformed by our fine-tuned ones.",
+      "authors": [
+        "Zihao Chen",
+        "Frédéric Li",
+        "Falco Lentzsch",
+        "Miho Ohsaki",
+        "Marcin Grzegorzek",
+        "Kimiaki Shirahama"
+      ],
+      "published": "2026-12-02T11:33:29Z",
+      "updated": "2026-12-02T11:33:29Z",
+      "categories": [
+        "cs.CV",
+        "cs.CL",
+        "cs.LG",
+        "cs.MM"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.03656v1",
+      "abs_url": "http://arxiv.org/abs/2612.03656v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.36
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 36.0,
+        "quality": 99,
+        "novelty": 85.7,
+        "practical": 18,
+        "credibility": 35
+      },
+      "confidence": 75,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 58.4,
+      "score_reasons": [
+        "命中主题：微调与对齐",
+        "优势：质量 99、新颖 86"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.04338v1",
+      "title": "SpatialDarwin: Harness Evolution for Spatial Reasoning",
+      "abstract": "Spatial reasoning remains challenging for frontier vision-language models (VLMs). Recent hand-designed harnesses substantially improve spatial reasoning, suggesting that much of the gap is procedural, not perceptual: the model often sees the right evidence but combines it wrongly. We study whether autonomous harness evolution, which has improved other reasoning-heavy tasks, can close this gap, and what it discovers when it does. In SpatialDarwin, a VLM coding agent evolves the spatial reasoning harness around a frozen policy under three conditions: prompt-alone, prompt-and-tools, and prompt + tools + code. Evolution improves held-out performance in every condition. Across independent runs, the harnesses converge on well-known multi-view procedures and evolved tools echo classical vision, including SIFT matching and optical flow. Starting from a minimal seed harness, our evolved harnesses approach the strongest expert-designed harness on MMSI-Bench (69.3% mean over three runs vs 70.6%) while using more than 12x fewer inference tokens per question. Because it reflects the structure of the problem rather than quirks of a benchmark or model, it transfers zero-shot to five unseen benchmarks and five unseen policies. Project page: [https://spatialdarwin.github.io](https://spatialdarwin.github.io)",
+      "authors": [
+        "Shwetha Ram",
+        "Fabian Caba Heilbron",
+        "Pankaj Nathani"
+      ],
+      "published": "2026-12-02T18:55:16Z",
+      "updated": "2026-12-02T18:55:16Z",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.04338v1",
+      "abs_url": "http://arxiv.org/abs/2612.04338v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "reasoning": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 55,
+        "novelty": 83.9,
+        "practical": 32,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 58.0,
+      "score_reasons": [
+        "命中主题：推理时扩展",
+        "优势：新颖 84、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.04294v1",
+      "title": "Cadence: Regulating the Speculation Externality in LLM Serving",
+      "abstract": "Speculative decoding (SD) speeds up LLM inference: a small model drafts several tokens, which the target model verifies in one pass. Speculating for mean throughput hides a cost: every request in a batch waits through the same decode step, so one request's draft tokens can lengthen the step for all, while only requests whose draft tokens are accepted are repaid. We call this shared cost the speculation externality: the step's latency beyond one autoregressive (AR) step, which generates one token per request. Acceptance varies across requests and over time, and requests with too few accepted draft tokens regress, running slower than under AR decoding. In one step with 112 requests, SGLang's default SD (SGL-SD) raises throughput 13% over AR decoding while 26% of requests regress. We introduce Cadence, a per-step controller that caps each request's delay, the time it loses compared with AR steps. Every step generates at least one token per request, so the most a step can add to any request's delay is its latency beyond one AR step, known before drafting. The caps therefore reduce to one allowed step latency, set by the request closest to its cap. Within this limit, an all-or-none floor makes every speculative step verify each request's first draft token whenever there is headroom for one per request. Cadence then fills the rest of each possible step within this limit with the draft tokens expected to add the most utility, using one offline acceptance curve, the same for every request, and runs the one that an operator's utility scores highest. On Qwen3-32B under high load (33.8 requests/s on average), Cadence raises throughput 1.30x over AR decoding and 1.26x over SGL-SD while cutting the regression rate, the share of requests that regress, from SGL-SD's 31.4% to 0.53%.",
+      "authors": [
+        "Swapnil Gandhi",
+        "Christos Kozyrakis"
+      ],
+      "published": "2026-12-02T18:31:39Z",
+      "updated": "2026-12-02T18:31:39Z",
+      "categories": [
+        "cs.DC",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.04294v1",
+      "abs_url": "http://arxiv.org/abs/2612.04294v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.54
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 54.0,
+        "quality": 54,
+        "novelty": 82.4,
+        "practical": 68,
+        "credibility": 35
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 58.0,
+      "score_reasons": [
+        "命中主题：推理系统",
+        "优势：新颖 82、实用 68"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.04139v1",
+      "title": "Retrieval, not pretraining: Zo-1 sets the state of the art in single-cell perturbation prediction",
+      "abstract": "We present a single-cell perturbation-response model that is state of the art on every task we can test: unseen perturbations, cross-context transfer and zero-shot cell lines, genetic and chemical, against every method with released code or weights. It uses no pretraining corpus: its accuracy comes from a 0.52M-parameter operator fitted in closed form in six seconds on a CPU. On unseen single-gene perturbations it leads 14 of 16 benchmark columns, by two- to fivefold on the metric that removes the predict-the-mean degeneracy. On cross-context genetic transfer it wins 86 of 92 paired comparisons against a released foundation model; on held-out Tahoe-100M drug-dose conditions, 32 of 42 against that model's few-shot arm; and on zero-shot cell lines, it beats its zero-shot arm on all five held-out lines (0.756 vs. 0.597 Pearson $Δ$). The method is retrieval and rescaling: a kernel weights measured responses to related perturbations, and a reduced-rank operator carries them into the query context. A recentred flow adds cell-level shape without moving the mean, and a decoder produces counts, changing only the kernel switches tasks. A reliability head lets the model decline queries: answering only the half it ranks most reliable raises mean Pearson $Δ$ from 0.503 to 0.732. We release the model publicly for anyone to use, with code at https://github.com/Zo-Labs/zo-1.",
+      "authors": [
+        "Danai Brilli",
+        "Maria Georgila"
+      ],
+      "published": "2026-12-02T16:42:28Z",
+      "updated": "2026-12-02T16:42:28Z",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.04139v1",
+      "abs_url": "http://arxiv.org/abs/2612.04139v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "pretraining": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 51,
+        "novelty": 89.3,
+        "practical": 18,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 56.3,
+      "score_reasons": [
+        "命中主题：预训练与优化",
+        "优势：新颖 89、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.03679v1",
+      "title": "LEAN: Lightweight Evidence Extraction for Advanced Context Compression through Goal-aligned Training",
+      "abstract": "Effective context compression for Retrieval-Augmented Generation (RAG) requires a careful balance among three competing objectives: preserving evidence for accurate answer generation, achieving substantial context reduction, and minimizing latency introduced by the compression process. However, existing approaches struggle to harmonize these aspects, relying either on heuristic supervision or on large language models (LLMs), which fail to serve sufficient compression and incur considerable latency overhead. In this paper, we introduce LEAN, a lightweight, goal-aligned context compression framework that optimizes this triad of objectives through a tailored reward design and document-level inference. LEAN undergoes supervised warm-up to establish an evidence-aware policy and achieves a favorable balance through goal-aligned reinforcement learning, which employs answer quality and compression rate as a unified feedback signal. Empirical evaluations across various setups show that LEAN consistently achieves competitive RAG performance with high compression rates and extremely low compression latency compared to major baselines. Notably, these benefits become more evident as retrieval depth increases, as it discards a large portion of irrelevant content while maintaining essential cues. Furthermore, evidence-level analyses demonstrate LEAN's capacity to discriminate between supporting evidence and misleading distractors in noise-intensive environments. Our code and model are available at https://github.com/dltmddbs100/LEAN.",
+      "authors": [
+        "Seungyoon Lee",
+        "Seongtae Hong",
+        "Sungbin Han",
+        "Jungseob Lee",
+        "Chanjun Park",
+        "Heuiseok Lim"
+      ],
+      "published": "2026-12-02T11:51:15Z",
+      "updated": "2026-12-02T11:51:15Z",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.03679v1",
+      "abs_url": "http://arxiv.org/abs/2612.03679v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "efficiency": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 43,
+        "novelty": 87.1,
+        "practical": 36,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 55.8,
+      "score_reasons": [
+        "命中主题：压缩与高效推理",
+        "优势：新颖 87、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.03956v1",
+      "title": "RLVR Makes Old Answers More Common on MATH-Perturb but Not on New Problems",
+      "abstract": "Reinforcement learning with verifiable rewards (RLVR) improves the mathematical reasoning of language models, but may not remove all errors equally. This paper studies one error: giving the answer of a well-known original problem (the old answer) after a modification has changed the correct answer. On MATH-Perturb, which has two modified versions of each of 279 hard MATH problems, we compare six public pairs of a base model and an RLVR model trained from it. The RLVR ratio of an answer is the number of times the RLVR model gives the answer divided by the number of times the base model gives it. On MATH-Perturb, the old answer has an RLVR ratio of 1.21 (95% CI 1.07-1.35). The RLVR ratio of the most common other wrong answer is 0.84. The RLVR ratio of the answer to the other modified version, which no model can have seen in pretraining, is 0.98. Our own RLVR training of Qwen2.5-1.5B reproduces the rise of the old answer, also without training problems that resemble MATH-Perturb problems; training with a random reward does not. On 260 newly written problems, the old answer has an RLVR ratio of 0.68, compared with 1.21 on MATH-Perturb. Because the new problems also differ from MATH in source and style, the cause of this difference is not identified. Tests of RLVR on modified problems should therefore compare the old answer with other wrong answers and include newly written problems. We release the 260 problems and the programs that compute their answers.",
+      "authors": [
+        "Mao Li"
+      ],
+      "published": "2026-12-02T14:55:53Z",
+      "updated": "2026-12-02T14:55:53Z",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.03956v1",
+      "abs_url": "http://arxiv.org/abs/2612.03956v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "pretraining": 0.18,
+        "post-training": 0.63,
+        "reasoning": 0.18
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 54,
+        "novelty": 83.6,
+        "practical": 18,
+        "credibility": 28
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 55.5,
+      "score_reasons": [
+        "命中主题：预训练与优化、微调与对齐、推理时扩展",
+        "优势：新颖 84、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.03838v1",
+      "title": "MiniMesh: Breaking Interconnect, DVFS, and Routing Walls for Distributed LLM Inference on Commodity Apple Silicon Clusters",
+      "abstract": "Serving dense (27.48 GiB 8-bit 27B) and sparse Mixture-of-Experts (19.03 GiB 4-bit 35B-A3B) models interactively across 7x16 GiB Apple M4 Mac minis exposes three hardware and software walls that break datacenter parallelism: (1) a dual-speed Thunderbolt 4 (TB4) cliff, where macOS L3 forwarding collapses 11.01 Gbps 1-hop links 25.9x-59.1x to 424-186 Mbps -- slower than Gigabit Ethernet (915 Mbps); (2) an M4 two-stage GPU DVFS collapse after 6-7 ms of pipeline idleness (1,577 to 799 MHz at 7 ms in 100 ms telemetry; 2.26x-2.67x Stage-1, 5.39x at 850 ms), causing naive tensor parallelism to regress below pipeline parallelism (2.03 tok/s); and (3) an MoE prefill-to-decode routing shift, where prefill Top-16 experts capture only 28.6% $\\pm$ 4.5% of decode dispatches per prompt (12.5% pooled across 40 public prompts) while Expert Parallelism inflates decode wire traffic 91.8x. We present MiniMesh, a distributed MLX runtime co-designed around these walls via a 100% 1-hop 1 Draft + (TP=2 x PP=3) dual-fabric ring, Single-Pass Snapshot Rollback (SSR) for $(K+1)$ speculative verification (0.15-0.64 ms/round zero-weight-read commit), and decode-only GPU keep-warm with conservative UMA admission control. Across 10 trials on 7 M4 nodes (orig-64), MiniMesh reaches 9.35 $\\pm$ 0.11 tok/s on 27B q8 (2.64x over 5-trial stock mlx.distributed TB4; 41.6% lower GPU energy/tok than non-speculative TP under keep-warm) and 23.63 $\\pm$ 0.24 tok/s on 35B-A3B (1.55x over unprofiled PP=7; 13.96x over EP=7) where stock mlx_lm fails disk admission. Across 40 public prompts (Pub40-128), MiniMesh averages 11.61 $\\pm$ 3.41 tok/s on q8 (3.38x vs. PP=7) and 22.31 $\\pm$ 5.66 tok/s on 35B-A3B (1.39x vs. unprofiled PP=7; 27.30 tok/s / 1.71x on HumanEval), preserving 100% within-topology bitwise parity and matched 7/10 HumanEval pass rates across PP=7 and TPxPP.",
+      "authors": [
+        "YinChing Zhao",
+        "YangKuang Ou",
+        "Kenny Gao",
+        "Yuanjie Wu"
+      ],
+      "published": "2026-12-02T13:42:19Z",
+      "updated": "2026-12-02T13:42:19Z",
+      "categories": [
+        "cs.DC",
+        "cs.AR",
+        "cs.PF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.03838v1",
+      "abs_url": "http://arxiv.org/abs/2612.03838v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "pretraining": 0.18,
+        "serving": 0.45
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 45.0,
+        "quality": 54,
+        "novelty": 90.5,
+        "practical": 50,
+        "credibility": 35
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 54.0,
+      "score_reasons": [
+        "命中主题：预训练与优化、推理系统",
+        "优势：新颖 90、质量 54"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.04106v1",
+      "title": "Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning",
+      "abstract": "Job-person matching is a core component of recruitment platforms. Large language models (LLMs) judge semantics better, yet deploying them here is difficult: online pipelines bound latency and concurrency, API and self-hosted inference costs scale with volume, and long chain-of-thought (CoT) tightens both. We study two scenarios and a low-cost path: resume screening must return a verdict in one minute, replacing a per-call external API with a self-hosted model; ad-invitation ranking must consume all JD-resume pairs in about ten minutes, so any slowdown misses the window. They leave one feasible region: a single small model with no-CoT inference. We build on Qwen3-4B and organize JD dimension extraction, dimension-level matching, and overall matching into a capability ladder, with independent samples and one distillation pipeline for two-stage training: an SFT cold start followed by GSPO-based reinforcement learning (RL). On stratified evaluation sets (4,388/3,587/4,093), SFT (E9) raises the exact-match rate of both structured tasks from 23.0/14.2 to 72.4/59.8, and RL4 further to 88.4/64.1; overall matching stays near 0.64. Dimension extraction exceeds Qwen3.7-Max and DeepSeek-V4-Pro, dimension-level matching trails them by 3.6-7.8 pp yet beats Qwen3.7-Plus and DeepSeek-V4-Flash, and overall matching trades wins and losses with all four. RL gains shrink with reward verifiability: largest on extraction; on noisy semantic judgment, SFT must come first, with RL as conditional refinement. Online experiments yield two re-ranking rules: the LLM re-ranking increment concentrates in a pCVR band, where in-band weighting helps, with limited cross-band gain; after rollout by job family, HR positive feedback rises in soft-semantic families and falls in hard-skill families, canceling out globally. LLM intervention in re-ranking should thus be opened by band and job family, not at full volume.",
+      "authors": [
+        "Fuyuan Zhang",
+        "Xiaodong Zhong",
+        "Huabi Liang",
+        "Ping Lu",
+        "Guirong Xu",
+        "Hengyuan Cao",
+        "Hui Zhang",
+        "Haidong Wang",
+        "Xiaohua Luo"
+      ],
+      "published": "2026-12-02T16:24:56Z",
+      "updated": "2026-12-02T16:24:56Z",
+      "categories": [
+        "cs.CL",
+        "cs.IR",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.04106v1",
+      "abs_url": "http://arxiv.org/abs/2612.04106v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.45,
+        "efficiency": 0.18
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 45.0,
+        "quality": 51,
+        "novelty": 89.1,
+        "practical": 36,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 51.5,
+      "score_reasons": [
+        "命中主题：微调与对齐、压缩与高效推理",
+        "优势：新颖 89、质量 51"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.03803v1",
+      "title": "STEM: Active Abductive Reasoning for Long-Horizon Sparse State Evolution via Spatio-Temporal Episodic Memory",
+      "abstract": "Long-horizon sparse state evolution reasoning seeks to explain how environments, infrastructure, and biological states evolve from sparse, asynchronous observations. Unlike dense video understanding, this setting provides fragmented snapshots separated by long temporal gaps and acquired under varying conditions, requiring models to distinguish genuine state evolution from observation-induced pseudo-change. Existing Video-LLMs, long-context VLMs, and retrieval-based memory systems remain limited because they assume temporal continuity, accumulate context indiscriminately, or retrieve evidence using generic semantic similarity. We propose Spatio-Temporal Episodic Memory (STEM), a training-free active abductive reasoning framework that separates evidence acquisition from report generation using uncertainty-triggered memory access, scale-decoupled spatio-temporal memory nodes, anchor-constrained retrieval, physics-aware gating, and retroactive consolidation. We further introduce Historical Abductive Spatio-Temporal Evolution (HASTE), a trajectory-level benchmark spanning remote sensing and longitudinal medical imaging, in which models must retrieve, validate, and integrate historical evidence into grounded evolution reports. Across three open-weight and two closed-API backbones and representative long-context, retrieval, graph-memory, and agentic-memory baselines, STEM improves temporal grounding, semantic alignment, key-event coverage, and logical coherence while generally reducing severe hallucinations and Inference Peak VRAM on open-weight backbones.",
+      "authors": [
+        "Han Wu",
+        "Hongyu Chen",
+        "Hongyan Zhang"
+      ],
+      "published": "2026-12-02T13:16:21Z",
+      "updated": "2026-12-02T13:16:21Z",
+      "categories": [
+        "cs.AI",
+        "cs.CV"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.03803v1",
+      "abs_url": "http://arxiv.org/abs/2612.03803v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.18,
+        "reasoning": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 40,
+        "novelty": 86.7,
+        "practical": 27,
+        "credibility": 35
+      },
+      "confidence": 51,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 54.0,
+      "score_reasons": [
+        "命中主题：微调与对齐、推理时扩展",
+        "优势：新颖 87、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.03867v1",
+      "title": "EGAL: Evidence-Grounded Multi-Agent Adversarial Learning at Inference Time for Research Ideation",
+      "abstract": "Large language models have shown promise in automating research ideation, yet their quality is fundamentally constrained by the frozen parametric knowledge encoded during pre-training. We introduce EGAL (Evidence-Grounded Adversarial Learning), an inference-time multi-agent framework that addresses this limitation by grounding every adversarial optimisation step in dynamically retrieved external evidence. An Optimizer agent converts identified weaknesses into targeted literature queries within the same inference call, injecting retrieved contrasting papers into each subsequent revision step. A Dual-Criterion Discriminator enforces convergence only when the revised idea both improves over the previous iteration and demonstrably addresses the retrieved evidence, preventing surface-quality plateaus from masking unresolved evidence gaps. Across 1,000 papers spanning five scientific domains and nine open-weight language models (7B-685B parameters), EGAL improves feasibility by 22-31% over a parametric adversarial baseline. Over the same baseline, the Evidence Engagement Rate rises from 21% to 68% and the share of ideas free of direct contradiction by the retrieved evidence from 71% to 91%, indicating that the refined ideas explicitly engage the retrieved literature rather than only improving surface fluency.",
+      "authors": [
+        "Riasad Alvi",
+        "Md. Ahashan Habib",
+        "Md. Faiyaz Abdullah Sayeedi"
+      ],
+      "published": "2026-12-02T13:59:22Z",
+      "updated": "2026-12-02T13:59:22Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.03867v1",
+      "abs_url": "http://arxiv.org/abs/2612.03867v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "pretraining": 0.36
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 36.0,
+        "quality": 63,
+        "novelty": 89.1,
+        "practical": 18,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 49.5,
+      "score_reasons": [
+        "命中主题：预训练与优化",
+        "优势：新颖 89、质量 63"
+      ],
+      "summary_zh": null
+    }
+  ]
+}
