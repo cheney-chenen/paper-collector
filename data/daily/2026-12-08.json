@@ -1,0 +1,581 @@
+{
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T11:08:29.106562+00:00",
+  "candidate_count": 180,
+  "selected_count": 12,
+  "papers": [
+    {
+      "paper_id": "2612.11575v1",
+      "title": "SamePath: Full-Stack Deterministic LLM Inference Across GPU Generations and Vendors",
+      "abstract": "LLM inference is deterministic when the same model checkpoint, prompt, and seed always yield bit-identical tokens and log-probabilities across runs. This property underpins stable on-policy reinforcement learning, reproducible evaluation, and verifiable serving. In practice, however, non-determinism arises across every layer of the serving stack: scheduling, speculative decoding, and parallelism in the runtime; kernels and compilers; and the instruction sets and tensor cores of the hardware. As a result, existing determinism easily breaks whenever runtime features, model families, GPU generations, or hardware vendors change. What does it take to make determinism full-stack, agnostic to both runtime and hardware? We present SamePath, the first serving system to achieve bit-identical determinism for BF16 checkpoints across NVIDIA and AMD GPUs. SamePath enforces one invariant at every layer of the serving stack, where each output value is computed by the same arithmetic operations in the same order, regardless of how its request is batched, scheduled, or parallelized. Its three tiers, Family, Cross, and XV, trust progressively fewer hardware operations and so reach farther: Hopper and Blackwell, four NVIDIA generations, and NVIDIA with AMD. Across eight GPU types and four models, SamePath retains 60-81% of default non-deterministic throughput within a GPU family and up to 55% across vendors, outperforming SGLang's same-GPU deterministic mode by up to 2.6x (Family) and 2.0x (XV). Code will be released at https://github.com/Afterglow231/SamePath .",
+      "authors": [
+        "Yifei Wang",
+        "Jianxing Qin",
+        "Hancheng Ye",
+        "Qinsi Wang",
+        "Tingjun Chen",
+        "Hai \"Helen\" Li",
+        "Danyang Zhuo",
+        "Yiran Chen"
+      ],
+      "published": "2026-12-07T17:53:07Z",
+      "updated": "2026-12-07T17:53:07Z",
+      "categories": [
+        "cs.DC",
+        "cs.OS"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.11575v1",
+      "abs_url": "http://arxiv.org/abs/2612.11575v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.99
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 99.0,
+        "quality": 51,
+        "novelty": 87.0,
+        "practical": 59,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 73.5,
+      "score_reasons": [
+        "命中主题：推理系统",
+        "优势：匹配 99、新颖 87"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.11315v1",
+      "title": "Post-training LLMs could have parameter updates with power-law decayed spectra under Hadamard division",
+      "abstract": "Large language models (LLMs) have demonstrated strong performance across diverse tasks. A typical training process of LLMs includes pre-training and post-training, where full fine-tuning parameters in pre-trained LLMs during post-training incurs substantial computational costs. To reduce the costs, parameter-efficient fine-tuning methods such as low-rank adaptation represents parameter updates with low-rank matrices. However, whether this representation captures the structure of parameter updates observed in post-trained LLMs remains underexplored. By examining 138,884 modules across 42 pairs of pre-trained and post-trained LLMs, here we show that the parameter updates are of high rank and that Hadamard division between parameter update and elementwise power of pre-trained parameters possesses power-law decayed spectra with decay exponents larger than 3, implying that it has low numerical rank. Built on this finding, we introduce HaFT, which formulates parameter updates as Hadamard product between the power of pre-trained parameters and learnable low-rank matrices. On several benchmarks, HaFT matches or exceeds the performance of full fine-tuning while reducing peak GPU memory usage by 67.13%-79.95%. Under memory-constrained settings, HaFT achieves training throughput up to 46.14x higher than full fine-tuning. This work helps build a more sustainable and energy-efficient post-training process for LLMs by optimizing the performance-cost trade-off.",
+      "authors": [
+        "Qiushi Huang",
+        "Yu Zhang",
+        "Yang Chen",
+        "Shuhao Chen",
+        "Haonan Hu",
+        "Yunhao Gou",
+        "Bo Wu",
+        "Tom Ko",
+        "Yuhua Qian",
+        "Lilian Tang",
+        "Qiang Yang"
+      ],
+      "published": "2026-12-07T15:34:04Z",
+      "updated": "2026-12-07T15:34:04Z",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.11315v1",
+      "abs_url": "http://arxiv.org/abs/2612.11315v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "pretraining": 0.18,
+        "post-training": 0.81,
+        "serving": 0.18,
+        "efficiency": 0.18
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 81.0,
+        "quality": 63,
+        "novelty": 85.7,
+        "practical": 77,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 71.7,
+      "score_reasons": [
+        "命中主题：预训练与优化、微调与对齐、推理系统、压缩与高效推理",
+        "优势：新颖 86、匹配 81"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.11533v1",
+      "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+      "abstract": "Looped Transformers achieve strong performance with compact parameter sizes by repeatedly applying a shared stack of Transformer blocks across recurrent depths. However, this recurrence incurs higher decoding latency than standard Transformer models of comparable parameter size. Speculative decoding can mitigate this bottleneck by using a fast draft model whose outputs are verified in parallel by the target LLM, but mismatches between draft predictions and the full-depth target can shorten the accepted prefix and limit speedups. In this paper, we introduce LoopMax, a new speculative decoding framework designed specifically for looped Transformers. Our core idea is to reuse the target model's pretrained weights and final-loop prefix KV cache to draft multiple tokens in parallel at shallow depth. We also introduce speculative verification across recurrent depths in looped transformers, which allows the drafter to propose several blocks for a single full-depth verification pass and substantially increases the mean acceptance length. Across three looped transformers and seven benchmarks, LoopMax accelerates auto-regressive decoding by 9.9x on average, achieving 1.9x the speedup of DFlash and 2.8x that of LoopSpec. Its mean acceptance length exceeds 16 tokens, 2.8x and 3.5x those of DFlash and LoopSpec, respectively.",
+      "authors": [
+        "Haiquan Lu",
+        "Zigeng Chen",
+        "Xinchao Wang"
+      ],
+      "published": "2026-12-07T17:23:36Z",
+      "updated": "2026-12-07T17:23:36Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.11533v1",
+      "abs_url": "http://arxiv.org/abs/2612.11533v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.81
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 81.0,
+        "quality": 72,
+        "novelty": 76.7,
+        "practical": 50,
+        "credibility": 35
+      },
+      "confidence": 51,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 69.8,
+      "score_reasons": [
+        "命中主题：推理系统",
+        "优势：匹配 81、新颖 77"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.11568v1",
+      "title": "What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction",
+      "abstract": "AI assistants often produce on-topic responses packed with content outside a user's immediate attention, forcing users to sift for what matters. This attention misalignment creates substantial communication friction and collaborative cost. To study this problem, we formulate the User Attention Prediction task and construct a 40,375-turn real-world benchmark, testing whether models can anticipate user focus against the explicit focus in each follow-up reply. This focus falls before the end of the reply in nearly half of all turns, concentrating interaction friction while new post-focus content sees under 1% proactive uptake. Controlled multi-turn experiments further show that limiting per-turn reception degrades task success and can collapse collaboration, whereas front-loading precisely predicted focus without altering reply text cuts dialogue turns and restores completion. Yet current methods struggle to predict user focus accurately. All evaluated LLMs score below 46% in top-1 hit rate on such mid-response turns, where accuracy does not reliably scale with general capability. User profiling, long-term memory, and personal agent frameworks likewise yield limited gains. Supervised fine-tuning captures partial signal, yet introduces position shortcuts and catastrophic forgetting. Together, these findings show that anticipating what matters to users right now remains a key challenge for attention-aligned interactive AI.",
+      "authors": [
+        "Yang Liu",
+        "Bo Wang",
+        "Enxi Wang",
+        "Luozhijie Jin",
+        "Yuqian Yao",
+        "Yikai Zhang",
+        "Xiaojie Li",
+        "Jianhan Liao",
+        "Yuchen Ni",
+        "Fengye Yuan",
+        "Xinchi Chen",
+        "Yining Zheng",
+        "Xipeng Qiu"
+      ],
+      "published": "2026-12-07T17:49:32Z",
+      "updated": "2026-12-07T17:49:32Z",
+      "categories": [
+        "cs.AI",
+        "cs.HC"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.11568v1",
+      "abs_url": "http://arxiv.org/abs/2612.11568v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.81
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 81.0,
+        "quality": 69,
+        "novelty": 87.2,
+        "practical": 36,
+        "credibility": 35
+      },
+      "confidence": 59,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 69.2,
+      "score_reasons": [
+        "命中主题：微调与对齐",
+        "优势：新颖 87、匹配 81"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.11251v1",
+      "title": "Cross-Token Linear Adapter Modules for Efficient Text-to-Image Finetuning of Diffusion Transformers",
+      "abstract": "Text-to-Image generation has evolved from GAN-based approaches to diffusion models, with Diffusion Transformers (DiTs) emerging as efficient alternatives to U-Net architectures. Despite their promise, parameter and computation efficient adaptation methods for DiTs remain underexplored, with LoRA-based adapters trailing full finetuning in our experiments. We address these limitations by introducing Cross-Token Linear Adapter Modules (CLAM), a plug-and-play framework compatible with any DiT backbone that enables efficient finetuning while preserving image quality. Building on principles from Linear Attention, CLAM adds a cross-token memory updated with the Gated Delta Rule, where each write corrects the memory by its own prediction error. We further propose Progressive Correction Guidance (PCG), which applies the same error correction across depth by reading the noise estimate of each late block through the model's fixed output head, adding no parameters. With it, CLAM at 12 sampling steps outperforms full finetuning at 20 steps in FID on all five datasets, a 40% reduction in denoising steps. Across five datasets, with three training runs each, CLAM achieves the best FID and CLIP Score against nine parameter-efficient baselines and full finetuning while training only 0.77% of the backbone's parameters, validating its efficacy for efficient DiT adaptation.",
+      "authors": [
+        "Aryan Das",
+        "Rini Smita Thakur",
+        "Vinod K. Kurmi",
+        "Vinay Kumar Verma"
+      ],
+      "published": "2026-12-07T15:04:55Z",
+      "updated": "2026-12-07T15:04:55Z",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.11251v1",
+      "abs_url": "http://arxiv.org/abs/2612.11251v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 74,
+        "novelty": 84.7,
+        "practical": 45,
+        "credibility": 35
+      },
+      "confidence": 67,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 64.5,
+      "score_reasons": [
+        "命中主题：微调与对齐",
+        "优势：新颖 85、质量 74"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.11651v1",
+      "title": "SindhiLLM: Continued Pretraining, Supervised Fine-Tuning, and Vocabulary Compatibility in Adapting TinyLlama to Sindhi",
+      "abstract": "SindhiLLM adapts TinyLlama-1.1B to Sindhi through continued pretraining, or CPT, on text from 3.91 million rows and supervised fine-tuning, or SFT, on 155,136 instructions. Both used low-rank adaptation and a rebuilt 42,681-entry vocabulary. From pretrained TinyLlama to SFT, classifiers fitted to frozen representations improved from 0.8605 to 0.9298 macro F1 for news and from 0.7066 to 0.7988 for sentiment, mostly by CPT. The natural language inference probe remained below baseline. Under prompting, the SFT checkpoint scored 0.1455 macro F1 for news and zero for sentiment and inference. Factual question answering reached 0.2406 token F1 with zero exact matches. Translation and transliteration reached 7.61 and 8.09 chrF++. Source overlap limits interpretation of news perplexity, sentiment and factual answers. HellaSwag normalized accuracy fell from 60.7% to 28.9% after CPT. The tokenizer's role in this decline remains unresolved. On 200 Sindhi documents, Original averaged 5.20 tokens per word and Rebuilt 1.22. Rebuilt preserved one original ID. Evaluated without model training, the equally large Append-only vocabulary preserved all 32,000 original IDs and used 13.6% fewer tokens than Original on average across 300 Sindhi excerpts.",
+      "authors": [
+        "Mubashir Ali Jamali",
+        "Danish Mahdi"
+      ],
+      "published": "2026-12-07T18:40:21Z",
+      "updated": "2026-12-07T18:40:21Z",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.11651v1",
+      "abs_url": "http://arxiv.org/abs/2612.11651v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "pretraining": 0.63,
+        "post-training": 0.63,
+        "efficiency": 0.18
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 72,
+        "novelty": 89.8,
+        "practical": 18,
+        "credibility": 35
+      },
+      "confidence": 51,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 61.9,
+      "score_reasons": [
+        "命中主题：预训练与优化、微调与对齐、压缩与高效推理",
+        "优势：新颖 90、质量 72"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.11374v1",
+      "title": "Estimating the Energy of LLM Inference Services on Unmeasured GPUs",
+      "abstract": "The energy consumption of a self-hosted large language model (LLM) service depends on its GPU and its load: when requests arrive sporadically, the idle power of the GPU, not the work per request, sets its overall energy consumption. Estimating it today requires measuring every candidate GPU at that load. We present WattGPU+, which predicts the mean power draw, inter-token latency (ITL), and serving capacity of LLM inference on unseen GPUs from public specifications. Analytical adjustments carry the predictions to any request rate, batch size, and prompt and output length, and a service estimator turns them into energy and emissions estimates of a service, in line with ITU-T L.1801, and into an efficiency ranking of GPUs. On 60 LLMs and 8 GPUs, it predicts the mean power of unseen GPUs with a 15.4% median error and their ITL with 7.9%. On semi-synthetic services that replay a week of production request rates from Azure, with reference energy from measured tests, WattGPU+ estimates the weekly energy with an 11.0% median error, about three times lower than any baseline. For GPU selection under ITL limits, it picks the most energy-efficient GPU in 78% of the cases, on par with the best analytical baseline, exceeding the limit in 0.5% of the time against 5.7%.",
+      "authors": [
+        "Mauricio Fadel Argerich",
+        "Jonathan Fürst",
+        "Marta Patiño-Martínez"
+      ],
+      "published": "2026-12-07T16:08:41Z",
+      "updated": "2026-12-07T16:08:41Z",
+      "categories": [
+        "cs.DC"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.11374v1",
+      "abs_url": "http://arxiv.org/abs/2612.11374v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 63,
+        "novelty": 80.3,
+        "practical": 54,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 61.8,
+      "score_reasons": [
+        "命中主题：推理系统",
+        "优势：新颖 80、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.11230v1",
+      "title": "SandWeaver: A Workload-aware Sandbox Service for Post-training Coding Agents",
+      "abstract": "Post-training coding agents using reinforcement learning with verifiable rewards (RLVR) relies on CPU sandboxes to execute agent commands and verify solutions. At scale, provisioning these sandboxes is critical to training efficiency: insufficient CPU and memory capacity stalls expensive GPU-based model execution, while overprovisioning wastes resources. Existing sandbox systems rely on manual configuration or general-purpose resource management that does not account for the dynamic demands of RLVR workloads. We characterize RLVR coding workloads and identify a key scheduling opportunity: each rollout alternates between LLM inference and latency-sensitive interactive commands, followed by resource-intensive verification tasks that can be executed independently and deferred until their rewards are needed for training. We present SandWeaver, a workload-aware sandbox service that exploits this distinction by decoupling interactive execution from verification, prioritizing latency-sensitive commands, and dynamically adapting sandbox resource allocation and CPU capacity to rollout demand. On live asynchronous SWE-bench Pro rollouts, SandWeaver improves end-to-end throughput per dollar by 34\\% over AgentEnv and 78\\% over Kubernetes with Vertical Pod Scaling (VPA).",
+      "authors": [
+        "Xiaozhe Yao",
+        "Saurav Banka",
+        "Richard Windesheim",
+        "Cedric Renggli",
+        "Shivaram Venkataraman",
+        "Ana Klimovic"
+      ],
+      "published": "2026-12-07T14:54:33Z",
+      "updated": "2026-12-07T14:54:33Z",
+      "categories": [
+        "cs.DC"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.11230v1",
+      "abs_url": "http://arxiv.org/abs/2612.11230v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.81,
+        "serving": 0.36
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 81.0,
+        "quality": 30,
+        "novelty": 88.7,
+        "practical": 54,
+        "credibility": 35
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 61.1,
+      "score_reasons": [
+        "命中主题：微调与对齐、推理系统",
+        "优势：新颖 89、匹配 81"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.11363v1",
+      "title": "Successful Trajectories Are Not Enough: Understanding Model-Dependent RL in Compositional Reasoning",
+      "abstract": "Reinforcement learning with verifiable rewards (RLVR) has substantially advanced language model reasoning, yet identifying base models with greater RL potential remains challenging. Our controlled experiments on AlgeScope, an abstract-algebra benchmark with controllable compositional complexity, reveal that conventional pre-RL indicators do not consistently predict models' RL responsiveness. Despite lower initial performance and solution coverage, Mistral-Small-24B gains 28.57 percentage points through RL, outperforming Qwen2.5-32B and Qwen3-30B-A3B, which gain only 3.40 and 2.13 points. We find that the availability of successful trajectories does not guarantee their stable consolidation through RL and identify coordination quality as an important yet overlooked factor. Weaker RL responders often lack clearly defined structural dependencies between subproblems, and such coordination ambiguity can hinder the reinforcement of successful trajectories. We use structural supervision to enforce a more explicit and consistent reasoning structure in the Qwen models, improving pre-RL OOD performance and reducing structural errors. Nevertheless, these improvements do not translate into substantial subsequent RL gains. Similar limitations in Qwen2.5-Instruct further suggest that coordination-related RL learnability may be difficult to improve through post-training alone. Our code is available at https://github.com/minebetter/AlgeScope",
+      "authors": [
+        "Han Song",
+        "Zhilin Wang",
+        "Xinshuai Guo",
+        "Zhiting Zhou",
+        "Zhiyang Liang",
+        "Yafu Li",
+        "Shunkai Zhang",
+        "Dolly Deng",
+        "Rongyuan Lin",
+        "Bo Li",
+        "Junjie Wu",
+        "Suncong Zheng",
+        "Songtao Lu",
+        "Yu Cheng"
+      ],
+      "published": "2026-12-07T16:03:58Z",
+      "updated": "2026-12-07T16:03:58Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.11363v1",
+      "abs_url": "http://arxiv.org/abs/2612.11363v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.36,
+        "reasoning": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 69,
+        "novelty": 86.2,
+        "practical": 18,
+        "credibility": 35
+      },
+      "confidence": 59,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 60.6,
+      "score_reasons": [
+        "命中主题：微调与对齐、推理时扩展",
+        "优势：新颖 86、质量 69"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.11196v1",
+      "title": "SALT: Fail-Fast Session Admission for Prefix-Cached LLM Serving under Overload",
+      "abstract": "Supercomputing centers and GPU clusters now operate LLM inference services for thousands of users, and agentic applications send them long, multi-turn sessions. Prefix caching makes these sessions cheap but forces a node's GPU memory to hold both the running requests and the cache that accelerates them. This coupling makes a serving node metastable: a short overload can collapse vLLM, leaving cache hits and goodput at zero long after the load subsides. Capping the active sessions prevents the collapse, but existing session-level controllers park the sessions they cannot admit. We show in a queueing model that parking turns a transient overload into a lasting backlog, whereas rejecting excess sessions at their first request confines its after-effect to the sessions already admitted. We present SALT (Session Admission via Life Tables), a session-level admission control scheme for unmodified vLLM that decides once per session, at its first request, and never rejects a turn of an admitted session. SALT sizes its session window without tuning: it budgets each session at its lifetime-average KV-cache footprint, learned online in a life table, plus a Gaussian margin. In 23 overload runs, SALT never collapses, whereas vLLM's default scheduler collapses in 22. SALT improves goodput after an overload by 6.7x over vLLM's default scheduler and by 33% over Mooncake-style request rejection. Compared with the parking of CONCUR and Basin, it starts 2.5-3.4x as many sessions within the first-token latency objective.",
+      "authors": [
+        "Jie Dai",
+        "Meng Hao",
+        "Weizhe Zhang",
+        "Jiaxi Li",
+        "Hongwei Yang",
+        "Hui He",
+        "Desheng Wang"
+      ],
+      "published": "2026-12-07T14:34:07Z",
+      "updated": "2026-12-07T14:34:07Z",
+      "categories": [
+        "cs.DC",
+        "cs.LG",
+        "cs.PF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.11196v1",
+      "abs_url": "http://arxiv.org/abs/2612.11196v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.54
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 54.0,
+        "quality": 54,
+        "novelty": 86.6,
+        "practical": 68,
+        "credibility": 35
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 58.6,
+      "score_reasons": [
+        "命中主题：推理系统",
+        "优势：新颖 87、实用 68"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.11710v1",
+      "title": "How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies",
+      "abstract": "Test-time scaling is increasingly used to improve visual generation, yet it remains unclear how best to select and combine scaling strategies given their tradeoffs in accuracy, latency, throughput, compute cost, and visual quality. We study this question by systematically evaluating test-time strategies including sampler-depth scaling, breadth-oriented parallel sampling, step-by-step construction, iterative refinement, and hybrid breadth-depth policies for compositional text-to-image generation. Our results show that the preferred strategy depends on prompt complexity and cost assumptions: parallel sampling remains competitive for simpler prompts and high-throughput settings, while iterative refinement becomes increasingly useful as prompts require more object, spatial, numeric, and relational bindings. Surprisingly, step-by-step generation does not consistently inherit the benefits of step-by-step reasoning in language models, since early visual decisions about field of view, layout, scale, and resolution can constrain later edits. Across fixed budgets, our proposed hybrid policies often provide the strongest accuracy-cost tradeoff through combinations of exploration, construction, and refinement. With only an 8-step Qwen-Image-2.1-Turbo and Inkling 2 Mini, our best hybrid policy beats GPT-Image-2.6 (flare) in prompt adherence on GenEval2 and T2I-CoReBench, and matches Nano Banana 2 and Pro on the latter, at lower cost per prompt. Finally, we show that refinement-based scaling is bottlenecked by verifier and editor reliability, and that adaptive routing can recover much of the benefit of fixed hybrid policies at lower average cost in a proof-of-concept study on Qwen-Image. Together, our findings provide practical guidance for scaling test-time compute in visual generative models.",
+      "authors": [
+        "Shantanu Jaiswal",
+        "Mihir Prabhudesai",
+        "Nikash Bhardwaj",
+        "Zheyang Qin",
+        "Amir Zadeh",
+        "Chuan Li",
+        "Katerina Fragkiadaki",
+        "Deepak Pathak"
+      ],
+      "published": "2026-12-07T18:59:22Z",
+      "updated": "2026-12-07T18:59:22Z",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.LG",
+        "cs.RO"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.11710v1",
+      "abs_url": "http://arxiv.org/abs/2612.11710v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "reasoning": 0.54,
+        "serving": 0.18
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 54.0,
+        "quality": 42,
+        "novelty": 86.6,
+        "practical": 45,
+        "credibility": 35
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 53.0,
+      "score_reasons": [
+        "命中主题：推理时扩展、推理系统",
+        "优势：新颖 87、匹配 54"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.11259v1",
+      "title": "OSG: Training-Free Objectness, Semantics, and Geometry Fusion for Zero-Shot Referring Expression Comprehension",
+      "abstract": "Referring expression comprehension aims to localize target objects in images based on natural language descriptions. In the zero-shot setting where no task-specific training is allowed, existing approaches often suffer from critical limitations: open-vocabulary detectors tend to generate visually salient but semantically irrelevant proposals, while vision-language models align well with semantics yet fail to resolve spatial ambiguities. To address the issues, we propose a training-free objectness, semantics, and geometry fusion strategy, namely OSG, for zero-shot REC that leverages pretrained vision-language models without any task-specific fine-tuning. Our method first employs an open-vocabulary detector to generate candidate regions, then evaluates the relevance of each region to the query expression using three complementary measure metrics: (1) detection confidence indicating objectness, (2) image-text matching scores from vision-language models, and (3) spatial plausibility from a lightweight geometry-aware reasoning model. In addition, we also propose a plug-and-play score fusion strategy that estimates the reliability of the scoring model through two statistics: discrimination deviation, indicating the confidence of the model in distinguishing candidate scores, and model independence, indicating its informational complementarity. Extensive experiments on RefCOCO/+/g datasets show that our method outperforms prior state-of-the-art methods by a large margin.",
+      "authors": [
+        "Lin Zhu",
+        "Junbo Wang",
+        "Yuke Li",
+        "Yining Zhu",
+        "Binyi Bai",
+        "Hongsong Wang"
+      ],
+      "published": "2026-12-07T15:08:50Z",
+      "updated": "2026-12-07T15:08:50Z",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.11259v1",
+      "abs_url": "http://arxiv.org/abs/2612.11259v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.18,
+        "reasoning": 0.36
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 36.0,
+        "quality": 70,
+        "novelty": 85.6,
+        "practical": 18,
+        "credibility": 35
+      },
+      "confidence": 67,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 50.8,
+      "score_reasons": [
+        "命中主题：微调与对齐、推理时扩展",
+        "优势：新颖 86、质量 70"
+      ],
+      "summary_zh": null
+    }
+  ]
+}
