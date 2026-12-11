@@ -62099,5 +62099,552 @@
       "优势：新颖 87、匹配 54"
     ],
     "summary_zh": null
+  },
+  "2612.17179v1": {
+    "paper_id": "2612.17179v1",
+    "title": "From Coverage to Checking: A Post-Training Recipe for SystemVerilog Testbench Stimulus and Checking",
+    "abstract": "Design verification is central to hardware development, where creating sufficient tests and closing design coverage remain key challenges. Existing post-training methods for LLM-based design verification pose testbench generation primarily as a stimulus-generation task optimizing for coverage, leaving functional checking largely unexplored. While stimulus generation can be supervised using a golden design and coverage, functional checking also requires a diverse population of faulty design variants to distinguish correct from incorrect behavior. This creates a scaling challenge, as each testbench must be evaluated against multiple variants for rich supervision. To address this, we programmatically generate hidden populations of netlist-level mutations. Building on this, we introduce CheckmateRTL, an end-to-end post-training recipe for SystemVerilog testbench stimulus-generation and functional checking. Our approach combines teacher distillation with reinforcement learning from verifiable rewards (RLVR) across syntax, stimulus, and checking objectives via six verifiable rewards. Applied to 9B and 27B models on CVDP non-agentic tasks, our 27B model surpasses frontier models GLM-5.2-FP8 (753B) and Kimi-K2.5 (1T). Despite non-agentic training, it also transfers to CVDP Heavy Agentic. The largest gain is in functional checking, where our 27B model reaches 36.2% pass@1 on non-agentic CVDP cid013, 12.8% points ahead of frontier and RTL-specialized baselines. Our pipeline uses exclusively open-source tooling. We also port existing design verification benchmarks from commercial EDA tools to open-source alternatives and openly release the benchmark ports, datasets, and trained models.",
+    "authors": [
+      "Cristian Gutierrez-Gomez",
+      "Arnau Ayguade",
+      "Bernat Homs",
+      "Emanuele Parisi",
+      "Razine Moundir Ghorab",
+      "Gokcen Kestor",
+      "Miquel Moreto",
+      "Dario Garcia-Gasulla"
+    ],
+    "published": "2026-12-10T17:41:48Z",
+    "updated": "2026-12-10T17:41:48Z",
+    "categories": [
+      "cs.AR",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.17179v1",
+    "abs_url": "http://arxiv.org/abs/2612.17179v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "post-training": 0.81,
+      "efficiency": 0.18
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 81.0,
+      "quality": 78,
+      "novelty": 84.8,
+      "practical": 18,
+      "credibility": 35
+    },
+    "confidence": 67,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 69.3,
+    "score_reasons": [
+      "命中主题：微调与对齐、压缩与高效推理",
+      "优势：新颖 85、匹配 81"
+    ],
+    "summary_zh": null
+  },
+  "2612.16910v1": {
+    "paper_id": "2612.16910v1",
+    "title": "How much EEG is in an EEG foundation model? A first-principles measure of what pretraining learns",
+    "abstract": "Pretraining is what makes an EEG foundation model, yet nothing measures what it learns. Pretext losses say how well a model fills in masked signal. Benchmarks score the encoder together with fine-tuning, heads and datasets, and disagree. We define $η$, an ABX discriminability index computed on the frozen pretrained encoder with real EEG. Two independent windows of one patient in one state are compared with a third in which one clinical meaning is changed by a known amount in natural units: the background state, an interictal epileptiform discharge at its natural signal-to-noise ratio, or the discharge's location. We prove that $η$ is zero for maps blind to the change, unbiased, invariant to similarity transforms and driven to zero by noise. A random-initialisation twin of each model isolates what pretraining added. Under a frozen specification we scored 15 open foundation models and tested pre-registered predictions in held-out patients and three external datasets. $η$ was reliable across disjoint patients ($ρ=0.95$) and predicted how each embedding organises unedited EEG in held-out patients, across models and within architecture (six of six tests). Six of eight external predictions held after Holm correction, including eyes-open/closed geometry at a new centre (202 subjects, $ρ=0.84$), the effect of pretraining there ($ρ=0.90$), and seizure geometry in 48 patients from a third centre ($ρ=0.72$). Cross-subject nearest-neighbour accuracy was not predicted. Pretraining raised $η$ in 11 of 14 working models, almost entirely through background state. No model organised discharges beyond band-power level, and every standard embedding was blind to discharge location, mostly because it averages over channels. $η$ measures what pretraining has put into an EEG representation, without labels and in physiological units, and can be checked on every checkpoint.",
+    "authors": [
+      "Jeet Bandhu Lahiri",
+      "Siddharth Panwar"
+    ],
+    "published": "2026-12-10T15:16:01Z",
+    "updated": "2026-12-10T15:16:01Z",
+    "categories": [
+      "cs.AI",
+      "cs.LG",
+      "eess.SP"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.16910v1",
+    "abs_url": "http://arxiv.org/abs/2612.16910v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "pretraining": 0.63,
+      "post-training": 0.18
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 63.0,
+      "quality": 72,
+      "novelty": 87.8,
+      "practical": 18,
+      "credibility": 35
+    },
+    "confidence": 51,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 61.6,
+    "score_reasons": [
+      "命中主题：预训练与优化、微调与对齐",
+      "优势：新颖 88、质量 72"
+    ],
+    "summary_zh": null
+  },
+  "2612.16993v1": {
+    "paper_id": "2612.16993v1",
+    "title": "From Vibe-Coding to Verified-Coding: A Case Study in Human-Architected, AI-Assisted, Human-Audited Verification of MoE-Inference Support in nano-vLLM",
+    "abstract": "AI4Code models have made \"vibe-coding\" routine, yet the correctness of AI-generated code still rests on testing, not verification. As agents grow able to draft proofs cheaply, a division of labor emerges: a domain expert architects the system and states each subcomponent's properties, an AI agent drafts the proofs, a human expert audits them against a composition theorem, and an agent assembles the verified components end-to-end. We instantiate this workflow in a brown-field case study of adding Qwen3-30B-A3B Mixture-of-Experts (MoE) inference to nano-vLLM, a pedagogical vLLM fork, which requires composing grouped-query attention (GQA), tensor (TP), expert (EP), and data (DP) parallelism, and a fused-MoE Triton kernel. (1) A verified microbenchmark suite: nine hand-implemented subcomponents, each with an AI-drafted Verus contract specifying shape, dtype, and routing/sharding invariants, machine-checked by Verus and human-audited against the implementation; the artifact is open source. (2) A composition theorem: the composed MoE variants refine a common reference semantics in the Verus model and satisfy four global properties (completeness, disjointness, data-race and deadlock freedom); it certifies two equivalent block-level replacements: a fused Triton kernel for the per-expert FFN loop, and a single all-reduce for three all-to-alls in the EP schedule at dp=1. (3) An agent-composed integration: given the components and their contracts, a coding agent builds the end-to-end nano-vLLM model, matching vLLM's GSM8K accuracy. The certified-equivalent variants yield up to 1.43x end-to-end speedup (1.24x from the fused kernel, 1.15x from the single all-reduce), while production vLLM's hand-tuned kernels remain 1.5-2.6x faster at matched accuracy. This work demonstrates an approach for using AI models to build verifiable critical-system software, such as model inference infrastructure.",
+    "authors": [
+      "Jun Yang",
+      "Wei Zhang",
+      "Kexin Pei",
+      "Shyam Ramji"
+    ],
+    "published": "2026-12-10T16:03:00Z",
+    "updated": "2026-12-10T16:03:00Z",
+    "categories": [
+      "cs.AI",
+      "cs.PF",
+      "cs.SE"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.16993v1",
+    "abs_url": "http://arxiv.org/abs/2612.16993v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "pretraining": 0.63,
+      "serving": 0.63
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 63.0,
+      "quality": 60,
+      "novelty": 91.0,
+      "practical": 41,
+      "credibility": 35
+    },
+    "confidence": 51,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 61.4,
+    "score_reasons": [
+      "命中主题：预训练与优化、推理系统",
+      "优势：新颖 91、匹配 63"
+    ],
+    "summary_zh": null
+  },
+  "2612.16928v1": {
+    "paper_id": "2612.16928v1",
+    "title": "Dual-Column Tensor Parallelism for MoE Inference",
+    "abstract": "Mixture-of-experts (MoE) layers account for a substantial fraction of large language model (LLM) inference latency and are distributed across multiple GPUs. Existing deployments typically partition MoE weights using either tensor parallelism (TP) for small batches or expert parallelism (EP) for larger batches, each trading off GEMM efficiency, load balance, or communication overlap. We present DualCol TP, a tensor-parallel layout that partitions both the up- and down-projections along their output (column) dimensions. It preserves the full contraction dimension of both projections to sustain high GEMM efficiency, places communication where it can overlap with computation, and is inherently load-balanced. Under the HY4 inference configuration with FP4 weights and activations, DualCol TP performs strongly across batch sizes in decode, running the MoE layer up to 1.4x faster than a reference EP implementation and up to 2.0x faster than classic TP, yielding up to 1.11x higher end-to-end decode throughput than the EP baseline. Together, these results make DualCol TP a strong alternative to both EP and classic TP for MoE inference.",
+    "authors": [
+      "Guancheng Du",
+      "Qize Yang",
+      "Yuqing Yang",
+      "Fangcheng Tang",
+      "Jie Hu"
+    ],
+    "published": "2026-12-10T15:25:41Z",
+    "updated": "2026-12-10T15:25:41Z",
+    "categories": [
+      "cs.DC"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.16928v1",
+    "abs_url": "http://arxiv.org/abs/2612.16928v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "pretraining": 0.63,
+      "serving": 0.18
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 63.0,
+      "quality": 55,
+      "novelty": 85.4,
+      "practical": 59,
+      "credibility": 35
+    },
+    "confidence": 43,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 61.1,
+    "score_reasons": [
+      "命中主题：预训练与优化、推理系统",
+      "优势：新颖 85、匹配 63"
+    ],
+    "summary_zh": null
+  },
+  "2612.17026v1": {
+    "paper_id": "2612.17026v1",
+    "title": "Taxonomy-Augmented Synthetic Training Improves Dense Candidate-Job Retrieval: An ESCO Fine-Tuning Study with Multi-Judge LLM Evaluation",
+    "abstract": "We compare ESCO-augmented Cached-MNRL fine-tuning with the Source encoder from our companion study on semantic candidate-job matching. Source is that study's iteration-3 MNRL EmbeddingGemma checkpoint, trained on 110,483 North American applicant-tracking positives. We append 100,000 synthetic job-resume positives generated by GPT-5-mini (temperature $0$) from sampled ESCO occupation and skill attributes and filtered by six rule-based quality gates, yielding 200,099 training pairs. Starting from the released EmbeddingGemma-300M weights rather than the Source checkpoint, we train with the same Cached Multiple Negatives Ranking Loss family for three epochs (37,518 steps). On 2,315 Portugal job descriptions, we compare the released base model (Base), Source, and the ESCO-augmented model under cosine Top-20 vector retrieval in Azure Cosmos DB; five LLM judges score every retrieved candidate on a 1--5 rubric. The ESCO-augmented model outperforms Source: it wins 45.4% to 51.8% of jobs per judge and 1,121 jobs (48.4%) under a three-of-five majority vote, and its mean relevance over the top 20 exceeds Source by 0.06 to 0.12 points and Base by 0.14 to 0.18. Pairwise judge agreement on the winning encoder ranges from 62.7% to 71.0% (Fleiss' $κ= 0.49$). No human relevance labels were available, and Source and ESCO also differ in resume location filtering, training steps, and index provenance, so the gain cannot be attributed to the synthetic pairs alone. Metrics use a corrected nearest-first Top-20 order, although judges saw pre-correction ranks. GPT-5-mini both generated the synthetic pairs and served as a judge, yet it shows a smaller ESCO-Source lead (0.06; 45.4% wins) than the other four judges (0.10--0.12; 45.7%--51.8% wins).",
+    "authors": [
+      "Sai Yashwant",
+      "Siddhartha Jain",
+      "Lori Srivastava",
+      "Samaroha Chatterjee",
+      "Shubham"
+    ],
+    "published": "2026-12-10T16:17:08Z",
+    "updated": "2026-12-10T16:17:08Z",
+    "categories": [
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.17026v1",
+    "abs_url": "http://arxiv.org/abs/2612.17026v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "post-training": 0.63
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 63.0,
+      "quality": 63,
+      "novelty": 87.5,
+      "practical": 18,
+      "credibility": 35
+    },
+    "confidence": 43,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 59.2,
+    "score_reasons": [
+      "命中主题：微调与对齐",
+      "优势：新颖 88、匹配 63"
+    ],
+    "summary_zh": null
+  },
+  "2612.17080v1": {
+    "paper_id": "2612.17080v1",
+    "title": "LoopExit: Prefill Early Exit with Cache Sharing for Looped Transformers",
+    "abstract": "Looped Transformers deepen computation without adding parameters by iterating a shared block of layers across $R$ rounds, yet running every prompt token through all $R$ rounds inflates time to first token while per-round KV caches limit multi-turn concurrency. Existing remedies either share KV without accelerating prefill or rely on two-stage causal encoder-decoder rewrites rather than the standard Prelude-Core-Coda structure of looped models. We introduce LoopExit, which cuts prefill compute and persistent KV nearly in half without rewriting the three-stage backbone or adding parameters, exiting prefill midway while keeping all $R$ rounds during decoding. During prefill, only the final $w$ prompt tokens enter the remaining Core rounds, attending jointly to each layer's shared midpoint KV and a local window of width $w$, while Coda pairs with Prelude layers in reverse order and processes only the final prompt position without storing a KV cache. Across 144M-770M eight-round dense models, LoopExit lowers decode perplexity by 1.1%-1.4% over standard loops and retrofits pretrained checkpoints within 2%-10% extra tokens. Under matched budgets, it occupies a balanced, lossless operating point relative to same-backbone KV-sharing and heterogeneous looped encoder-decoder baselines. On from-scratch 51B KDA and 69B MLA looped MoEs, LoopExit improves four-benchmark averages by +2.78 and +1.33 points over non-loop baselines while closely matching standard loops. Further analyses confirm that midpoint exit holds across recurrence depths and requires only a fixed-width local window at long contexts, while end-to-end GPU benchmarks deliver 1.92x-1.98x 128K TTFT speedups with near-parity decode and higher fixed-memory throughput.",
+    "authors": [
+      "Jiayu Qin",
+      "Shipeng Bai",
+      "You Wu",
+      "Hong Liu",
+      "Xili Wang",
+      "Pingwei Sun",
+      "Jianchao Tan",
+      "Jiacheng Li",
+      "He Zhang",
+      "Yifan Lu",
+      "Jiaqi Zhang",
+      "Kefeng Zhang",
+      "Yuchen Xie",
+      "Xunliang Cai"
+    ],
+    "published": "2026-12-10T16:51:39Z",
+    "updated": "2026-12-10T16:51:39Z",
+    "categories": [
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.17080v1",
+    "abs_url": "http://arxiv.org/abs/2612.17080v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "pretraining": 0.18,
+      "serving": 0.36
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 36.0,
+      "quality": 81,
+      "novelty": 85.0,
+      "practical": 68,
+      "credibility": 35
+    },
+    "confidence": 59,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 58.8,
+    "score_reasons": [
+      "命中主题：预训练与优化、推理系统",
+      "优势：新颖 85、质量 81"
+    ],
+    "summary_zh": null
+  },
+  "2612.17197v1": {
+    "paper_id": "2612.17197v1",
+    "title": "Membrane Intelligence | Heart QC and DIWER: Architecture Level Hallucination Control Through Deterministic Governance, Evidence Reasoning, and Auditable Large Language Models",
+    "abstract": "Large Language Models remain vulnerable to context bottlenecks, hallucinations, black-box reasoning, and non-reproducible safety guarantees, limiting their reliability in regulated settings and high-stakes environments. We propose a novel architecture known as Membrane Intelligence. This paper presents Heart QC, the multi-stage quality control mechanism embedded within membrane intelligence, an architecture designed to govern candidate knowledge as admitted, deferred, rejected, abstained from, or quarantined before entering active memory. Heart QC evaluates candidate knowledge such as facts, rules, or inferences through a sequential six-stage pipeline: precision validation, contradiction detection, entropy gating, interference analysis, governance scoring, and spectral guard. The architecture combines these mechanisms through deterministic reasoning paths, symbolic features, high-entropy facts, and explicit provenance to enforce conclusions that are both reproducible and auditable. Instead of treating hallucination as a post-hoc filter, Heart QC mitigates safety as an architectural governance control; where safety is mathematical, not heuristic. Knowledge that is defined as uncertain or structurally unsafe is rejected from entering the active memory state. Evaluation reports a reduction in observed hallucinations from 24% in the Chat-GPT baseline to 0% observed in the Heart QC governance condition, with a reported latency below 1 ms. Heart QC additionally enforces formal safety guardrails designed to ensure component-wise monotonicity across all admitted knowledge. Deterministic Interference-Weighted Ensemble Reasoning (DIWER) works alongside Heart QC by maintaining multiple proof paths, modeling evidence agreement and conflict, and supplying reproducible confidence and interference signals to governance decisions.",
+    "authors": [
+      "Cristian Rodriguez Albagli",
+      "Brianna Mitchell",
+      "Mugdha Daftardar",
+      "Hardik Kolisetty"
+    ],
+    "published": "2026-12-10T17:52:21Z",
+    "updated": "2026-12-10T17:52:21Z",
+    "categories": [
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.17197v1",
+    "abs_url": "http://arxiv.org/abs/2612.17197v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "reasoning": 0.63
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 63.0,
+      "quality": 52,
+      "novelty": 90.8,
+      "practical": 36,
+      "credibility": 35
+    },
+    "confidence": 51,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 58.7,
+    "score_reasons": [
+      "命中主题：推理时扩展",
+      "优势：新颖 91、匹配 63"
+    ],
+    "summary_zh": null
+  },
+  "2612.16905v1": {
+    "paper_id": "2612.16905v1",
+    "title": "Improved Cross Tokenizer Distillation via Sequence Alignment Maximization",
+    "abstract": "Strong open-source LLMs are now widely available, creating demand for efficient, scalable cross-tokenizer knowledge distillation (CTKD). However, the effectiveness of cross-tokenizer distillation is fundamentally bottlenecked by alignment between teacher and student tokenizers. In this work, we develop a method to improve sequence alignment between models by selectively reducing their vocabularies. The key insight is identifying exposure-closure, a structural property of the token deletion set of BPE tokenizers that ensures training-free, efficient and lossless probability transfer from the original tokenizer space to the reduced space. For a given heterogeneous model pair, we search for high-alignment vocabularies in the exposure-closed reduction space. Our method improves pairwise sequence alignment by 57 percentage points on Gemma4, Phi4 and Qwen3.5 models. Improved sequence alignment boosts the effectiveness of CTKD methods. On Gemma4-E2B $\\to$ Qwen3.5-0.8B multilingual skill transfer, our CTKD approach beats baseline CTKD methods by a 2.1:1 win/loss ratio. These downstream distillation gains transfer well to other student families (Gemma4-E2B $\\to$ Granite-4.0-1B-Base) and larger scales (Gemma4-12B $\\to$ Qwen3.5-4B).",
+    "authors": [
+      "Mohd Abbas Zaidi",
+      "Anshumann",
+      "Akhil Kedia",
+      "Dong Shin",
+      "Kangwook Lee",
+      "Joohyung Lee"
+    ],
+    "published": "2026-12-10T15:14:27Z",
+    "updated": "2026-12-10T15:14:27Z",
+    "categories": [
+      "cs.CL",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.16905v1",
+    "abs_url": "http://arxiv.org/abs/2612.16905v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "post-training": 0.63,
+      "efficiency": 0.63
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 63.0,
+      "quality": 51,
+      "novelty": 89.9,
+      "practical": 36,
+      "credibility": 35
+    },
+    "confidence": 43,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 58.3,
+    "score_reasons": [
+      "命中主题：微调与对齐、压缩与高效推理",
+      "优势：新颖 90、匹配 63"
+    ],
+    "summary_zh": null
+  },
+  "2612.17189v1": {
+    "paper_id": "2612.17189v1",
+    "title": "Weighted Copula-Veto for Robust and Efficient Layer Pruning of Large Language Models",
+    "abstract": "Layer pruning provides direct wall-clock acceleration for Large Language Models (LLMs), but existing methods typically rely on a single evaluation metric---such as loss sensitivity, cosine similarity, or perplexity---to select pruning layers. Our preliminary analysis reveals that these metrics capture complementary structural properties, and their integration is most effective under a conservative veto strategy, which safeguards a layer if even a single metric strongly opposes its removal. Building on this foundation, we propose CoVeR (Copula-Veto based Restoration), a framework grounded in the copula function to conservatively safeguard essential representations. Furthermore, CoVeR reconstructs the excised layer dynamics by training an adaptive low-rank module, integrating residual learning and non-linear activations to ease optimization and ensure expressive power. Validated on LLaMA2 and Qwen3 across 20-60% sparsity, CoVeR consistently achieves state-of-the-art or competitive accuracy with $\\sim 4\\times$ reduction in trainable parameters compared to standard baselines.",
+    "authors": [
+      "Miyeon Kim",
+      "Yoonseo Chung",
+      "Richeng Xuan",
+      "Soo Kyung Kim",
+      "Hyunsoo Cho"
+    ],
+    "published": "2026-12-10T17:47:18Z",
+    "updated": "2026-12-10T17:47:18Z",
+    "categories": [
+      "cs.CL"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.17189v1",
+    "abs_url": "http://arxiv.org/abs/2612.17189v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "efficiency": 0.36
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 36.0,
+      "quality": 55,
+      "novelty": 86.9,
+      "practical": 27,
+      "credibility": 35
+    },
+    "confidence": 43,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 48.0,
+    "score_reasons": [
+      "命中主题：压缩与高效推理",
+      "优势：新颖 87、质量 55"
+    ],
+    "summary_zh": null
+  },
+  "2612.16914v1": {
+    "paper_id": "2612.16914v1",
+    "title": "StackEvolve: Autonomous Optimization of AI Systems with Coding Agents",
+    "abstract": "Optimizing live distributed AI systems end to end is substantially harder than synthesizing standalone kernels: shared infrastructure drifts, single-run benchmarks are noisy, and faster patches can silently violate numerical or service contracts. We present StackEvolve, a target-agnostic, verification-first framework for autonomous optimization of AI systems with coding agents. Parallel agents coordinate asynchronously across isolated worktrees via file-scoped claim leases, subsystem maps, bounded microprobes, and profile-guided steering, while a frozen four-gate core controls acceptance through static checks, same-node interleaved AB/BA benchmarking with small-sample sequential gating, evidence-only review, and whole-step rollback--returning sealed verdicts and failures solely as read-only context to compound subsequent search. Deployed unchanged across three 8-GPU stacks--verl and Slime for 262k coding-agent RL, and vLLM for multi-GPU serving--StackEvolve blocks timing false positives and benchmark-winning invalid patches before merge. On verl coding-agent RL, the evolved stack achieves 2.32x whole-step speedup (2.18x token-normalized; 2.47x non-environment) in paired runs and 3.81x non-environment (3.09x step) across snapshots--combining kernel/scheduling patches with agent-engineered speculative decoding and selective routed-expert FP8--while preserving coding accuracy and BF16 rollout-to-actor alignment. The same verification core transfers directly to serving and Slime, while reusing evolved verl unchanged accelerates 200-step math RL by 1.65x at matched accuracy, showing that once strict contracts anchor the loop, coding agents uncover transferable systems optimizations beyond known recipes.",
+    "authors": [
+      "Haoyu Zheng",
+      "Zhengyu Chen",
+      "Huaisheng Zhu",
+      "Teng Xiao",
+      "Jingang Wang",
+      "Wenqiao Zhang"
+    ],
+    "published": "2026-12-10T15:18:43Z",
+    "updated": "2026-12-10T15:18:43Z",
+    "categories": [
+      "cs.AI",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.16914v1",
+    "abs_url": "http://arxiv.org/abs/2612.16914v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "post-training": 0.18,
+      "serving": 0.36
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 36.0,
+      "quality": 72,
+      "novelty": 87.0,
+      "practical": 59,
+      "credibility": 35
+    },
+    "confidence": 51,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 55.8,
+    "score_reasons": [
+      "命中主题：微调与对齐、推理系统",
+      "优势：新颖 87、质量 72"
+    ],
+    "summary_zh": null
+  },
+  "2612.16916v1": {
+    "paper_id": "2612.16916v1",
+    "title": "Benchmarking Discriminative Fine-Tuning vs. Generative In-Context Prompting for Nepali Named Entity Recognition on the EverestNER Corpus",
+    "abstract": "This study benchmarks specialized discriminative encoder models against generative Large Language Models (LLMs) for Named Entity Recognition (NER) in Nepali. Using a held-out EverestNER test partition ($N = 2,078$ sentences, 3,167 entities), we evaluate fine-tuned encoders (XLM-RoBERTa, mBERT, and DistilBERT) against four generative LLMs (Llama 3.3 70B, Qwen 2.5 72B, GPT-4o-mini, and Llama 3.1 8B) across 0-shot, 5-shot, and 10-shot in-context prompting regimes. Our findings show that lightweight fine-tuned encoders substantially outperform massive generative LLMs: XLM-RoBERTa achieves an overall strict entity F1 of 90.01% $\\pm$ 1.09% (95% CI: [88.88%, 91.05%]) in 17.9 minutes on a single commodity GPU, whereas the strongest generative model, Llama 3.3 70B, peaks at 69.01% $\\pm$ 1.83% F1 (5-shot) and plateaus at 68.78% $\\pm$ 1.97% (10-shot), revealing a 21.00-point gap. Even compact DistilBERT (135M) reaches 80.89% F1. While 10-shot prompting scales GPT-4o-mini to 64.54% $\\pm$ 2.01% F1 (exceeding Qwen 2.5 72B's 62.24% point estimate), open-weight 70B-72B models saturate beyond 5 shots and Llama 3.1 8B degrades severely under longer 10-shot context. We provide entity-specific evaluations, Holm-Bonferroni corrected paired bootstrap significance tests, quantitative and qualitative error analyses covering annotation-guideline mismatches and Devanagari subword fragmentation, and an empirical audit of inference latency and recurring API deployment costs.",
+    "authors": [
+      "Ujjwal Nepal",
+      "Samir Khanal"
+    ],
+    "published": "2026-12-10T15:20:41Z",
+    "updated": "2026-12-10T15:20:41Z",
+    "categories": [
+      "cs.CL"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.16916v1",
+    "abs_url": "http://arxiv.org/abs/2612.16916v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "post-training": 0.45
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 45.0,
+      "quality": 69,
+      "novelty": 89.6,
+      "practical": 45,
+      "credibility": 35
+    },
+    "confidence": 59,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 57.3,
+    "score_reasons": [
+      "命中主题：微调与对齐",
+      "优势：新颖 90、质量 69"
+    ],
+    "summary_zh": null
+  },
+  "2612.16785v1": {
+    "paper_id": "2612.16785v1",
+    "title": "Optimizer State as Implicit Protection Against Catastrophic Forgetting",
+    "abstract": "Continual learning methods typically limit forgetting through explicit mechanisms such as replay, regularization, or gradient projection. Many optimizers, however, already keep a state built from past gradients. We ask whether this state can itself provide memory across tasks. We revisit Shampoo in its original form, which sums matrix-valued gradient statistics over all steps and applies the preconditioned step without rescaling it to match another optimizer. We call it Ungrafted Shampoo. Practical Shampoo later replaced the sum with an exponential moving average (EMA) and added this rescaling, known as grafting, for faster single-task training. Using a first-order analysis of old-task outputs, we show that the accumulated statistics of Ungrafted Shampoo suppress updates along directions that received much gradient energy in the past. Under sum accumulation, this protection cannot weaken over time, whereas an EMA gradually loses it. We also derive a lower bound on first-order progress, which shows that this protection does not freeze learning: Shampoo can still make progress along directions with little accumulated energy. Across multilayer perceptrons, a Vision Transformer, a ResNet, and a pretrained GPT-2 model, Ungrafted Shampoo consistently forgets less than Muon and AdamW. By modifying Shampoo's state directly, we show that both the overall size of its updates (scale) and their direction-dependent weighting (geometry) contribute to retention. These results suggest that, in continual learning, the original form of Shampoo keeps a protection that later heuristics weaken, and that accumulated optimizer state can act as an implicit cross-task memory.",
+    "authors": [
+      "Pegah Golestaneh",
+      "Simon Lucey",
+      "Hemanth Saratchandran"
+    ],
+    "published": "2026-12-10T13:52:35Z",
+    "updated": "2026-12-10T13:52:35Z",
+    "categories": [
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.16785v1",
+    "abs_url": "http://arxiv.org/abs/2612.16785v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "pretraining": 0.63
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 63.0,
+      "quality": 38,
+      "novelty": 86.9,
+      "practical": 27,
+      "credibility": 35
+    },
+    "confidence": 35,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 53.5,
+    "score_reasons": [
+      "命中主题：预训练与优化",
+      "优势：新颖 87、匹配 63"
+    ],
+    "summary_zh": null
   }
 }
