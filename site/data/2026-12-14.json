@@ -1,0 +1,541 @@
+{
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T14:43:03.329300+00:00",
+  "candidate_count": 180,
+  "selected_count": 12,
+  "papers": [
+    {
+      "paper_id": "2612.18604v1",
+      "title": "How Far Can Draft Trees Go? Establishing and Approaching the Throughput Oracle in Speculative Decoding",
+      "abstract": "Speculative decoding accelerates autoregressive language models by verifying draft tokens in parallel, while tree-based variants further expose multiple candidate continuations to the target model. Existing tree-construction methods, however, optimize acceptance or expected progress without accounting for how topology affects the end-to-end latency of each decoding iteration. This objective mismatch can favor trees that accept more tokens but deliver lower actual throughput. We close this gap with a posterior statewise throughput Oracle that jointly accounts for committed progress and device-calibrated loop time. Over a finite executable proposal supertree, we formulate Oracle construction as a fractional optimization problem and solve it exactly using a mixed-integer linear representation of the latency model. To the best of our knowledge, this is the first exact offline method for selecting a throughput-optimal tree at each decoding state. However, the Oracle relies on posterior target outcomes and therefore cannot be used at deployment time. We further introduce a shared portfolio of at most K reusable tree topologies and optimize it to retain as much of the Oracle's throughput as possible. We solve the single-topology case (K=1) exactly and develop an alternating algorithm for K>1 with monotonic improvement and finite termination. Across the three-model, five-workload comparison, our method improves throughput over Native EAGLE-3 by 9.2% on average and up to 24.4%, and outperforms recent EAGLE-3-based extensions in most settings. These gains are achieved with only one frozen shared topology, which retains 91.7% of the evaluated statewise-Oracle value; the K=4 topology portfolio retains 99.1%.",
+      "authors": [
+        "Chang Han",
+        "Yijie Hu",
+        "Wenhan Yu",
+        "Songtao Guo",
+        "Ziyu Cheng",
+        "Jingling Liu"
+      ],
+      "published": "2026-12-11T14:41:44Z",
+      "updated": "2026-12-11T14:41:44Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18604v1",
+      "abs_url": "http://arxiv.org/abs/2612.18604v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 1.0
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 100.0,
+        "quality": 60,
+        "novelty": 81.3,
+        "practical": 36,
+        "credibility": 35
+      },
+      "confidence": 51,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 72.9,
+      "score_reasons": [
+        "命中主题：推理系统",
+        "优势：匹配 100、新颖 81"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.18623v1",
+      "title": "Sparse Mixture of Experts for Accelerating Machine-Learned Interatomic Potentials",
+      "abstract": "Machine-learned interatomic potentials (MLIPs) enable atomistic simulations at a fraction of the cost of electronic structure calculations, but the growing computational demands of increasingly capable models limit the scale and duration of simulations. Sparse mixture-of-experts (MoE) architectures offer a way to increase model capacity without proportionally increasing inference cost. Here, we develop a sparse MoE graph-free transformer MLIP by converting the feed-forward layers of a trained dense model into smaller experts, routing each atom to a single expert per layer. We investigate fixed routing based on chemical element and learned routing with auxiliary-loss-free load balancing. Trained on the OMol25 dataset, the element-routed model recovers 81% of the force accuracy improvement achieved by increasing dense model size from 218M to 1.28B parameters, while running 4.3 times faster than the larger model and only 3% slower than the smaller one. Element routing outperforms learned routing, particularly for abundant chemical elements. In molecular dynamics, the sparse model maintains stability comparable to the larger dense model and reproduces the thermal unfolding behavior of a gas-phase polyalanine helix. These results demonstrate that sparse expert routing can substantially improve the accuracy-efficiency tradeoff of MLIPs, enabling greater model capacity without a proportional increase in inference cost.",
+      "authors": [
+        "Nicholas Casetti",
+        "Connor Coley"
+      ],
+      "published": "2026-12-11T14:54:18Z",
+      "updated": "2026-12-11T14:54:18Z",
+      "categories": [
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18623v1",
+      "abs_url": "http://arxiv.org/abs/2612.18623v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "pretraining": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 72,
+        "novelty": 84.1,
+        "practical": 27,
+        "credibility": 35
+      },
+      "confidence": 51,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 62.0,
+      "score_reasons": [
+        "命中主题：预训练与优化",
+        "优势：新颖 84、质量 72"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.18687v1",
+      "title": "FluxLoRA: Flux-Limited Dynamical Low-Rank Adaptation under Noisy Pseudo-Labels",
+      "abstract": "Pseudo-label errors can affect both the values and the subspaces of low-rank updates of vision foundation models in semi-supervised learning. To alleviate this, we propose FluxLoRA, which treats per-sample gradients as a matrix-valued field in the compact adaptation core. A feature graph and labeled gradient anchors guide nonlinear diffusion, while a separate reliability gate attenuates the residual directions that change the adaptation subspaces. The resulting update is evolved on a low-rank matrix manifold. We establish conditional properties of the diffusion solution and instantaneous residual control, without assuming recovery of clean gradients. We evaluate FluxLoRA on six VTAB tasks with two label budgets each, as well as CIFAR-10 and CIFAR-100 under limited-label settings. On VTAB, the reported V-PET integrations reach average accuracies of 67.1\\% with CLIP and 69.4\\% with DINOv3, exceeding the strongest baseline averages in our comparison by 6.1 and 4.8 percentage points, respectively. FluxLoRA also improves accuracy on standard image classification benchmarks, including CIFAR-10 and CIFAR-100.",
+      "authors": [
+        "Hongyang He",
+        "Xinyuan Song",
+        "Daizong Liu",
+        "Victor Sanchez"
+      ],
+      "published": "2026-12-11T15:26:19Z",
+      "updated": "2026-12-11T15:26:19Z",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18687v1",
+      "abs_url": "http://arxiv.org/abs/2612.18687v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "efficiency": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 69,
+        "novelty": 89.3,
+        "practical": 18,
+        "credibility": 35
+      },
+      "confidence": 59,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 61.0,
+      "score_reasons": [
+        "命中主题：压缩与高效推理",
+        "优势：新颖 89、质量 69"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.18712v1",
+      "title": "AAFT: Anatomy-Aware Federated Fine-Tuning for Communication-Efficient VLM Adaptation",
+      "abstract": "Federated fine-tuning offers a privacy-preserving way to adapt Vision-Language Models (VLMs), but its prohibitive communication overhead remains a pressing challenge. Existing communication-efficient FL methods treat parameter reduction as an isolated optimization problem, applying uniform compression or static selection rules that ignore the internal adaptation dynamics of VLMs. We challenge this view and ask: can federated communication be allocated according to which VLM modules are actually adapting, how important they are for downstream performance, and when their updates become redundant? To answer this question, we conduct an empirical study of federated VLM fine-tuning and reveal three consistent asymmetries: adaptation concentrates in deeper layers, attention value projections and FFN up-projections are more performance-critical, and LoRA A matrix stabilizes earlier than B matrix. Guided by these findings, we propose Anatomy-Aware Federated Fine-Tuning (AAFT), a communication-efficient framework that aligns communication with module-level adaptation dynamics. AAFT uses Dual-Factor Stability Gating to identify stable modules, Adaptive Asynchronous Freezing to stop synchronizing redundant updates, and Energy-Preserving Rank Slicing to remove unnecessary LoRA ranks while preserving dominant parameter energy. Experiments on comprehensive multimodal federated benchmarks show that AAFT reduces average communication overhead by 63% compared with full LoRA transmission, while matching or improving baseline performance.",
+      "authors": [
+        "Weiying Zheng",
+        "Pengxin Guo",
+        "Zhiqi Yu",
+        "Jinkai Zheng",
+        "Mengting Liu",
+        "Liangqiong Qu"
+      ],
+      "published": "2026-12-11T15:43:36Z",
+      "updated": "2026-12-11T15:43:36Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18712v1",
+      "abs_url": "http://arxiv.org/abs/2612.18712v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.63,
+        "efficiency": 0.18
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 65,
+        "novelty": 83.3,
+        "practical": 36,
+        "credibility": 35
+      },
+      "confidence": 59,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 60.9,
+      "score_reasons": [
+        "命中主题：微调与对齐、压缩与高效推理",
+        "优势：新颖 83、质量 65"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.18491v1",
+      "title": "Elements to Blocks: Extending RISC-V Vector Memory Operations for Efficient Indexed-Block Accesses",
+      "abstract": "Indexed-block accesses, where each index identifies a contiguous sequence of elements in memory rather than a single element, arise in data-intensive workloads such as graph processing and LLM inference employing contextual sparsity and vector quantization. Efficient support for this access pattern requires block-granular indexed addressing with contiguous transfers across configurable block lengths. However, memory operations in vector ISAs, including Arm SVE, Intel AVX2, and RVV, are not tailored to this access pattern: existing element-wise indexed operations fail to exploit intra-block contiguity, repeated contiguous accesses incur per-block address-generation overhead, and indexed-segment operations impose restrictive segment sizes and register layouts. Leveraging RVV's extensibility, we propose indexed-block memory operations that transfer blocks of contiguous elements with configurable length between indexed memory locations and consecutive regions of a vector register group. To support the extension, we implement a block-aware vector load/store unit and compare indexed-block operations against optimized kernels that emulate the same access pattern using conventional RVV memory instructions. By sweeping block length, memory bandwidth and access latency, we identify the operating regimes in which indexed-block operations provide performance benefits and expose the microarchitectural factors that limit their gains. We integrate the extension into two open-source RVV processors spanning compact and scalable high-performance designs, and evaluate representative indexed-block workloads, achieving 1.22-8.32x speedup over optimized RVV baselines using conventional memory instructions. Implemented in TSMC 7 nm technology, the extension incurs 2.40% to 3.96% vector-unit area overhead without introducing a new critical timing path, while improving energy efficiency by 1.06-7.50x.",
+      "authors": [
+        "Bowen Wang",
+        "Diyou Shen",
+        "Chi Zhang",
+        "Angelo Garofalo",
+        "Luca Benini"
+      ],
+      "published": "2026-12-11T13:27:00Z",
+      "updated": "2026-12-11T13:27:00Z",
+      "categories": [
+        "cs.AR",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18491v1",
+      "abs_url": "http://arxiv.org/abs/2612.18491v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.18,
+        "efficiency": 0.36
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 36.0,
+        "quality": 81,
+        "novelty": 86.0,
+        "practical": 77,
+        "credibility": 35
+      },
+      "confidence": 59,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 59.9,
+      "score_reasons": [
+        "命中主题：推理系统、压缩与高效推理",
+        "优势：新颖 86、质量 81"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.18394v1",
+      "title": "TailKeep: Query-Agnostic Visual KV-Cache Compression via Spectral-Tail Selection",
+      "abstract": "Vision-language models encode a document page into thousands of visual tokens, whose keys and values are stored in the KV cache and attended to at every generation step. When several questions are asked about the same page, this cache has to be compressed once, before any question is known. We present TailKeep, a training-free, query-agnostic method that decides which visual tokens to keep from the cached Value vectors alone. TailKeep weights each token by its Value energy across layers and heads, and then greedily keeps the tokens whose last-layer Value descriptors add new directions, through a ridge-regularized log-determinant diversity objective. This objective is a concave function of the spectral energies of the selected descriptors, so it rewards energy added along weakly covered directions, without computing a decomposition. A block-wise Metal kernel performs the selection in 41 to 125 ms per page. On a held-out set of 100 DocVQA pages and 583 questions with Qwen2.5-VL-7B, evaluated under an analysis plan fixed in advance, TailKeep improves exact match over end-of-image attention by 8.75 and 12.35 percentage points at 75\\% and 85\\% visual-token eviction, that is, keeping 25\\% and 15\\% of the visual tokens, while the difference at 50\\% is not significant. It also outperforms an energy baseline and an image-only SnapKV-style adaptation at all three budgets. Development experiments associate these gains with retaining more of the Value spectrum. Code is available at https://github.com/gpavlid/TailKeep",
+      "authors": [
+        "George Pavlidis",
+        "Vasileios Arampatzakis",
+        "Vasileios Sevetlidis"
+      ],
+      "published": "2026-12-11T11:58:12Z",
+      "updated": "2026-12-11T11:58:12Z",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18394v1",
+      "abs_url": "http://arxiv.org/abs/2612.18394v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.18,
+        "efficiency": 0.45
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 45.0,
+        "quality": 78,
+        "novelty": 82.9,
+        "practical": 18,
+        "credibility": 35
+      },
+      "confidence": 67,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 55.8,
+      "score_reasons": [
+        "命中主题：推理系统、压缩与高效推理",
+        "优势：新颖 83、质量 78"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.18699v1",
+      "title": "Pretraining Loss Landscape Predicts Downstream Task Performance of Instruction-tuned and Quantized Large Language Models",
+      "abstract": "Scaling laws reliably predict pretraining loss of large language models (LLMs). But before deployment, they are often subject to post-training alignment and quantization, which is known to introduce substantial drifts in parameter space, leading to high variability in downstream task performances uncorrelated with the drifted pretraining loss. This makes the outcome of model quantization after post-training alignment highly unpredictable in practice, regressing from predictable scaling back to repetitive trial-and-error. Here we ask whether measurements of pretraining loss contained extra information about how well instruction-tuned and quantized LLMs would perform in downstream tasks. By means of a systematic empirical study, we show that, though the pretraining loss value itself does not explain downstream task performances, the local loss landscape, to a notably high degree, does. Our findings suggest the existence of implicit, yet easy-to-measure, higher-order pretraining loss landscape features that predict downstream task performance of post-training optimized and quantized LLMs within a model family.",
+      "authors": [
+        "Gennaro Gala",
+        "Johannes C. Thiele",
+        "Xin Wang"
+      ],
+      "published": "2026-12-11T15:36:53Z",
+      "updated": "2026-12-11T15:36:53Z",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18699v1",
+      "abs_url": "http://arxiv.org/abs/2612.18699v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "pretraining": 0.81,
+        "post-training": 0.36,
+        "efficiency": 0.18
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 81.0,
+        "quality": 22,
+        "novelty": 87.4,
+        "practical": 18,
+        "credibility": 35
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 55.0,
+      "score_reasons": [
+        "命中主题：预训练与优化、微调与对齐、压缩与高效推理",
+        "优势：新颖 87、匹配 81"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.18514v1",
+      "title": "Who Punishes LLM Alignment? User Characteristics and the Evaluation of Ethical Response Refusals",
+      "abstract": "Ethical response refusals are a key mechanism for aligning large language models (LLMs) with safety constraints, yet recent evidence shows that users systematically penalize such refusals in comparative evaluations. While this \"refusal penalty\" is well documented, little is known about why some users accept boundary-setting behavior more readily than others. Drawing on human-computer interaction research, we argue that responses to ethical refusals depend on users' evaluative priorities when interacting with LLMs. In particular, users differ in the extent to which they prioritize safety considerations versus instrumental response qualities such as helpfulness or fluency. We further examine whether usage intensity shapes these evaluations, as frequent users may develop stronger expectations of system utility and less need for model safety. Using the PRISM alignment dataset, we examine how these factors jointly shape refusal evaluations. Our results show that safety preferences significantly mitigate negative reactions to refusals, whereas preferences for instrumental qualities, helpfulness, fluency, or creativity, do not. Heavy users penalize refusals more strongly, an effect substantially mediated by lower safety preferences. These findings suggest that acceptance of safety-aligned behavior depends primarily on users' safety orientation rather than response quality preferences, highlighting the importance of user heterogeneity in evaluating aligned AI systems.",
+      "authors": [
+        "Stefan Pasch",
+        "Min Chul Cha"
+      ],
+      "published": "2026-12-11T13:48:02Z",
+      "updated": "2026-12-11T13:48:02Z",
+      "categories": [
+        "cs.HC",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18514v1",
+      "abs_url": "http://arxiv.org/abs/2612.18514v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 43,
+        "novelty": 87.4,
+        "practical": 18,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 53.9,
+      "score_reasons": [
+        "命中主题：微调与对齐",
+        "优势：新颖 87、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.18693v1",
+      "title": "LiveSpace: Online Spatial Memory and Real-Time Reasoning for Streaming Spatial Intelligence",
+      "abstract": "Wearable assistants and embodied robots must answer spatial questions from continuous video streams, including questions about objects and places no longer in view. Processing the entire observation history for each query is impractical, while uniform frame sampling may miss relevant observations. Moreover, retrieving visual evidence alone may not provide the persistent spatial information needed to reason across time and changing viewpoints. We present LiveSpace, a training-free framework that combines online spatial memory construction with query-aware reasoning. As video arrives, LiveSpace uses monocular geometry and object detection to incrementally build a spatial memory of persistent 3D object instances, their spatial histories, and camera trajectories, alongside a temporal index of scene observations. At query time, a plan-retrieve-answer procedure identifies the evidence required by each question, retrieves relevant temporal windows and spatial memory readouts, and assembles them into a compact context for a frozen MLLM under a bounded answering-input budget. Experiments on UCS-Bench and OVO-S-Bench show that LiveSpace improves accuracy over uniform frame sampling with the same frozen MLLM, while supporting online memory construction at the incoming stream rate and low-latency responses. Further analyses show that temporal evidence retrieval and persistent spatial memory provide complementary benefits for spatial reasoning.",
+      "authors": [
+        "Youngbeom Yoo",
+        "Seoung Wug Oh",
+        "Seon Joo Kim"
+      ],
+      "published": "2026-12-11T15:32:14Z",
+      "updated": "2026-12-11T15:32:14Z",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.RO"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18693v1",
+      "abs_url": "http://arxiv.org/abs/2612.18693v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "reasoning": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 31,
+        "novelty": 87.8,
+        "practical": 36,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 52.7,
+      "score_reasons": [
+        "命中主题：推理时扩展",
+        "优势：新颖 88、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.18582v1",
+      "title": "MDO: A File Format for Teaching LLMs to Define a Design Space",
+      "abstract": "Large language models (LLMs) readily draft technical specifications and creative scripts in Markdown, yet autoregressive generation favors immediate commitment. On open-ended prompts, an LLM silently collapses unspoken trade-offs into a single implicit path. Static prose lists leave compatibility rules and budgets unverified, whereas sequential clarifying questions force early commitment before downstream trade-offs are visible. As a remedy, this paper presents MDO, a document format, exploration interface, and authoring workflow that embeds structured design spaces inside readable Markdown. For this purpose, an LLM generates an MDO document combining discrete, numeric, and ordering decisions with conditional text sections and option metadata. Boolean and pseudo-Boolean constraints capture cross-cutting dependencies and budgets while separating model recommendations from hard feasibility. A deterministic local solver evaluates these rules in under a second without LLM round-trips, surfacing implied choices, feasible ranges, and conflicts via unit and bound propagation. A compact authoring guide prevents common syntax slips upfront, while a local validator catches and repairs remaining structural or logical errors. As users explore choices in any order and settle decisions, progressive materialization simplifies remaining conditions and folds chosen text into plain Markdown. In controlled experiments on four data-sheet tasks across five models from two families, guided authoring achieves 100% first-pass validity at lower token cost, while open-ended authoring with a mid-tier reasoning model across 16 tasks reaches 90.6% first-pass validity (100% after one repair) and steers spaces from 25 to 10,000 feasible configurations. The open-source MDO implementation is available at https://github.com/axiomfab/mdo.",
+      "authors": [
+        "Martin Lukasiewycz"
+      ],
+      "published": "2026-12-11T14:30:02Z",
+      "updated": "2026-12-11T14:30:02Z",
+      "categories": [
+        "cs.AI",
+        "cs.HC"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18582v1",
+      "abs_url": "http://arxiv.org/abs/2612.18582v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "reasoning": 0.36
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 36.0,
+        "quality": 60,
+        "novelty": 89.2,
+        "practical": 27,
+        "credibility": 28
+      },
+      "confidence": 51,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 48.9,
+      "score_reasons": [
+        "命中主题：推理时扩展",
+        "优势：新颖 89、质量 60"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.18539v1",
+      "title": "Less Effort, More Gains: Back-Briefing for Efficient Human-AI Collaboration",
+      "abstract": "With the development of LLMs, human-AI collaboration has become ubiquitous, now predominantly occurring through text-based chat interfaces. However, because AI interaction dynamics differ fundamentally from human communication, optimal collaboration paradigms remain under-explored. This paper examines two dominant paradigms, direct answering and proactive questioning, revealing that both introduce distinct interaction inefficiencies. Users are frequently forced to either meticulously verify task completion states or navigate unhelpful conversational turns. To bridge this gap, we introduce Back-Briefing, a paradigm that delivers answers alongside a concise task brief. This brief allows users to instantly gauge progress toward task completion, bypassing exhaustive reading and redundant questioning. To automate evaluation, we develop a decision-aware user simulation framework that mirrors human information processing: skimming the brief before deciding whether to read the full response. We use this simulator to construct interaction trajectories and verify efficiency, subsequently optimizing the underlying model via Rejection Fine-Tuning (RFT) and Direct Preference Optimization (DPO). Evaluating on two typical collaborative tasks, coding and document editing, we show that Back-Briefing simultaneously maximizes task performance and minimizes user effort. Finally, a comprehensive human study confirms its substantial utility for real users.",
+      "authors": [
+        "Hongyong Zeng",
+        "Ante Wang",
+        "Yaoxiang Wang",
+        "Yujie Lin",
+        "Jingyao Liu",
+        "Hongyao Tu",
+        "Derek F. Wong",
+        "Jinsong Su",
+        "Shuangyuan Yang"
+      ],
+      "published": "2026-12-11T14:04:56Z",
+      "updated": "2026-12-11T14:04:56Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18539v1",
+      "abs_url": "http://arxiv.org/abs/2612.18539v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.36
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 36.0,
+        "quality": 22,
+        "novelty": 87.1,
+        "practical": 27,
+        "credibility": 35
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 39.3,
+      "score_reasons": [
+        "命中主题：微调与对齐",
+        "优势：新颖 87、匹配 36"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.18503v1",
+      "title": "FIND: Boosting Gloss-Free Sign Language Translation with Fine-Grained Action Descriptions",
+      "abstract": "Accurate sign language translation (SLT) relies on a precise understanding of sign actions. While gloss-based supervision has demonstrated empirical gains in SLT performance, its costly expert annotation and reliance on language-specific lexicons and conventions motivate a shift toward gloss-free SLT. Such methods rely exclusively on target sentences, which capture overall semantics but provide limited supervision for underlying sign actions. Recent efforts leverage multi-modal large language models to generate textual descriptions as auxiliary supervision, yet these descriptions remain coarse-grained and often omit or misrepresent critical articulatory attributes, such as hand-shape, palm orientation, movement trajectory, signing location, and non-manual cues. To address these limitations, we introduce CSL-FIND, the first manually curated Chinese Sign Language dataset featuring fine-grained natural-language action descriptions. Constructed from multi-instance CSL-Daily videos and grounded in the National Common Sign Language Dictionary, it provides reliable action-semantic annotations through cross-video verification and dictionary-guided normalization. Building on these annotations, we propose FIND-SLT, a gloss-free SLT framework jointly modeling sign videos, action descriptions, and target sentences. It aligns the three modalities through contrastive vision-language pre-training and transfers action-semantic knowledge to videos during fine-tuning via joint translation objectives and token-level KL divergence regularization. The learned alignment further enables transfer to description-free datasets via latent action-semantic priors. Experiments validate the fine-grained descriptions, achieving BLEU-4 of 23.51 on CSL-Daily. Without target-domain descriptions, it reaches 27.62 and 19.77 BLEU-4 on PHOENIX14T and OpenASL, demonstrating cross-lingual effectiveness and transferability.",
+      "authors": [
+        "Rui Zhao",
+        "Xuewen Zhong",
+        "Yuegan Yi",
+        "Haoran Chen",
+        "Xiaoyun Zheng",
+        "Jiaqi Song",
+        "Yidong Chen"
+      ],
+      "published": "2026-12-11T13:37:07Z",
+      "updated": "2026-12-11T13:37:07Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18503v1",
+      "abs_url": "http://arxiv.org/abs/2612.18503v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "pretraining": 0.18,
+        "post-training": 0.36
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 36.0,
+        "quality": 60,
+        "novelty": 84.8,
+        "practical": 27,
+        "credibility": 35
+      },
+      "confidence": 51,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 49.0,
+      "score_reasons": [
+        "命中主题：预训练与优化、微调与对齐",
+        "优势：新颖 85、质量 60"
+      ],
+      "summary_zh": null
+    }
+  ]
+}
