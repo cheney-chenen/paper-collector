@@ -63283,5 +63283,559 @@
       "优势：新颖 85、质量 60"
     ],
     "summary_zh": null
+  },
+  "2612.22688v1": {
+    "paper_id": "2612.22688v1",
+    "title": "Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading",
+    "abstract": "Long-context LLM inference rapidly exhausts GPU memory capacity as the KV cache grows with sequence length. While KV cache offloading can expand GPU memory capacity using host memory (i.e., hierarchical KV caching), the host-GPU interconnect bandwidth is the bottleneck. To overcome this, existing offloading systems propose to reduce the KV cache loading traffic via lossy sparsity or quantization. However, this can significantly hurt token generation quality. In this paper, we present Coda, an inference engine that co-designs self-speculative decoding with hierarchical KV caching, with the observation that self-speculative decoding with sparse attention can enable efficient, lossless offloading by keeping a small KV subset in GPU memory during drafting, and only loading the full KV cache from host memory once per verification pass. To best utilize the host-GPU interconnect link bandwidth with large KV cache transfers while keeping KV pages small for drafting accuracy, we design a log-structured KV cache that organizes GPU memory into large, page-aligned segments for coalesced DMA transfers. To eliminate bursty KV fetch traffic during verification, Coda develops a bandwidth-aware request scheduler that mixes drafting and verifying requests in the same forward pass with balanced GPU compute and KV fetch time. To hide KV fetch latency with minimal memory overhead, Coda further introduces layer-pipelined KV prefetching that overlaps KV fetches and computation at layer granularity. We implement Coda within vLLM and evaluate it across diverse LLMs and long-context workloads on both PCIe-attached H100 NVL GPUs and an NVLink-C2C-based GH200 Superchip. Coda improves the token generation throughput by 1.30$\\times$-2.79$\\times$ on H100 NVL and 2.16$\\times$-3.44$\\times$ on GH200 over vLLM, while outperforming the state-of-the-art lossless KV offloading system by 23%-48%.",
+    "authors": [
+      "Yikang Yue",
+      "Yuqi Xue",
+      "Chen Wang",
+      "Alaa Youssef",
+      "Jian Huang"
+    ],
+    "published": "2026-12-14T16:59:20Z",
+    "updated": "2026-12-14T16:59:20Z",
+    "categories": [
+      "cs.LG",
+      "cs.DC"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.22688v1",
+    "abs_url": "http://arxiv.org/abs/2612.22688v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "serving": 1.0,
+      "efficiency": 0.36
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 100.0,
+      "quality": 60,
+      "novelty": 83.4,
+      "practical": 72,
+      "credibility": 35
+    },
+    "confidence": 51,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 77.1,
+    "score_reasons": [
+      "命中主题：推理系统、压缩与高效推理",
+      "优势：匹配 100、新颖 83"
+    ],
+    "summary_zh": null
+  },
+  "2612.22714v1": {
+    "paper_id": "2612.22714v1",
+    "title": "DEFECT: Query-Calibrated Mixed-Precision KV Cache Compression for Long-Context LLM Serving",
+    "abstract": "Long-context LLM serving is increasingly constrained by the memory capacity and bandwidth required to store and stream the KV cache. Existing low-bit KV-cache methods often apply rotations to keys or allocate precision heuristically for each key dimension, although key errors affect attention scores through the distribution of incoming queries and RoPE couples key dimensions in fixed two-dimensional pairs. We present DEFECT, a query-calibrated mixed-precision KV-cache compression system for efficient long-context LLM serving. DEFECT uses each pre-RoPE coordinate pair as the common unit for codebook learning, precision allocation, storage layout, and fused decoding. During offline calibration, it learns candidate two-dimensional codebooks for every RoPE pair and weights their reconstruction errors by query energy. A global allocation solver then assigns mixed precision across all heads under a configurable target key-cache budget. At runtime, DEFECT stores pair-major label bands and reconstructs keys inside a fused Triton attention decoder. At 2.13 bits per element (BPE) for the KV cache, DEFECT remains competitive with compressed baselines operating at 2.41--4.61 BPE on retrieval and reasoning tasks while reducing measured KV-cache storage by $7.33\\times$ relative to the BF16 cache. On a single NVIDIA A800, end-to-end measurements show up to $1.59\\times$ speedup at large batch sizes, while DEFECT supports longer contexts within the same memory budget. Overall, DEFECT offers a favorable rate--quality frontier for KV cache quantization.",
+    "authors": [
+      "Hongyu Su",
+      "Kun Quan",
+      "Shuai Zhang",
+      "Zuchao Li",
+      "Haojun Ai",
+      "Baoyuan Qi"
+    ],
+    "published": "2026-12-14T17:14:39Z",
+    "updated": "2026-12-14T17:14:39Z",
+    "categories": [
+      "cs.CL",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.22714v1",
+    "abs_url": "http://arxiv.org/abs/2612.22714v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "reasoning": 0.18,
+      "serving": 0.63,
+      "efficiency": 0.81
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 81.0,
+      "quality": 72,
+      "novelty": 85.1,
+      "practical": 54,
+      "credibility": 35
+    },
+    "confidence": 51,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 71.6,
+    "score_reasons": [
+      "命中主题：推理时扩展、推理系统、压缩与高效推理",
+      "优势：新颖 85、匹配 81"
+    ],
+    "summary_zh": null
+  },
+  "2612.22262v1": {
+    "paper_id": "2612.22262v1",
+    "title": "Watermarking Post-Trained Language Models on the Entropy Frontier",
+    "abstract": "Distortion-free watermarks such as SynthID-Text certify LLM provenance without altering output distributions, yet their power is bounded by next-token entropy---severely compressed by preference and reasoning post-training. Existing fixes force costly trade-offs: temperature scaling erodes reasoning, green-list bias breaks distortion-freeness and falters on sharp logits, and reward-model search slows serving by $7\\times$--$11\\times$. We show most post-training watermark loss is an avoidable artifact of KL-regularized alignment, which suppresses low-reward tokens yet preserves pretraining skew among equally good phrasings. Characterizing the contextual entropy frontier---maximum token entropy at target reward within a reference KL budget---collapses millions of probabilities via convex duality to two scalars decoupling prior flattening from reward enforcement, giving a square-root capacity surge at minimal extra KL. Splitting shortfall into outer policy and inner coupling gaps shows tournament couplings contract inner loss geometrically with depth, leaving policy sharpening as the main bottleneck. We compile this frontier into two reward-model-free mechanisms: Frontier-DPO (plus an online RLVR/GRPO form), a step-normalized tempered-reference objective merging into one checkpoint at $98.7\\%$--$99.0\\%$ native speed ($7.6$B--$32.8$B); and Bellman-Frontier, a training-free GPU dual decoder ($3.6\\,μ$s/ctx, $738.5\\times$ faster than CPU) using implicit Bellman advantages. Across nine $0.5$B--$32.8$B model pairs, alignment compresses entropy to $0.40$ nats/tok and policy gaps explain $70.6\\%$--$81.7\\%$ of $30$-layer SynthID-Text loss. Bellman-Frontier boosts short-text detection at matched reward, while Frontier-DPO restores phrasing entropy without blunting reasoning---sustaining $84.0\\%$ and $95.0\\%$ GSM8K ($7.6$B, $32.8$B) while more than doubling $16$--$32$ token watermark power.",
+    "authors": [
+      "Zheng Gao",
+      "Xiaoyu Li",
+      "Feng Xu",
+      "Xun Li",
+      "Jiaojiao Jiang",
+      "Yulei Sui",
+      "Zhenchang Xing"
+    ],
+    "published": "2026-12-14T13:40:14Z",
+    "updated": "2026-12-14T13:40:14Z",
+    "categories": [
+      "cs.LG",
+      "cs.CR",
+      "cs.IT"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.22262v1",
+    "abs_url": "http://arxiv.org/abs/2612.22262v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "pretraining": 0.18,
+      "post-training": 0.72,
+      "reasoning": 0.18
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 72.0,
+      "quality": 54,
+      "novelty": 90.4,
+      "practical": 45,
+      "credibility": 35
+    },
+    "confidence": 35,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 63.4,
+    "score_reasons": [
+      "命中主题：预训练与优化、微调与对齐、推理时扩展",
+      "优势：新颖 90、匹配 72"
+    ],
+    "summary_zh": null
+  },
+  "2612.22881v1": {
+    "paper_id": "2612.22881v1",
+    "title": "Neural Learnability and Verifier Information Efficiency of Substructural Logic Under Zero-Code Pretraining Priors",
+    "abstract": "Whether transformer language models genuinely acquire substructural invariants -- unrestricted structural use, affine use-at-most-once ownership, and linear use-exactly-once quantum resource conservation -- is typically confounded by uneven pretraining exposure and non-isomorphic benchmarks. We compile canonical stabilizer directed acyclic graphs (ResourceFlowDAG) one-to-one into Structural Python, Affine Move-Only Rust (edition 2024), and Linear Stim QEC (evaluated strictly under the classical Stim stabilizer simulator rather than physical quantum hardware), paired with four-way formal verifiers and counterfactual anti-shortcut suites across zero-code, math-only, and code-pretrained 1B DataDecide models on TPU v5e. Controlling for tokenization and decode caps exposes a 3.9x substructural verbosity tax: affine Rust averages 736.1 estimated ID tokens versus 187.3 for Stim, causing 1,500/1,500 failed Rust rollouts to truncate at the 512-token cap while achieving 100% (7/7) accuracy on budget-fitting instances; on unconfounded OOD-Scale Stim circuits (100% <= 1,024 tokens), substructural Resource Violation Rate (RVR = 61.7%, or 90.2% of all failures) dominates failure, mirroring Python's 58.3% semantic error rate. Classical code pretraining (dolma1_7) yields positive early OOD-Scale transfer (35.0% vs. 15.0% at 3M tokens, p = 0.00183), while 10 iterations of Group Relative Policy Optimization (GRPO) suppress Stim OOD-Scale RVR by up to 18.3 percentage points (61.7% -> 43.3%) and Regime-Shift RVR by 10.0 points (26.7% -> 16.7%). Finally, residual-stream linear probes uncover a +72.7 pp representation-generation dissociation in Rust (81.7% Macro-F1 vs. 9.0% ID Pass@1), and qubit-permutation tests reveal 55.0%-100% relative shortcut gaps.",
+    "authors": [
+      "Kunjian Wang"
+    ],
+    "published": "2026-12-14T18:40:46Z",
+    "updated": "2026-12-14T18:40:46Z",
+    "categories": [
+      "cs.LG",
+      "cs.CL"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.22881v1",
+    "abs_url": "http://arxiv.org/abs/2612.22881v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "pretraining": 0.63,
+      "post-training": 0.18,
+      "reasoning": 0.63
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 63.0,
+      "quality": 72,
+      "novelty": 92.0,
+      "practical": 32,
+      "credibility": 28
+    },
+    "confidence": 51,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 63.0,
+    "score_reasons": [
+      "命中主题：预训练与优化、微调与对齐、推理时扩展",
+      "优势：新颖 92、质量 72"
+    ],
+    "summary_zh": null
+  },
+  "2612.22395v1": {
+    "paper_id": "2612.22395v1",
+    "title": "Physics-Guided Spatiotemporal Dynamics and Representation Alignment for Interpretable Airport Delay Prediction in Open Aviation Networks",
+    "abstract": "Network state forecasting can inform network optimization by anticipating congestion and disruption propagation. Airport delay prediction involves flight activity, local conditions, and influences beyond the observed network. Hybrid forecasting still faces challenges in representation alignment, information fusion, and predictive contribution analysis. We propose PODRA (Physics-Guided Open-System Dynamics and Representation Alignment), a dual-branch framework for multi-step arrival and departure delay forecasting from joint historical flow-delay observations. Its structured branch couples flows and delays in an open-system reaction-diffusion-advection model incorporating geographic exchange, bidirectional route-topology transport, local change, and external influences. A patch-based spatiotemporal Transformer learns temporal and airport-level dependencies from the same history. A timestep-wise objective promotes within-branch continuity and aligns latent states and first differences across branches before dynamic gated fusion. We characterize exact temporal scale coherence under non-collinearity and bound adjacent-step scale variation under approximate alignment. On China and U.S. arrival and departure delay tasks, PODRA reduces mean absolute error relative to each task's strongest baseline by 3.0%-6.7% at three steps and 3.4%-5.9% at twelve steps. Multilevel interpretability analyses connect component effects, representation agreement and stability, fusion weights, and cooperative game-theoretic Shapley contributions. Sensitivity, missing-observation, and efficiency experiments assess resilience and the accuracy-cost balance. The framework links network forecasts to interpretable system evolution, providing delay profiles that can support network operations and recovery decisions.",
+    "authors": [
+      "Chi Li",
+      "Ziying Cai",
+      "Xuhe Zhang",
+      "Haowen Jiang",
+      "Ruitian Yang",
+      "Jianfeng Mao"
+    ],
+    "published": "2026-12-14T14:53:41Z",
+    "updated": "2026-12-14T14:53:41Z",
+    "categories": [
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.22395v1",
+    "abs_url": "http://arxiv.org/abs/2612.22395v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "post-training": 0.63
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 63.0,
+      "quality": 68,
+      "novelty": 88.6,
+      "practical": 27,
+      "credibility": 35
+    },
+    "confidence": 51,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 61.6,
+    "score_reasons": [
+      "命中主题：微调与对齐",
+      "优势：新颖 89、质量 68"
+    ],
+    "summary_zh": null
+  },
+  "2612.22554v1": {
+    "paper_id": "2612.22554v1",
+    "title": "Preference Alignment for Probabilistic Forecasts: The Decision Rule Matters More Than the Objective",
+    "abstract": "Preference alignment and decision-focused training are increasingly used to make probabilistic forecasts serve downstream decisions. We ask when this can help, and whether the alignment objective matters. In a controlled study on five public benchmarks, with every choice made on validation and a shared training budget, the answer depends on how the forecast is consumed. A consumer that reads the forecast at the cost-optimal quantile is served best by a calibrated quantile regressor. A consumer that always reads the median pays up to 51% of its cost, a price we show is a Bregman divergence of the quantile function and can be computed before deployment. Three simple producer-side fixes recover essentially all of it: training the consumed label at the critical ratio, a one-parameter blend, or adaptive conformal recalibration, the only one that is robust to drift. A DPO-style fine-tune behaves as direct cost minimization with a brake and changes cost by at most about 5%, while whether its training target matches the label the consumer reads changes it by up to 70%. The findings hold in a multi-period base-stock simulation, with a 28x larger transformer and with an LSTM.",
+    "authors": [
+      "Joao Sousa",
+      "Roberto Henriques"
+    ],
+    "published": "2026-12-14T15:52:47Z",
+    "updated": "2026-12-14T15:52:47Z",
+    "categories": [
+      "stat.ML",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.22554v1",
+    "abs_url": "http://arxiv.org/abs/2612.22554v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "post-training": 0.63
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 63.0,
+      "quality": 59,
+      "novelty": 87.6,
+      "practical": 41,
+      "credibility": 35
+    },
+    "confidence": 43,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 60.6,
+    "score_reasons": [
+      "命中主题：微调与对齐",
+      "优势：新颖 88、匹配 63"
+    ],
+    "summary_zh": null
+  },
+  "2612.22311v1": {
+    "paper_id": "2612.22311v1",
+    "title": "Zero-Shot Logical Reasoning for Arbitrarily Structured Queries on Knowledge Graphs",
+    "abstract": "Real-world complex logical query answering (CLQA) requires reasoning over arbitrarily structured existential first-order (EFO) queries on unseen knowledge graphs (KGs). However, existing methods are often restricted to tree-shaped queries or fixed KGs. Moreover, they often rely on link predictors designed to predict a missing entity for a single triplet, making them suboptimal for queries involving multiple atoms that form complex structures. We propose VASIL, the first foundation model for CLQA designed to directly answer EFO queries with arbitrary structures in a zero-shot manner. Given an EFO query on a KG, VASIL autoregressively infers probability distributions of the variables while jointly predicting mutually dependent variables. At each step, it labels the entities and relations in the KG based on the atoms involving the variables being resolved and performs message passing over the labeled KG. The resulting representations are used to resolve the variables, yielding predictions conditioned on both the KG and the query. To train VASIL across diverse query structures, we construct queries by merging multiple random walks, a procedure that theoretically covers all conjunctive EFO query structures. Because variables are predicted based solely on the structures of the query and the labeled KG, VASIL can perform CLQA on KGs containing unseen entities and relations. Experiments on 37 benchmarks show that VASIL outperforms baselines in answering queries requiring reasoning beyond simple link prediction, including non-tree-shaped or multi-free-variable queries.",
+    "authors": [
+      "Seheon Kim",
+      "Jaejun Lee",
+      "Joyce Jiyoung Whang"
+    ],
+    "published": "2026-12-14T14:09:15Z",
+    "updated": "2026-12-14T14:09:15Z",
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.22311v1",
+    "abs_url": "http://arxiv.org/abs/2612.22311v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "reasoning": 0.63
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 63.0,
+      "quality": 62,
+      "novelty": 87.1,
+      "practical": 18,
+      "credibility": 35
+    },
+    "confidence": 67,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 58.9,
+    "score_reasons": [
+      "命中主题：推理时扩展",
+      "优势：新颖 87、匹配 63"
+    ],
+    "summary_zh": null
+  },
+  "2612.22271v1": {
+    "paper_id": "2612.22271v1",
+    "title": "Plan Before You Deploy: Simulating KV-Cache Management in LLM Serving",
+    "abstract": "Large language model (LLM) serving deployments jointly involve scheduling, parallelism, KV cache management, and speculation, with optimal settings sensitive to workload, hardware, and HBM KV spilling. Empirical tuning demands long-term dedicated cluster reservations, while existing simulators suffer from fundamental computation-model mismatches: operator-level methods sum isolated operator latencies even though production engines fuse kernels into CUDA graph launches, and coarse-grained serving simulators neglect cross-tier KV data movement. We introduce TierSim, a KV-cache-native execution simulator that treats cache state as core execution state instead of a naive bandwidth term. TierSim models individual cache blocks as first-class objects aligned to recorded CUDA graph timelines, tracks blocks via versioned handles, orchestrates block migration across contended memory tiers with standardized primitives, synchronizes compute stages through hyperedge barriers over required blocks, and maintains an address-stability invariant distinguishing when block relocation invalidates captured graphs versus when a virtual-memory-decoupled runtime preserves graph validity. Prefill and decode timings are sourced from traces of fused kernel launches, guaranteeing shape-level matching between simulated and measured step latency. TierSim integrates continuous batching, expert parallelism, analytical pipeline scheduling, prefill-decode disaggregation with KV transfer, multi-tier caching over HBM, DRAM, and SSD, and speculative decoding inside one unified simulation loop. Evaluated on Ampere and Hopper GPUs, TierSim delivers superior request latency prediction accuracy relative to prior simulators. Further, TierSim recovers the exhaustively optimal serving configuration with vastly lower search cost. We plan to release the simulator, experiment scripts, and profiling data after publication.",
+    "authors": [
+      "Sheng Xiang",
+      "Zihe Wei",
+      "Longbin Lai",
+      "Dawei Cheng",
+      "Zhengping Qian",
+      "Ying Zhang"
+    ],
+    "published": "2026-12-14T13:44:21Z",
+    "updated": "2026-12-14T13:44:21Z",
+    "categories": [
+      "cs.DC",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.22271v1",
+    "abs_url": "http://arxiv.org/abs/2612.22271v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "serving": 0.54
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 54.0,
+      "quality": 52,
+      "novelty": 85.7,
+      "practical": 63,
+      "credibility": 35
+    },
+    "confidence": 51,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 57.4,
+    "score_reasons": [
+      "命中主题：推理系统",
+      "优势：新颖 86、实用 63"
+    ],
+    "summary_zh": null
+  },
+  "2612.22447v1": {
+    "paper_id": "2612.22447v1",
+    "title": "BOLT-KV: Rethinking KV Movement in Confidential LLM Serving",
+    "abstract": "Large language model (LLM) serving moves key-value (KV) caches between GPU and CPU memory to support long contexts and concurrent requests. While one request's cache moves in the background, other requests rely on small CPU--GPU transfers to continue decoding. Confidential computing (CC) protects data during execution and CPU--GPU communication, but can reduce transfer concurrency. On an H100 GPU with CC enabled, background KV movement reduces vLLM decoding throughput by roughly 30% relative to no movement, while the same background transfer workload leaves a non-CC comparison system near baseline. We identify two CC-associated interference modes: CUDA's legacy default stream can delay otherwise unrelated foreground operations, and bulk transfers can delay small transfers in the same direction even on separate streams. Foreground delay closely follows the time remaining until the active transfer completes, and stream isolation can shift the bottleneck to output readback. We present BOLT-KV, which removes avoidable legacy-stream coupling and divides selected KV movement into separately submitted, byte-bounded chunks. The resulting boundaries create opportunities for foreground work while preserving transfer order and completion dependencies. During GPU-to-CPU KV movement, BOLT-KV raises SGLang throughput from 78.5% to 99.7% of its no-movement baseline and reduces p99 inter-token latency from 101 to 8ms. On vLLM's KV-store backend, throughput rises from 80.1% to 88.5% of its no-movement baseline, while p99 latency falls from 74 to 41ms. BOLT-KV also reduces foreground disruption during the CPU-to-GPU KV restoration transfers, allowing protected KV movement to coexist more effectively with latency-sensitive confidential serving.",
+    "authors": [
+      "Tsubasa Takahashi",
+      "Shumpei Shiina",
+      "Haruka Takahashi",
+      "Takuya Hayashi"
+    ],
+    "published": "2026-12-14T15:13:59Z",
+    "updated": "2026-12-14T15:13:59Z",
+    "categories": [
+      "cs.DC",
+      "cs.CR",
+      "cs.PF"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.22447v1",
+    "abs_url": "http://arxiv.org/abs/2612.22447v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "serving": 0.36
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 36.0,
+      "quality": 63,
+      "novelty": 85.4,
+      "practical": 63,
+      "credibility": 35
+    },
+    "confidence": 43,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 53.6,
+    "score_reasons": [
+      "命中主题：推理系统",
+      "优势：新颖 85、质量 63"
+    ],
+    "summary_zh": null
+  },
+  "2612.22330v1": {
+    "paper_id": "2612.22330v1",
+    "title": "Efficient Multi-modal Verification of Distributed Protocols",
+    "abstract": "Formally verifying distributed protocols has traditionally required months of expert effort. Large language models (LLMs) have accelerated this process, but existing protocol verifiers limit what they can do: on large protocols, these verifiers give slow and inconclusive feedback on candidate inductive invariants, and proofs that need mathematical reasoning are beyond the reach of their SMT solvers. We address these challenges with a multi-modal verifier, which combines dynamic validation and SMT-based automation with an interactive theorem prover. We build on Veil, a multi-modal verifier in Lean. To simplify invariant inference, we let the agent rewrite a protocol into more abstract versions, and develop Lean tactics that automate the refinement proofs carrying safety properties back to the original. To make SMT reasoning efficient, we shrink SMT queries by premise selection and goal framing, and encode protocols with type classes, so that an agent can apply the solver inside Lean and fall back to interactive proofs with mathematical libraries where the solver fails. To prove liveness, which prior agentic verifiers largely ignore, we add a temporal proof mode to Veil. We evaluate our system on safety and liveness properties of a diverse suite of distributed protocols, including consensus algorithms and Byzantine fault-tolerant protocols. It solves more verification tasks than the state of the art at lower cost, and uncovers three previously unknown property violations in TLAPS-Bench, a challenging verification benchmark.",
+    "authors": [
+      "Yueyang Feng",
+      "Qiyuan Zhao",
+      "Dipesh Kafle",
+      "George Pîrlea",
+      "Vasilii Nesterov",
+      "Riyaz Ahuja",
+      "Linard Arquint",
+      "Ilya Sergey"
+    ],
+    "published": "2026-12-14T14:22:53Z",
+    "updated": "2026-12-14T14:22:53Z",
+    "categories": [
+      "cs.PL",
+      "cs.DC",
+      "cs.LO"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.22330v1",
+    "abs_url": "http://arxiv.org/abs/2612.22330v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "reasoning": 0.36
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 36.0,
+      "quality": 52,
+      "novelty": 88.8,
+      "practical": 36,
+      "credibility": 35
+    },
+    "confidence": 51,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 48.4,
+    "score_reasons": [
+      "命中主题：推理时扩展",
+      "优势：新颖 89、质量 52"
+    ],
+    "summary_zh": null
+  },
+  "2612.22658v1": {
+    "paper_id": "2612.22658v1",
+    "title": "ScaleMore: Scaling Object Motion Representations for Robotic Manipulation",
+    "abstract": "World action models often struggle with synthesizing redundant pixels rather than modeling object physical dynamics. To address this, we introduce ScaleMore, a new framework that shifts the focus from pixel generation to spatiotemporal, object-centric motion generation. Our approach comprises three key components: 1) an embodiment-agnostic spatiotemporal motion representation extracting object dynamics from 3D foundation models without cross-embodiment alignment; 2) a large-scale motion pretraining paradigm on unannotated, multi-source videos that exhibits predictable empirical scaling laws; and 3) a joint motion-action post-training integrating motion priors into downstream robot policies via bidirectional attention. By enabling anticipated object dynamics to guide action generation, ScaleMore significantly improves physical reasoning and control. Extensive experiments across diverse simulated and real-world manipulation benchmarks demonstrate that grounding robot policies in scalable object motion representations yields superior generalization and execution performance.",
+    "authors": [
+      "Shouwang Huang",
+      "Zihui Zhang",
+      "Jinxi Li",
+      "Hao Li",
+      "Yafei Yang",
+      "Peng Yun",
+      "Jianan Wang",
+      "Bo Yang"
+    ],
+    "published": "2026-12-14T16:44:34Z",
+    "updated": "2026-12-14T16:44:34Z",
+    "categories": [
+      "cs.RO",
+      "cs.AI",
+      "cs.CG",
+      "cs.CV",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.22658v1",
+    "abs_url": "http://arxiv.org/abs/2612.22658v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "pretraining": 0.36,
+      "post-training": 0.36,
+      "reasoning": 0.18
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 36.0,
+      "quality": 64,
+      "novelty": 87.6,
+      "practical": 27,
+      "credibility": 35
+    },
+    "confidence": 51,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 50.5,
+    "score_reasons": [
+      "命中主题：预训练与优化、微调与对齐、推理时扩展",
+      "优势：新颖 88、质量 64"
+    ],
+    "summary_zh": null
+  },
+  "2612.22787v1": {
+    "paper_id": "2612.22787v1",
+    "title": "LLM Inference as a Learning Rule: Neural Weight Adaptation from Scalar Feedback",
+    "abstract": "Can inference serve as the update rule of a training loop? We place a large language model (LLM) where an optimizer such as Adam normally sits: at every step it reads the evaluated weight vectors with their scalar losses and writes the complete next weight vector, and every valid proposal is executed, whether the loss falls or rises. The LLM sees no examples, labels, or gradients, and the adapted network runs forward passes only. Across three function-fitting targets, six initializations, and two history conditions, a 25-parameter ReLU network receives 1,400 updates in each of 36 trajectories, and the loss keeps falling throughout. The network is small by design, so that each decision can be checked against exact references. The returned loss steers the next step: when 200 recorded requests are sent once as recorded and once with the sign of the last loss change flipped, the LLM reverses its previous step in 67.0% of the replies shown a rise and in 7.5% of those shown a fall. Large drops come from streaks in which it keeps moving the same weights in the same direction with growing steps, and all 31 loss spikes above tenfold are repaired within three steps. A second controller from another model family, with one twentieth of the parameters, repeats the first 500 updates and every intervention: the descent, the repair of spikes, and the need for reasoning recur, and the flipped loss moves its replies in the same direction with a smaller effect (22.5% against 4.0%), while the growth of the steps appears only with the main controller. The strongest numerical optimizers reach lower loss on all three targets at far smaller cost; the loop runs without gradients or step sizes, with the prompt as its design choice, and leaves a readable record of every update.",
+    "authors": [
+      "Zihe Zhao",
+      "Yutao Yue"
+    ],
+    "published": "2026-12-14T17:50:21Z",
+    "updated": "2026-12-14T17:50:21Z",
+    "categories": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.22787v1",
+    "abs_url": "http://arxiv.org/abs/2612.22787v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "pretraining": 0.18,
+      "reasoning": 0.18,
+      "serving": 0.45
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 45.0,
+      "quality": 51,
+      "novelty": 85.8,
+      "practical": 27,
+      "credibility": 35
+    },
+    "confidence": 43,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 50.1,
+    "score_reasons": [
+      "命中主题：预训练与优化、推理时扩展、推理系统",
+      "优势：新颖 86、质量 51"
+    ],
+    "summary_zh": null
   }
 }
