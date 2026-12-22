@@ -1,481 +1,173 @@
 {
-  "date": "2026-12-21",
-  "generated_at": "2026-12-21T06:04:00.193195+00:00",
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T06:56:03.806781+00:00",
   "candidate_count": 180,
   "selected_count": 12,
   "papers": [
     {
-      "paper_id": "2612.31117v1",
-      "title": "Hardware-Aware Language Model Quantization for a Many-Core AI Inference Accelerator",
-      "abstract": "Edge accelerators for ML/AI workloads are designed around trade-offs between peak performance, memory capacity and bandwidth, power, and cost, with vendor economics driven by volume rather than per-unit margin. Because deployed silicon cannot be refreshed on the cadence of model releases, gains must increasingly come from the algorithmic side: pushing out the Pareto frontier of accuracy, memory footprint, and throughput within the constraints of hardware already in the field. Given the extensive work on post-training quantization, we choose it as the primary compression lever and treat it as a full inference-stack optimization problem, jointly optimizing accuracy, storage, and throughput rather than minimizing quantization error alone. We account for hardware features such as supported data formats, computational units, and the instruction set architecture, alongside structural constraints imposed by the runtime and compiler. Beyond the formats natively supported by the hardware, we treat the format design space itself -- element and scale datatypes, group size, and hierarchical scales -- as part of the optimization process, covering standardized block formats such as MXFP and NVFP as well as non-standard constructions. Algorithmically, we evaluate mixed-precision allocation and codebook-based quantization across dense and mixture-of-experts models from 4B to 35B parameters. We share insights on what works well on paper and what actually improves the Pareto frontier for models deployed on edge silicon. We demonstrate our hardware-aware quantization methodology on a many-core edge accelerator with over a thousand RISC-V cores, achieving 38%, 67%, and 24% decode speedups over the llama.cpp K-quant of equal storage at 4.3x, 3.7x and 3.3x weight-memory reduction over BF16, within one point of its mean accuracy, on Qwen3.5-35B-A3B, Qwen3.5-4B, and Llama-3.1-8B respectively.",
+      "paper_id": "2612.34227v1",
+      "title": "Preference Optimization for LLM-Native Music Recommendation",
+      "abstract": "Recommending music for content creation is highly challenging due to extreme reward sparsity. To address this, we cast next-music recommendation as autoregressive generation over discrete Semantic IDs using a Llama-3.2-3B backbone, evaluating three post-training recipes from a shared SFT anchor: Direct Preference Optimization (DPO), Group Relative Policy Optimization (GRPO), and Self-Distillation Policy Optimization (SDPO). Testing on an industrial platform with hundreds of millions of users reveals that only DPO improves upon SFT at the decision-critical end, a result that holds under an alternate Semantic-ID codebook, and at roughly 7-16x lower computational training cost. Conversely, the on-policy options fail, and direct entropy and rollout-diversity measurements locate why: the low-entropy SFT anchor still samples distinct rollouts, but not rollouts a sparse reward can tell apart, so GRPO's group advantages vanish and SDPO's feedback-conditioned teacher never separates from its student. Interventions that manufacture sampling diversity without making it reward-bearing do not help and often collapse recall entirely. Ultimately, simple preference optimization stands as a much stronger default for sparse-reward generative recommendation than elaborate on-policy or distillation-based architectures.",
       "authors": [
-        "Muhammad Ahmad",
-        "Khurram Usman Mazher",
-        "Taimur Ahmad",
-        "Nouman Amir",
-        "Saad Bin Nasir"
+        "Yihan Wu",
+        "Longfei Yun",
+        "Zhuosheng Liu",
+        "Ziyun Xu",
+        "Fei Liu",
+        "Xuexin Ren",
+        "Yiting Kong",
+        "Mingze Gao",
+        "Guohao Xiao",
+        "Pengfei Wang",
+        "Xiangjun Fan",
+        "Wenjie Fu",
+        "Hong Yan",
+        "Haoran Liu",
+        "Junfeng Pan"
       ],
-      "published": "2026-12-18T16:39:06Z",
-      "updated": "2026-12-18T16:39:06Z",
+      "published": "2026-12-21T07:52:39Z",
+      "updated": "2026-12-21T07:52:39Z",
       "categories": [
         "cs.AI"
       ],
-      "pdf_url": "https://arxiv.org/pdf/2612.31117v1",
-      "abs_url": "http://arxiv.org/abs/2612.31117v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.34227v1",
+      "abs_url": "http://arxiv.org/abs/2612.34227v1",
       "source": "arXiv",
       "venue": null,
       "code_url": null,
       "cited_by_count": null,
       "topic_scores": {
-        "post-training": 0.18,
-        "serving": 0.18,
-        "efficiency": 0.81
+        "post-training": 0.99,
+        "efficiency": 0.36
       },
       "semantic_score": null,
       "personal_score": null,
       "score_breakdown": {
-        "relevance": 81.0,
-        "quality": 72,
-        "novelty": 87.0,
-        "practical": 68,
+        "relevance": 99.0,
+        "quality": 50,
+        "novelty": 89.1,
+        "practical": 41,
+        "credibility": 35
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 71.7,
+      "score_reasons": [
+        "命中主题：微调与对齐、压缩与高效推理",
+        "优势：匹配 99、新颖 89"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.34066v1",
+      "title": "Value-Flow DPO: Single-Stage Preference Optimization Provably Equivalent to RLHF",
+      "abstract": "Direct preference optimization (DPO) aligns language models in a single training stage, offering a simpler and more stable alternative to the two-stage pipeline of reinforcement learning from human feedback (RLHF). Yet despite being derived from the RLHF objective, DPO fails to reproduce the desirable properties of RLHF: it learns only from offline preference data without on-policy learning, and it does not effectively regularize the policy toward the reference model. In this paper, we first prove that DPO provably deviates from RLHF in both respects. We then trace this inequivalence to a gap in DPO's derivation: the change of variables from rewards to Q-functions silently drops the reward-boundedness constraint that makes RLHF's KL-regularized RL stage well posed. Reinstating this constraint, which takes the form of a Bellman constraint on Q-functions, yields Value-Flow Direct Preference Optimization (VfDPO). We prove that VfDPO is equivalent to RLHF and thus inherits its bound on the divergence from the reference policy. Crucially, the Bellman constraint induces a value flow, from which VfDPO takes its name: it propagates both the successor Q-values and the reference log-probability into the current Q-value, carrying out KL-regularized RL through dynamic programming. Experiments show that VfDPO clearly outperforms DPO and its variants, while keeping the policy closer to the reference model and mitigating the forgetting of general capabilities. To our knowledge, VfDPO is the first single-stage preference optimization method that is provably equivalent to RLHF.",
+      "authors": [
+        "Tian Xu",
+        "Bohan Yang",
+        "Chenyang Wang",
+        "Runze Wang",
+        "Zhiheng Yao",
+        "Yi-Chen Li",
+        "Pengyuan Wang",
+        "Yang Yu"
+      ],
+      "published": "2026-12-21T05:36:22Z",
+      "updated": "2026-12-21T05:36:22Z",
+      "categories": [
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.34066v1",
+      "abs_url": "http://arxiv.org/abs/2612.34066v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 1.0
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 100.0,
+        "quality": 40,
+        "novelty": 86.6,
+        "practical": 18,
         "credibility": 35
       },
       "confidence": 51,
       "risk_zh": null,
       "llm_scores": {},
-      "score": 73.4,
+      "score": 66.6,
       "score_reasons": [
-        "命中主题：微调与对齐、推理系统、压缩与高效推理",
-        "优势：新颖 87、匹配 81"
+        "命中主题：微调与对齐",
+        "优势：匹配 100、新颖 87"
       ],
       "summary_zh": null
     },
     {
-      "paper_id": "2612.31103v1",
-      "title": "Joint Runtime Optimization of Expert Count and Precision for Efficient On-Device MoE Inference",
-      "abstract": "Mixture-of-Experts (MoE) models offer high model capacity with relatively low computation per token, making them attractive for on-device large language model inference. However, their large memory footprint necessitates expert offloading on memory-constrained devices, where storage I/O remains a major bottleneck despite caching and prefetching. Existing approaches reduce expert weight demand through expert skipping and mixed-precision quantization, but largely leave the input-dependent trade-off between expert count and precision underexplored at runtime. We present an on-device MoE inference system that jointly optimizes expert count and per-expert precision for each token and MoE layer under a shared average bit budget. Our system employs calibration-aware error prediction to evaluate candidate configurations without executing their experts, and combines phase-aware sensitivity estimation with online budget control to adaptively allocate bits across tokens and layers. Experiments with Qwen3-30B-A3B on Jetson Orin Nano and Google Pixel 11 demonstrate 2.45-4.15x decoding speedups and reduces decoding energy per token by 49.9-73.8% compared with uniform 4-bit quantization, while limiting average accuracy loss to 1.31-3.02 percentage points relative to BF16. Compared with dynamic precision allocation using empirically optimized fixed expert counts, our approach achieves 2.52-5.20 percentage points higher average accuracy across four benchmarks at matched bit budgets and faster inference at comparable accuracy. Compared with MoE-APEX, a recent state-of-the-art expert offloading system with adaptive expert precision and skipping, our system achieves an average decoding speedup of 2.25x across both devices with only a 1.44 percentage point reduction in generation benchmark accuracy.",
+      "paper_id": "2612.34111v1",
+      "title": "Hierarchical Adaptive Token Offloading for Device-Edge Collaborative LLM Inference with Speculative Decoding",
+      "abstract": "Intelligent end devices, such as robots, vehicles, and drones, increasingly require latency-sensitive and computation-intensive large language model (LLM) inference services. Token offloading enables collaborative inference between end devices and edge servers across both prefill and decode. During prefill, prompt tokens are partitioned into chunks and routed to suitable nodes for processing and KV cache construction. During decode, speculative decoding allows device-side small models to generate draft tokens, which are offloaded to an edge-side target model for parallel verification. However, prefill and decode compete for shared computing, communication, and storage resources, while speculative decoding introduces frequent device-edge interactions and rapidly varying draft-token states. The scheduling machanism needs to simultaneously adapt to system-wide resource variations and fine-grained token-generation dynamics. In this article, we propose a hierarchical adaptive token offloading (HATO) framework for device-edge collaborative LLM inference. The framework maximizes system-wide token throughput subject to target-model output quality, device energy budgets, and per-request latency constraints. At the task level, a load-adaptive scheduler dynamically allocates resources between prefill and decode according to the system load and determines prompt-token chunk routing. Within the allocated decode resource budget, token-level scheduling adaptively controls draft-token offloading and pipelined multi-user verification during decode. Through a case study, we demonstrate the system-wide token throughput gains of HATO under varying system loads and increasing numbers of concurrent devices.",
       "authors": [
-        "Changjo Lee",
-        "Suhwan Kim",
-        "Myeonggyun Han"
+        "Zengzipeng Tang",
+        "Yuxuan Sun",
+        "Jialin Dong",
+        "Sheng Zhou",
+        "Zhisheng Niu"
       ],
-      "published": "2026-12-18T16:31:32Z",
-      "updated": "2026-12-18T16:31:32Z",
+      "published": "2026-12-21T06:21:10Z",
+      "updated": "2026-12-21T06:21:10Z",
       "categories": [
-        "cs.DC",
-        "cs.CL",
-        "cs.LG"
+        "cs.NI",
+        "cs.DC"
       ],
-      "pdf_url": "https://arxiv.org/pdf/2612.31103v1",
-      "abs_url": "http://arxiv.org/abs/2612.31103v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.34111v1",
+      "abs_url": "http://arxiv.org/abs/2612.34111v1",
       "source": "arXiv",
       "venue": null,
       "code_url": null,
       "cited_by_count": null,
       "topic_scores": {
-        "pretraining": 0.63,
-        "efficiency": 0.18
+        "serving": 1.0
       },
       "semantic_score": null,
       "personal_score": null,
       "score_breakdown": {
-        "relevance": 63.0,
-        "quality": 90,
-        "novelty": 81.2,
-        "practical": 59,
-        "credibility": 35
-      },
-      "confidence": 67,
-      "risk_zh": null,
-      "llm_scores": {},
-      "score": 69.6,
-      "score_reasons": [
-        "命中主题：预训练与优化、压缩与高效推理",
-        "优势：质量 90、新颖 81"
-      ],
-      "summary_zh": null
-    },
-    {
-      "paper_id": "2612.30841v1",
-      "title": "EmbedKV: Scalable KV Cache Compression via Embedded Transform Coding",
-      "abstract": "A key-value (KV) cache stored remotely must be sent over links whose bandwidth differs between requests. Entropy-coded KV codecs such as CacheGen and KVTC fix their rate at encoding, so serving several rates means storing several copies. EmbedKV is an embedded transform codec that encodes a KV cache once. It decorrelates the channels of all layers with a Karhunen-Loeve transform, weights the distortion by the measured sensitivity, and entropy codes the coefficients as dead-zone bit planes on the GPU. The bit planes are ordered by rate-distortion slope as in JPEG 2000, so the complete segments of any prefix decode to a lower-rate cache. On eight LongBench tasks with Qwen2.5-7B and Llama-3.1-8B, one stream is statistically indistinguishable from the BF16 score from 0.5 bits per element (bpe, 32x) and keeps 95% of it at 0.13-0.24 bpe (67-123x). At 0.25 bpe it scores 57.5 and 60.9, on par with KVTC at twice the rate (57.9 and 60.3 at 0.51 and 0.52 bpe). On two vision-language models it is at most one point below BF16 at 0.25 bpe on seven of eight model-dataset pairs. A 31.5k-token context reaches its first token in 0.09 s at 10 Gbit/s, versus 0.96 s for recomputation.",
-      "authors": [
-        "Xiaobo Zhao",
-        "Peng Yuan Zhou",
-        "Daniel E. Lucani"
-      ],
-      "published": "2026-12-18T14:19:51Z",
-      "updated": "2026-12-18T14:19:51Z",
-      "categories": [
-        "cs.LG",
-        "cs.IT"
-      ],
-      "pdf_url": "https://arxiv.org/pdf/2612.30841v1",
-      "abs_url": "http://arxiv.org/abs/2612.30841v1",
-      "source": "arXiv",
-      "venue": null,
-      "code_url": null,
-      "cited_by_count": null,
-      "topic_scores": {
-        "serving": 0.63,
-        "efficiency": 0.45
-      },
-      "semantic_score": null,
-      "personal_score": null,
-      "score_breakdown": {
-        "relevance": 63.0,
-        "quality": 63,
-        "novelty": 87.0,
-        "practical": 68,
-        "credibility": 35
-      },
-      "confidence": 43,
-      "risk_zh": null,
-      "llm_scores": {},
-      "score": 64.4,
-      "score_reasons": [
-        "命中主题：推理系统、压缩与高效推理",
-        "优势：新颖 87、实用 68"
-      ],
-      "summary_zh": null
-    },
-    {
-      "paper_id": "2612.30995v1",
-      "title": "Beyond Weight Reconstruction: Layer-Wise Compression Sensitivity in Large Language Models",
-      "abstract": "Post-training compression via low-rank matrix factorizations and tensor networks offers an efficient way to reduce the memory and inference costs of large language models (LLMs) without retraining. However, standard decompositions minimize unweighted reconstruction error in weight space, overlooking the anisotropic nature of input activation distributions. Through layer-wise sensitivity analyses, we show that functional degradation under compression is highly non-uniform across transformer depth, with specific layers exhibiting extreme fragility. Most notably, compressing the layer-2 MLP of Qwen3-1.7B triggers catastrophic functional collapse even at low compression ratios, an anomaly missed by conventional weight-space diagnostics, yet sharply exposed by activation- and Fisher-weighted error metrics. To address this discrepancy within tensor-network compression, we introduce the Activation-Aware Matrix Product Operator (AMPO), a post-training formulation that rescales input channels using empirical activation statistics prior to sequential TT-SVD truncation and compensates for the scaling at inference time without fine-tuning, alongside a gradient-derived, Fisher-like extension (FWMPO). Through controlled, rank-matched comparisons against matrix factorizations (SVD and ASVD) across Qwen3-1.7B and Qwen3-8B, spanning single-layer sweeps and simultaneous multi-layer compression at 10% and 20% global parameter reduction, we demonstrate that AMPO prevents catastrophic collapse in acutely sensitive layers and consistently lowers perplexity over weight-only MPO on WikiText-2 and Penn Treebank. Nevertheless, gains across the broader network remain modest and residual fragility persists in early attention layers, indicating that effective post-training compression requires pairing functional preconditioning with sensitivity-aware rank allocation.",
-      "authors": [
-        "Jorge Martínez Martín",
-        "Jordi Duch",
-        "Alejandro Mata Ali",
-        "Miguel Franco Hernando",
-        "Sergio Muñiz Subiñas",
-        "Javier Sedano",
-        "Kevin Monsálvez Pozo"
-      ],
-      "published": "2026-12-18T15:41:49Z",
-      "updated": "2026-12-18T15:41:49Z",
-      "categories": [
-        "cs.LG",
-        "cs.CL"
-      ],
-      "pdf_url": "https://arxiv.org/pdf/2612.30995v1",
-      "abs_url": "http://arxiv.org/abs/2612.30995v1",
-      "source": "arXiv",
-      "venue": null,
-      "code_url": null,
-      "cited_by_count": null,
-      "topic_scores": {
-        "post-training": 0.36,
-        "efficiency": 0.81
-      },
-      "semantic_score": null,
-      "personal_score": null,
-      "score_breakdown": {
-        "relevance": 81.0,
-        "quality": 42,
-        "novelty": 88.2,
-        "practical": 45,
-        "credibility": 35
-      },
-      "confidence": 35,
-      "risk_zh": null,
-      "llm_scores": {},
-      "score": 63.2,
-      "score_reasons": [
-        "命中主题：微调与对齐、压缩与高效推理",
-        "优势：新颖 88、匹配 81"
-      ],
-      "summary_zh": null
-    },
-    {
-      "paper_id": "2612.30824v1",
-      "title": "Where to Recompute: Learning Recoverability for Compute-Efficient LLM Reasoning",
-      "abstract": "Test-time computation strengthens large language model reasoning only when the additional work changes the answer that the system ultimately returns, so deciding where and how much to recompute is central to compute-efficient inference. Existing methods face two challenges in making this decision. First, they target candidate correctness, continuation progress, or search coverage, yet a frozen selector can reject a repair or let a higher-scoring error replace a correct answer, so better generation does not by itself yield a better returned answer. Second, question-level allocation does not directly estimate the post-selection value of retaining a particular prefix and assigning it a continuation budget. To address the first challenge, we propose Recoverability-Aware Value of Computation (RAVEC), which learns the post-selection repair and damage of each prefix intervention from randomized same-parent interventions with a frozen generator and selector, and we prove a selector-gating identity under which changing only the selector can reverse the optimal intervention. To address the second challenge, we develop finite-horizon control over reopening positions, suffix budgets, and stopping, prove that path information improves on the best coarser policy exactly when its decision value exceeds estimation regret, and sharpen within-parent action ordering through parent-centered fitting without additional rollouts. Across 14 open models and 12 benchmarks, RAVEC improves core macro accuracy over adapted persistent-pool search (PB-SMC) by 1.34 points on average at equal expected operations, and at matched accuracy it reduces computation by 20.8% on MATH-500 and 25.4% on LiveCodeBench, and by 8.9% and 10.2% relative to a tuned full-pool PB-SMC variant with broader historical-prefix access.",
-      "authors": [
-        "Haoyu Wang",
-        "Guangyuan Dong",
-        "Xiaoguang Zhu",
-        "Jiachen Luo",
-        "Haoran Liu",
-        "Liang He"
-      ],
-      "published": "2026-12-18T14:10:07Z",
-      "updated": "2026-12-18T14:10:07Z",
-      "categories": [
-        "cs.AI",
-        "cs.CL"
-      ],
-      "pdf_url": "https://arxiv.org/pdf/2612.30824v1",
-      "abs_url": "http://arxiv.org/abs/2612.30824v1",
-      "source": "arXiv",
-      "venue": null,
-      "code_url": null,
-      "cited_by_count": null,
-      "topic_scores": {
-        "reasoning": 0.63
-      },
-      "semantic_score": null,
-      "personal_score": null,
-      "score_breakdown": {
-        "relevance": 63.0,
-        "quality": 63,
-        "novelty": 84.1,
-        "practical": 27,
-        "credibility": 35
-      },
-      "confidence": 43,
-      "risk_zh": null,
-      "llm_scores": {},
-      "score": 59.6,
-      "score_reasons": [
-        "命中主题：推理时扩展",
-        "优势：新颖 84、匹配 63"
-      ],
-      "summary_zh": null
-    },
-    {
-      "paper_id": "2612.31105v1",
-      "title": "Padding-Aware Adaptive Speculative Decoding for Efficient Deterministic LLM Serving",
-      "abstract": "Fixed-shape execution enables reproducible large language model (LLM) serving by maintaining consistent target-model execution conditions across varying batches. However, when the active batch is smaller than the fixed execution capacity, reserved token positions are wasted as padding. We present a deterministic LLM serving system that reuses these positions for speculative verification without changing the target execution shape. Our system predicts candidate acceptance and decoding-round cost to jointly select batch-wide drafting depth and per-request verification lengths, balancing expected token progress against speculation overhead. Fixed-shape verification, position-consistent token selection, and committed-prefix state management support reproducible execution across decoding rounds. On an NVIDIA H200 GPU with Qwen3-32B, our system reduces mean end-to-end latency by 37.9-59.6% and mean time per output token by 25.0-47.2% relative to CoRun across 1-5 QPS. In a representative workload, it improves forward-execution decode efficiency by 1.53x. Tests across varying batching and speculation conditions show identical output token sequences and selected-token log probabilities. These results demonstrate that otherwise padded fixed-shape capacity can improve serving efficiency while preserving reproducibility in the evaluated configurations.",
-      "authors": [
-        "Jaeyeong Park",
-        "Changjo Lee",
-        "Myeonggyun Han"
-      ],
-      "published": "2026-12-18T16:31:53Z",
-      "updated": "2026-12-18T16:31:53Z",
-      "categories": [
-        "cs.DC",
-        "cs.CL",
-        "cs.LG"
-      ],
-      "pdf_url": "https://arxiv.org/pdf/2612.31105v1",
-      "abs_url": "http://arxiv.org/abs/2612.31105v1",
-      "source": "arXiv",
-      "venue": null,
-      "code_url": null,
-      "cited_by_count": null,
-      "topic_scores": {
-        "serving": 0.45
-      },
-      "semantic_score": null,
-      "personal_score": null,
-      "score_breakdown": {
-        "relevance": 45.0,
-        "quality": 63,
-        "novelty": 84.9,
-        "practical": 77,
-        "credibility": 35
-      },
-      "confidence": 43,
-      "risk_zh": null,
-      "llm_scores": {},
-      "score": 58.4,
-      "score_reasons": [
-        "命中主题：推理系统",
-        "优势：新颖 85、实用 77"
-      ],
-      "summary_zh": null
-    },
-    {
-      "paper_id": "2612.31084v1",
-      "title": "One Model, Two Speeds: Self-Distilling Reasoning Marginals into Calibrated Decision Modes",
-      "abstract": "Modern Language Models (LMs) have shown remarkable capabilities in industrial applications. LMs with reasoning are proven to be even more powerful but the expensive and time-consuming reasoning process and uncalibrated decisions undermine their practicality in large-scale production data. Recent calibrated decision models, are trained to make fast calibrated decisions which are promising in large-scale use cases. However, their capability is hindered by the lack of deep thinking. In this paper, we show that a single LM can be both reasoning model and decision model. The core to bridge this gap is our multi-view theory of self consistency. It emits reasoning marginals directly by self-distillation from LMs' own rollouts while preserving the structure of their residual uncertainty. We theoretically study what to distill from reasoning modes to decision modes and conducted experiments to systematically study how reasoning marginals can benefit calibrated decisions. Our two-speed design demonstrates improvement on both accuracy and calibration without reasoning overhead.",
-      "authors": [
-        "Wenliang Zhong",
-        "Qi Li",
-        "Kushal Kumar",
-        "Prashant Mathur",
-        "Abhishek Dan",
-        "Rob Barton"
-      ],
-      "published": "2026-12-18T16:21:46Z",
-      "updated": "2026-12-18T16:21:46Z",
-      "categories": [
-        "cs.LG"
-      ],
-      "pdf_url": "https://arxiv.org/pdf/2612.31084v1",
-      "abs_url": "http://arxiv.org/abs/2612.31084v1",
-      "source": "arXiv",
-      "venue": null,
-      "code_url": null,
-      "cited_by_count": null,
-      "topic_scores": {
-        "reasoning": 0.81,
-        "efficiency": 0.18
-      },
-      "semantic_score": null,
-      "personal_score": null,
-      "score_breakdown": {
-        "relevance": 81.0,
-        "quality": 31,
-        "novelty": 85.4,
-        "practical": 27,
-        "credibility": 35
-      },
-      "confidence": 43,
-      "risk_zh": null,
-      "llm_scores": {},
-      "score": 58.0,
-      "score_reasons": [
-        "命中主题：推理时扩展、压缩与高效推理",
-        "优势：新颖 85、匹配 81"
-      ],
-      "summary_zh": null
-    },
-    {
-      "paper_id": "2612.31065v1",
-      "title": "Think Smarter, Focus Wisely: Adaptive Cognitive Allocation for LLM Reasoning",
-      "abstract": "Encouraging longer chains of thought is a common design practice for improving LLM reasoning. However, recent studies show that thinking more can backfire. In response, prior studies have typically employed augmented reasoning strategies to enhance performance. While these approaches often improve reasoning robustness and yield higher accuracy, they may also generate excessively long chains, which introduce redundant checks, demand disproportionate reasoning effort, and ultimately lead to inefficient consumption of cognitive resources. This paper introduces Adaptive Reasoning via Cognitive Allocation (ARCA), a structured reasoning framework that adaptively allocates cognitive resources across reasoning phases based on their reasoning state, thereby mitigating the efficiency-accuracy trade-off. The core idea of ARCA is to structure the reasoning procedure into classified phases, while grounding the process and suppressing incoherent drift. Within each phase, ARCA generates candidate directions and employs a Borda-Aggregated selector to identify the most promising ones, while steering inference along phase-aware directions and pruning redundant exploration. Through the dynamic allocation of cognitive resources, the proposed ARCA framework can achieve a balance between accuracy and efficiency. Across six reasoning benchmarks, ARCA consistently outperforms strong baselines, either in terms of enhanced accuracy or reduced reasoning cost.",
-      "authors": [
-        "Haosheng Chen",
-        "Yun Hua",
-        "Xiangfeng Xu",
-        "Wenhao Li",
-        "Xiangfeng Wang"
-      ],
-      "published": "2026-12-18T16:11:58Z",
-      "updated": "2026-12-18T16:11:58Z",
-      "categories": [
-        "cs.AI"
-      ],
-      "pdf_url": "https://arxiv.org/pdf/2612.31065v1",
-      "abs_url": "http://arxiv.org/abs/2612.31065v1",
-      "source": "arXiv",
-      "venue": null,
-      "code_url": null,
-      "cited_by_count": null,
-      "topic_scores": {
-        "reasoning": 0.63
-      },
-      "semantic_score": null,
-      "personal_score": null,
-      "score_breakdown": {
-        "relevance": 63.0,
-        "quality": 49,
+        "relevance": 100.0,
+        "quality": 22,
         "novelty": 85.1,
         "practical": 36,
         "credibility": 35
       },
-      "confidence": 59,
-      "risk_zh": null,
-      "llm_scores": {},
-      "score": 57.0,
-      "score_reasons": [
-        "命中主题：推理时扩展",
-        "优势：新颖 85、匹配 63"
-      ],
-      "summary_zh": null
-    },
-    {
-      "paper_id": "2612.31345v1",
-      "title": "AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning",
-      "abstract": "While proprietary vision-language models (VLMs) have demonstrated remarkable performance in robot manipulation, the recipe for training a corresponding open-source robot-use agent remains an open question. To this end, we present AuroRUA, a robot-use agent trained with a proper harness and an effective self-training scheme. We design a harness comprising a complementary toolset, offering alternative perception and execution solutions in challenging tasks while remaining simple to learn. We further propose reflective fine-tuning (ReF$^2$T), a reflection-guided self-training method that improves the agent by learning from its own mistake-recovery trajectories. Unlike unguided self-exploration from the beginning of a task, ReF$^2$T guides the agent on both where to explore, by resuming exploration from the turn at the root of the failure, and how to explore, by leveraging reflections from an audit agent to discover more promising solutions. This enables more effective and targeted learning from failures. Trained with LIBERO assets in pure simulation with a single Franka arm, AuroRUA generalizes effectively to real-world unseen objects and tasks, using previously unseen AgileX Piper single-arm and bimanual setups. Quantitatively, AuroRUA achieves an 80.9% success rate on all four suites of LIBERO-PRO, with better generalization on ManiSkill3 than prior methods. Additionally, AuroRUA executes 5-50$\\times$ faster than prior methods with extensive reasoning.",
-      "authors": [
-        "Rui Li",
-        "Zexin He",
-        "Chengkai Jin",
-        "Zhi Hou",
-        "Xingang Pan"
-      ],
-      "published": "2026-12-18T18:53:37Z",
-      "updated": "2026-12-18T18:53:37Z",
-      "categories": [
-        "cs.RO",
-        "cs.AI"
-      ],
-      "pdf_url": "https://arxiv.org/pdf/2612.31345v1",
-      "abs_url": "http://arxiv.org/abs/2612.31345v1",
-      "source": "arXiv",
-      "venue": null,
-      "code_url": null,
-      "cited_by_count": null,
-      "topic_scores": {
-        "post-training": 0.63,
-        "reasoning": 0.18
-      },
-      "semantic_score": null,
-      "personal_score": null,
-      "score_breakdown": {
-        "relevance": 63.0,
-        "quality": 54,
-        "novelty": 86.7,
-        "practical": 18,
-        "credibility": 35
-      },
       "confidence": 35,
       "risk_zh": null,
       "llm_scores": {},
-      "score": 56.7,
+      "score": 63.5,
       "score_reasons": [
-        "命中主题：微调与对齐、推理时扩展",
-        "优势：新颖 87、匹配 63"
+        "命中主题：推理系统",
+        "优势：匹配 100、新颖 85"
       ],
       "summary_zh": null
     },
     {
-      "paper_id": "2612.31031v1",
-      "title": "Language Model Adaptation for the French Defense Domain",
-      "abstract": "Adapting language models to domains is essential for real-world applications while preserving general language capabilities. In this work, initiated in the context of the EvalLLM2025 challenge organized by AMIAD, we address the double challenge of domain and language adaptation by adapting large language models for the French defense sector. We frame this setting as a practical trade-off between domain knowledge acquisition, preservation of instruction-following abilities, and adaptation cost. Our approach combines high-quality adaptation data, a multi-faceted evaluation protocol, and a straightforward pipeline mixing continued pre-training with instruction fine-tuning. Experiments show that instruction fine-tuning alone is a strong baseline, while continued pre-training can improve factual domain knowledge but may degrade generation quality and instruction following unless followed by sufficiently diverse instruction tuning. Contrastive experiments further suggest that stronger general-purpose base models are not necessarily easier to adapt. The models and releasable controlled datasets are available at https://huggingface.co/collections/Orange/french-defense-lms.",
+      "paper_id": "2612.33838v1",
+      "title": "SyntDiaLLM: Syntax-aware Continual Pre-training for Dialects of English",
+      "abstract": "We present a syntax-aware approach to continually pre-train language models for dialects of English: SYNTDIALLM. It combines next-token prediction,multi-token lookahead (t + 2),and dependency tree-depth supervision with progressive dialect exposure (15%, 40%, and 75% of the training mix). Utilising the Australian, Singaporean, Nigerian, and US English corpora from the International Corpus of English, we first visualise the relationships between our dialects of interest. Across three random seeds on a held-out dialectal benchmark (1,000 pairs per variety), SYNTDIALLM substantially lowers perplexity relative to unadapted baselines while achieving preference accuracy comparable to standard next-token continual pre-training (NTP-CPT). On zero-shot evaluation on the Quora Question Pairs task from GLUE (N =2,000), SYNTDIALLM on GPT-2 achieves 44.23% standard accuracy compared with 42.60% for base GPT-2 and 41.08% for NTP-CPT. Across Australian, Nigerian, and Singaporean morphosyntactic perturbations, it achieves a mean accuracy of 46.16%, compared with 42.91% for NTP-CPT.",
       "authors": [
-        "Ismaël Rousseau",
-        "Claire Perroux",
-        "Pierre Adam",
-        "Thomas Girault",
-        "Lionel Delphin-Poulat",
-        "Morgan Veyret",
-        "Gwénolé Lecorvé",
-        "Géraldine Damnati"
+        "Rashini Liyanarachchi",
+        "Aditya Joshi",
+        "Diptesh Kanojia"
       ],
-      "published": "2026-12-18T15:57:44Z",
-      "updated": "2026-12-18T15:57:44Z",
+      "published": "2026-12-21T02:00:45Z",
+      "updated": "2026-12-21T02:00:45Z",
       "categories": [
-        "cs.CL"
-      ],
-      "pdf_url": "https://arxiv.org/pdf/2612.31031v1",
-      "abs_url": "http://arxiv.org/abs/2612.31031v1",
-      "source": "arXiv",
-      "venue": null,
-      "code_url": null,
-      "cited_by_count": null,
-      "topic_scores": {
-        "pretraining": 0.18,
-        "post-training": 0.36
-      },
-      "semantic_score": null,
-      "personal_score": null,
-      "score_breakdown": {
-        "relevance": 36.0,
-        "quality": 49,
-        "novelty": 87.5,
-        "practical": 36,
-        "credibility": 35
-      },
-      "confidence": 59,
-      "risk_zh": null,
-      "llm_scores": {},
-      "score": 47.4,
-      "score_reasons": [
-        "命中主题：预训练与优化、微调与对齐",
-        "优势：新颖 88、质量 49"
-      ],
-      "summary_zh": null
-    },
-    {
-      "paper_id": "2612.31016v1",
-      "title": "Incoherent Feedback: Eliminating Residual-Stream Massive Activations in Orthogonalized Pretraining",
-      "abstract": "Even when every trunk matrix of a 9B Mixtureof-Experts Transformer uses rotation-equivariant Muon, one late-layer residual coordinate still absorbs nearly half of the final normalization input energy because embeddings and the output head remain on AdamW. We trace these massive activations to a three-link feedback loop with the language-model head: cross-entropy calibration injects a token-shared gradient along the hidden-state mean (with or without explicit vocabulary biases), head-side AdamW breaks rotational symmetry, and shared coordinates feed that axis back into the trunk. We cut this loop with HadaSmooth, a fixed Kronecker Hadamard rotation between final normalization and the output head, supplying the missing boundary piece for orthogonalized pretraining. HadaSmooth adds zero parameters, adds negligible overhead, and folds algebraically into the head (Wdeploy <- WH) for zero-overhead inference. In 9B pretraining, HadaSmooth cuts late-layer top-1 channel energy by 54x and peak amplitude by 8.5x, matches bf16 loss and zero-shot accuracy (59.61% vs. 58.92%), and reduces integer PTQ degradation up to 25.4x (29.6x with Frozen-γ). Code: https://github.com/BellXP/HadaSmooth.",
-      "authors": [
-        "Peng Xu",
-        "Jiacheng Sun"
-      ],
-      "published": "2026-12-18T15:52:24Z",
-      "updated": "2026-12-18T15:52:24Z",
-      "categories": [
+        "cs.CL",
         "cs.AI"
       ],
-      "pdf_url": "https://arxiv.org/pdf/2612.31016v1",
-      "abs_url": "http://arxiv.org/abs/2612.31016v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.33838v1",
+      "abs_url": "http://arxiv.org/abs/2612.33838v1",
       "source": "arXiv",
       "venue": null,
       "code_url": null,
@@ -487,39 +179,142 @@
       "personal_score": null,
       "score_breakdown": {
         "relevance": 63.0,
-        "quality": 42,
-        "novelty": 87.9,
-        "practical": 32,
+        "quality": 72,
+        "novelty": 88.4,
+        "practical": 18,
         "credibility": 35
       },
-      "confidence": 35,
+      "confidence": 51,
       "risk_zh": null,
       "llm_scores": {},
-      "score": 55.2,
+      "score": 61.7,
       "score_reasons": [
         "命中主题：预训练与优化",
-        "优势：新颖 88、匹配 63"
+        "优势：新颖 88、质量 72"
       ],
       "summary_zh": null
     },
     {
-      "paper_id": "2612.31018v1",
-      "title": "Thinking Slow about Ethics: Theory of Mind and the Limits of Neural Moral Reasoning",
-      "abstract": "Kahneman's distinction between automatic System~1 and deliberative System 2 reasoning offers a unifying, functional frame for three open problems in ethical AI: measuring what large language models do, verifying when their reasoning is auditable, and specifying the cognitive structure moral agency requires. We argue as a hypothesis extending Kahneman's framework, as previously applied to reasoning in AI, arguing that moral coordination between agents cannot be reduced to an individual-agent capacity: System 2-like deliberation in this relational sense is engaged when we model another agent's beliefs, desires, and intentions. Theory of Mind is therefore a constitutive mechanism of moral reasoning, a substantial domain though not the whole of moral reasoning. Systems lacking verifiable Theory of Mind across the full belief-desire-intention triad cannot perform the recognition that this form of moral coordination requires. They are not immoral but incomplete with respect to it, and that incompleteness is, for belief and conditionally for desire, measurable within the framework we propose.",
+      "paper_id": "2612.33962v1",
+      "title": "MedDoX: Multi-Agent Experience Learning for Document-Grounded Clinical Reasoning",
+      "abstract": "Although large language models (LLMs) achieve impressive performance on medical question answering, real-world clinical reasoning requires integrating external documents, yet fine-tuning and snippet-based retrieval methods fail to provide sufficient contextual information. We propose MedDoX, an agentic framework that transforms medical documents into an expandable repository of reasoning experience. Inspired by human medical learning, we view a multi-agent system as a self-evolving experience synthesis engine, to simulate progressive learning from target documents. The resulting structured experiences are evidence-grounded and directly reusable as in-context learning exemplars, enabling plug-and-play adaptation of any foundation model without parameter updates. Experimental results on rare-disease clinical guideline benchmark show consistent improvements across both open-source and commercial models: Qwen3.5-9B achieves a 10.43 pp Top-1 accuracy absolute gain on the subset of RareArena, surpassing GPT-4o by 9.01 pp, while GPT-4o further improved by +16.2% and GPT-5.2 by +7.4% relatively. MedDoX also demonstrated its performance on CMExam and MedQA in evidence-based experiments. These results show that experience learning offers a scalable mechanism for integrating evolving knowledge into LLMs for reliable reasoning.",
       "authors": [
-        "Jessica Ciupa",
-        "Nijesh Upreti",
-        "Vaishak Belle",
-        "Chris Sypherd",
-        "Ambrose Brown"
+        "Siqing Li",
+        "Luming Yang",
+        "Yixia Li",
+        "Hong-Yu Zhou",
+        "Guanhua Chen"
       ],
-      "published": "2026-12-18T15:52:48Z",
-      "updated": "2026-12-18T15:52:48Z",
+      "published": "2026-12-21T04:05:22Z",
+      "updated": "2026-12-21T04:05:22Z",
       "categories": [
-        "cs.AI"
+        "cs.CL",
+        "cs.MA"
       ],
-      "pdf_url": "https://arxiv.org/pdf/2612.31018v1",
-      "abs_url": "http://arxiv.org/abs/2612.31018v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.33962v1",
+      "abs_url": "http://arxiv.org/abs/2612.33962v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.18,
+        "reasoning": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 60,
+        "novelty": 87.1,
+        "practical": 27,
+        "credibility": 35
+      },
+      "confidence": 51,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 59.3,
+      "score_reasons": [
+        "命中主题：微调与对齐、推理时扩展",
+        "优势：新颖 87、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.34146v1",
+      "title": "REPRISE: Efficient Long-Context Diffusion Inference via Distillation through Reused KV Caches",
+      "abstract": "Bidirectional diffusion language models repeatedly recompute key-value (KV) states for long prompts during generation, incurring substantial inference cost. Sparse attention and cache reuse reduce this cost; adapting models to these approximate states helps preserve generation quality. We propose REPRISE, which distills a frozen dense teacher into a student using sparse attention and reused caches. Selective replay exploits generation refreshes that overwrite historical generation KV, rebuilding only the cache computations required by selected predictions so later losses train prompt-cache construction. Inference combines sparse prompt attention with separate prompt and generation refresh schedules. We evaluate UltraLLaDA-8B on RULER and LongBench V1/V2. Under shared parallel decoding, REPRISE achieves 5.05$\\times$ and 1.55$\\times$ complete-generation speedups over Dual Cache on RULER 32K and LongBench V1 subsets, respectively, with an 8.59-point RULER score gain. In matched later-block tests with fixed trajectories and identical selected losses, selective replay matches the gradients of activation-checkpointed full-history reconstruction using only 8.7-17.6% of its update time and 22.4-46.6% of its peak GPU memory. REPRISE is available at https://anonymous.4open.science/r/REPRISE-1454/.",
+      "authors": [
+        "Qian Xu",
+        "Feng Zhang",
+        "Wenhao Li",
+        "Yuhao Shen",
+        "Jinyang Wu",
+        "Yifei Xia",
+        "Haofeng Xu",
+        "Kun Chen",
+        "Jun Zhang",
+        "Mengsi Lyu",
+        "Zhou You",
+        "Ruidi Zhu",
+        "Lingxiao Wang",
+        "Tiezhu Gao",
+        "Yonghua Lin",
+        "Zhuo Chen",
+        "Xiaoyong Du"
+      ],
+      "published": "2026-12-21T06:46:12Z",
+      "updated": "2026-12-21T06:46:12Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.34146v1",
+      "abs_url": "http://arxiv.org/abs/2612.34146v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.45,
+        "efficiency": 0.45
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 45.0,
+        "quality": 60,
+        "novelty": 85.2,
+        "practical": 63,
+        "credibility": 35
+      },
+      "confidence": 51,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 56.1,
+      "score_reasons": [
+        "命中主题：推理系统、压缩与高效推理",
+        "优势：新颖 85、实用 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.33932v1",
+      "title": "SpaCE-Eval: A Benchmark for Real-World Multi-Modal Reasoning",
+      "abstract": "Multi-modal Large Language Models (MLLMs) represent a significant advancement in artificial intelligence. Among the growing capabilities exhibited by MLLMs, abilities to understand and reason in real-world environments stand out as particularly vital as a fundamental prerequisite for a wide array of real-world applications. The current methods for evaluating MLLMs often fall short in their ability to comprehensively assess these crucial capabilities. However, being able to reason on complex environment-scale spaces, for example, room spaces, building spaces, and even urban spaces, and to predict the future and plan actions, is essential for humans and various autonomous agents to survive in the real physical world. To address these gaps, we propose a visual-question-answering benchmark, SpaCE-Eval (Spatial Reasoning, Commonsense Knowledge and Environment Interaction), designed to evaluate MLLM's reasoning abilities in real-world environments. As the name suggests, it challenges the models to reason on complex spatial scenarios, invoke commonsense knowledge of the physical world, and interact with the environment. The dataset consists of all new diagrams purposefully produced by humans, where diagram-question pairs are meticulously refined and selected through a rigorous pipeline. Additionally, with the benchmark, we evaluate a selection of leading MLLMs, both proprietary and open source. The results suggest that significant enhancement of MLLMs in reasoning in the real physical world is necessary to realise more advanced general artificial intelligence. Code and dataset available at https://github.com/xuyou-yang/SpaCE-Eval",
+      "authors": [
+        "Xuyou Yang",
+        "Yucheng Zhao",
+        "Wenxuan Zhang",
+        "Immanuel Koh"
+      ],
+      "published": "2026-12-21T03:33:36Z",
+      "updated": "2026-12-21T03:33:36Z",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.33932v1",
+      "abs_url": "http://arxiv.org/abs/2612.33932v1",
       "source": "arXiv",
       "venue": null,
       "code_url": null,
@@ -531,18 +326,228 @@
       "personal_score": null,
       "score_breakdown": {
         "relevance": 63.0,
-        "quality": 34,
-        "novelty": 90.3,
+        "quality": 49,
+        "novelty": 86.5,
         "practical": 18,
+        "credibility": 35
+      },
+      "confidence": 59,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 55.3,
+      "score_reasons": [
+        "命中主题：推理时扩展",
+        "优势：新颖 86、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.33897v1",
+      "title": "Shared Maps, Thin Veneers, and Pinpoint Switches: The Internal Geometry of Meaning, Alignment, and Surgical Control in Language Models",
+      "abstract": "Why do independently trained language models converge on shared internal maps of human concepts while refusing to share neurons, steering vectors, or key--value (KV) caches---and why can safety alignment be peeled away through barely one percent of coordinates while single parameters at boundaries act as sharp switches? We show that three geometric regimes coexist inside one transformer residual stream. In the bulk interior, capacity optimization packs unrelated concepts orthogonally, preserving pairwise angles up to $O(H)$ across laboratories while keeping coordinate axes private and diluting single-neuron edits across parallel channels. Within each checkpoint's private basis, safety and censorship act as a thin low-rank routing veneer rather than a structural rewrite. At decision boundaries---Mixture-of-Experts (MoE) routers, nonlinear gates, and multi-constraint entity intersections---weight columns align with hyperplane normals to form localized pinpoint switches.",
+      "authors": [
+        "Jioh Jung"
+      ],
+      "published": "2026-12-21T03:04:57Z",
+      "updated": "2026-12-21T03:04:57Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.33897v1",
+      "abs_url": "http://arxiv.org/abs/2612.33897v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "pretraining": 0.18,
+        "post-training": 0.63,
+        "efficiency": 0.18
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 34,
+        "novelty": 90.6,
+        "practical": 27,
+        "credibility": 28
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 52.3,
+      "score_reasons": [
+        "命中主题：预训练与优化、微调与对齐、压缩与高效推理",
+        "优势：新颖 91、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.34239v1",
+      "title": "Where Does Capability Go? Decomposing the Cost of Compressing LLMs into Recurrent-Depth Students",
+      "abstract": "Compressing a large language model into a smaller student trades away capability, but it is rarely clear which capability is lost or why. We study this with Progressive Fold Compression~(\\pfc): we distill Qwen3-4B into recurrent-depth students that share and iterate a block of middle layers, storing 22.6\\% fewer parameters. A controlled ladder of four models trained under one recipe attributes the MMLU gap, step by step, to the distillation recipe ($-25.0$pp), capacity compression from folding ($-9.2$pp), and reduced effective depth ($-11.1$pp). Near-chance natural language understanding (NLU) accuracy is not intrinsic to distillation: a full-capacity student retains 44.9\\% MMLU. At equal stored parameters, folding beats an identically trained non-shared student on perplexity, and on NLU against a single run that collapses. Fold placement trades perplexity for knowledge, and NLU collapse is placement- and budget-sensitive: one placement collapses in all three seeds until the per-GPU batch, and hence the token budget, is doubled. A jointly trained halting policy lowers expected fold FLOPs by up to 48.6\\% under soft-mix evaluation. Post-hoc fine-tuning on teacher reasoning traces and RL raise GSM8K from 3.9\\% to 31.2\\% at full capacity but to at most 8.4\\% when folded, while MMLU moves by at most 3.4pp.",
+      "authors": [
+        "Da-Yi Wu",
+        "Xuyang Wu"
+      ],
+      "published": "2026-12-21T07:59:06Z",
+      "updated": "2026-12-21T07:59:06Z",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.34239v1",
+      "abs_url": "http://arxiv.org/abs/2612.34239v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.18,
+        "reasoning": 0.18,
+        "efficiency": 0.36
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 36.0,
+        "quality": 42,
+        "novelty": 86.0,
+        "practical": 36,
         "credibility": 35
       },
       "confidence": 35,
       "risk_zh": null,
       "llm_scores": {},
-      "score": 52.0,
+      "score": 45.4,
       "score_reasons": [
-        "命中主题：推理时扩展",
-        "优势：新颖 90、匹配 63"
+        "命中主题：微调与对齐、推理时扩展、压缩与高效推理",
+        "优势：新颖 86、质量 42"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.33869v1",
+      "title": "Urgency: Slack-Based Request Scheduling for LLM Serving with Heterogeneous Latency SLOs",
+      "abstract": "LLM systems support services with heterogeneous service-level objectives (SLOs) for either or both time-to-first-token (TTFT) and end-to-end latency (E2E). For examples, document summarization often requires prompt processing to complete quickly (i.e., TTFT), while tool-using agents can be sensitive to the completion latency of each tool invocation (i.e., E2E). Existing schedulers typically rank waiting requests by either arrival order (FCFS), deadline (EDF), or job size (SJF), therefore, cannot directly address heterogeneous TTFT and E2E SLOs. We proposed and developed Urgency, a scheduler that prioritizes requests with the smallest slacks: the remaining SLO time margin after accounting the predicted remaining processing time. We prioritize requests whose SLOs can still benefit from expedited service and also proposed a bounded aging scheme for the requests missed SLOs to prevent starvation. In addition, Urgency uses an E2E-aware proactive preemption to reclaim capacity for urgent requests. To effectively compute slacks, we developed a lightweight closed-form predictor to efficiently estimate the remaining prefill or/and decode processing time based on the visible states to the predictor. The predictor achieves within 9% median error across all measured configurations and loads. We implement Urgency in vLLM and compare it with FCFS, EDF, EDF-P, SJF, and SJF-P on mixed-service workloads. Our evaluation shows that Urgency improves average TTFT SLO attainment by up to 12 percentage points over the best baseline and reduces average p99 E2E violation time by 76.6-100% compared with SJF and SJF-P.",
+      "authors": [
+        "Haoyu Gong",
+        "Zhaokang Ke",
+        "David Du"
+      ],
+      "published": "2026-12-21T02:41:20Z",
+      "updated": "2026-12-21T02:41:20Z",
+      "categories": [
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.33869v1",
+      "abs_url": "http://arxiv.org/abs/2612.33869v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.36
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 36.0,
+        "quality": 59,
+        "novelty": 86.9,
+        "practical": 45,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 50.9,
+      "score_reasons": [
+        "命中主题：推理系统",
+        "优势：新颖 87、质量 59"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.33896v1",
+      "title": "How Inference Changes LLMs from Black Box to White Box: Unified-Memory Prototyping, Zero-Patch vLLM and SGLang Plug-ins, and Cross-Engine Equivalence",
+      "abstract": "Why do open-weight language models that are transparent in offline notebooks become sealed black boxes on production inference servers? Four walls enforce this divide: separate research processes duplicate weights and force multi-second restarts; per-request steering pollutes shared prefix key--value (KV) caches; static CUDA graphs strip dynamic Python hooks from replay; and layer looping naively clones entire engine KV pools while taxing plain requests. We resolve these walls by decoupling white-box serving into two tiers around a two-exit residual-branch tap and content-addressed Salted-KV isolation: unified-memory prototyping and idle-slot micro-adaptation in mlxcel (Rust/MLX), paired with livectl, a zero-patch plug-in that compiles fixed-buffer operators into vLLM and SGLang CUDA graphs and runs graph-mode layer loops via post-graph sub-batching and an on-demand LoopPool.",
+      "authors": [
+        "Jioh Jung"
+      ],
+      "published": "2026-12-21T03:04:36Z",
+      "updated": "2026-12-21T03:04:36Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.33896v1",
+      "abs_url": "http://arxiv.org/abs/2612.33896v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 22,
+        "novelty": 92.4,
+        "practical": 36,
+        "credibility": 28
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 50.3,
+      "score_reasons": [
+        "命中主题：推理系统",
+        "优势：新颖 92、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.33823v1",
+      "title": "Agentic MLLM-Centric Video Generation Operating System (Agentic Video OS): Unified Cognitive Orchestration, Composite Hidden State Trajectories, and Decoupled Projection Rendering",
+      "abstract": "Traditional text-to-video (T2V) pipelines use Multimodal Large Language Models (MLLMs) merely as external prompt expanders, distilling rich reasoning into flat 1D text strings that are re-encoded by text encoders before entering Video Diffusion Transformers (DiTs). This paper introduces the Agentic MLLM-Centric Video Generation Operating System (Agentic Video OS), a novel paradigm where the MLLM acts as the central cognitive core and agent controller, while the DiT serves strictly as a generative projection renderer. Instead of text strings, the MLLM emits continuous multi-layer composite hidden state trajectories ($\\bar{H}_{total}^k = [\\bar{H}_{prefix} ; \\bar{H}_{global\\_story} ; \\bar{H}_{ref\\_semantic} ; \\bar{H}_{shot}^k]$), preserving high-dimensional spatio-temporal dynamics and camera trajectories. A Bidirectional Adapter converts causal language states into bidirectional visual conditions. Furthermore, we propose a Dual-Pathway Reference Decoupling Mechanism that injects pixel-level physical identity via 3D VAE latents ($t \\approx 0$) into 3D Self-Attention while maintaining zero vision token overhead in Cross-Attention, governed by a Block-Diagonal Attention Mask to prevent feature bleeding across multi-reference instances. Combined with runtime OS orchestration, clean-room small-DiT validation, and DPO/GRPO post-training, our framework achieves superior temporal consistency, exact entity control, and order-of-magnitude gains in sample efficiency.",
+      "authors": [
+        "Qianli Chen"
+      ],
+      "published": "2026-12-21T01:40:09Z",
+      "updated": "2026-12-21T01:40:09Z",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.33823v1",
+      "abs_url": "http://arxiv.org/abs/2612.33823v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.36,
+        "reasoning": 0.18
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 36.0,
+        "quality": 26,
+        "novelty": 90.3,
+        "practical": 27,
+        "credibility": 28
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 40.2,
+      "score_reasons": [
+        "命中主题：微调与对齐、推理时扩展",
+        "优势：新颖 90、匹配 36"
       ],
       "summary_zh": null
     }
