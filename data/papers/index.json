@@ -66271,5 +66271,560 @@
       "优势：新颖 90、匹配 36"
     ],
     "summary_zh": null
+  },
+  "2612.37069v1": {
+    "paper_id": "2612.37069v1",
+    "title": "Beyond Token Balance: Chasing the Drifting Optimum of Expert Placement in MoE Serving",
+    "abstract": "Serving Mixture-of-Experts (MoE) models relies on expert parallelism, which partitions experts across ranks and executes each MoE layer as Dispatch, expert computation, and Combine. Production systems tune the expert placement, the assignment of experts to ranks, by balancing per-rank token counts on a recent window. We measure this practice on real hardware and find that token balance misranks placements. Measurements on both 8xA100 and 8xRTX 3090 servers show that the fastest placements are typically far less token-balanced than the most balanced candidates. The reason is that a placement's latency depends on how the computation and communication it induces interact on the target platform, rather than on token counts alone. Moreover, the serving workload drifts at token, request, and semantic timescales, so even a well-chosen placement grows stale and expert placement becomes an online tracking problem. Building on these findings, we present a system that evaluates, tracks, and realizes expert placements. First, we build an evaluator that estimates the latency a candidate placement induces on a given MoE workload, and an optimizer guided by it quickly identifies low-latency placements. Second, we exploit drift signals at the three timescales to anticipate, track and absorb workload changes while proactively scheduling incoming requests. Third, we implement our approach in vLLM. On 8xA100 SXM, 8xRTX 3090, and a waferscale chip, it reduces end-to-end latency by 18.0%, 43.4%, and 22.2% relative to token-balanced placements, respectively. Our code is available at https://github.com/myonie-git/moeving.",
+    "authors": [
+      "Yicheng Xing",
+      "Xiayi Wang",
+      "Dahu Feng",
+      "Jianan Zhang",
+      "Yuping Zhao",
+      "Rong Zhao"
+    ],
+    "published": "2026-12-22T13:46:31Z",
+    "updated": "2026-12-22T13:46:31Z",
+    "categories": [
+      "cs.DC",
+      "cs.AR"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.37069v1",
+    "abs_url": "http://arxiv.org/abs/2612.37069v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "pretraining": 0.81,
+      "serving": 0.18
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 81.0,
+      "quality": 63,
+      "novelty": 85.4,
+      "practical": 36,
+      "credibility": 35
+    },
+    "confidence": 43,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 67.4,
+    "score_reasons": [
+      "命中主题：预训练与优化、推理系统",
+      "优势：新颖 85、匹配 81"
+    ],
+    "summary_zh": null
+  },
+  "2612.37194v1": {
+    "paper_id": "2612.37194v1",
+    "title": "HI-OPD: Hindsight-Informed On-Policy Distillation for Long-Horizon LLM Agent",
+    "abstract": "On long-horizon tasks, large language model (LLM) agents solve complex workflows across many turns, but high inference latency and cost motivate transferring this capability from large models to smaller models. On-policy distillation (OPD) performs well in this setting by feeding a student's context to a teacher for dense token-level supervision. OPD faces two limitations: (i) unconditional alignment with the teacher restricts exploration and copies redundant habits; and (ii) forward teacher distributions from the student's partial context can be inaccurate and propagate errors during on-policy training. To address both issues, we propose hindsight-informed on-policy distillation (HI-OPD), which pairs standard OPD supervision as an imitation term with calibrated turn-level hindsight credit from the teacher based on the complete trajectory and outcome as a progress term and balances them through a dynamic imitation weight. In the early stage of training, the imitation term dominates so the student improves by imitating the teacher; as the student grows stronger and samples effective actions more frequently, the imitation weight reduces imitation and the progress term takes the lead. Building on the more reliable supervision provided by the teacher from complete trajectory information, the dynamic imitation weight of HI-OPD improves the student's basic capability while preserving its own exploration space. Across Qwen3-0.6B, 1.7B, and 4B on ALFWorld, WebShop, and ScienceWorld, HI-OPD outperforms reinforcement learning (RL) and OPD baselines overall and surpasses the 30B teacher across all three benchmarks at 4B. Ablations and analyses further verify its effectiveness.",
+    "authors": [
+      "Yufei Chen",
+      "Yukun Zhao",
+      "Lingyong Yan",
+      "Shuaiqiang Wang",
+      "Dawei Yin",
+      "Pengjie Ren",
+      "Zhumin Chen",
+      "Maarten de Rijke",
+      "Zhaochun Ren"
+    ],
+    "published": "2026-12-22T14:41:12Z",
+    "updated": "2026-12-22T14:41:12Z",
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.37194v1",
+    "abs_url": "http://arxiv.org/abs/2612.37194v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "post-training": 0.18,
+      "efficiency": 0.63
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 63.0,
+      "quality": 78,
+      "novelty": 87.0,
+      "practical": 45,
+      "credibility": 35
+    },
+    "confidence": 67,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 65.9,
+    "score_reasons": [
+      "命中主题：微调与对齐、压缩与高效推理",
+      "优势：新颖 87、质量 78"
+    ],
+    "summary_zh": null
+  },
+  "2612.37545v1": {
+    "paper_id": "2612.37545v1",
+    "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+    "abstract": "We present Basil 1B, a one-billion-parameter block diffusion language model trained from scratch to reason about mathematics, code and science. Pretraining and fine-tuning used about 89B tokens and 1,500 H200 GPU-hours on a single node, and the whole pipeline, reinforcement learning included, about $2\\times10^{21}$ FLOPs, far less than we estimate for the models we compare with. Basil uses uniform-state diffusion inside blocks of 32 tokens, a diffusion transformer whose middle layers are looped, and self-conditioning between denoising passes. After supervised fine-tuning, we post-train it with reinforcement learning, train three domain experts and merge them, rescaling each merged update so that the sum does not break the model. On four reasoning benchmarks, Basil matches diffusion models of 1.7B to 8B parameters trained with 55 to 185 times more compute, and outperforms autoregressive models of its size. Self-speculative decoders and a dedicated inference engine let it commit several tokens per forward pass: it generates about 900 tokens per second on one H200 at its best accuracy, and more than 1,400 in FP8. We describe the full recipe: the training mixtures, what each stage cost, and the role of each component.",
+    "authors": [
+      "Andrea Miele",
+      "Riccardo Tripodi",
+      "Robin Faro",
+      "Kimon Protopapas",
+      "Aurelien Lucchi",
+      "Ilija Bogunovic"
+    ],
+    "published": "2026-12-22T17:32:39Z",
+    "updated": "2026-12-22T17:32:39Z",
+    "categories": [
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.37545v1",
+    "abs_url": "http://arxiv.org/abs/2612.37545v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "pretraining": 0.18,
+      "post-training": 0.18,
+      "reasoning": 0.63
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 63.0,
+      "quality": 72,
+      "novelty": 84.0,
+      "practical": 45,
+      "credibility": 35
+    },
+    "confidence": 51,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 63.8,
+    "score_reasons": [
+      "命中主题：预训练与优化、微调与对齐、推理时扩展",
+      "优势：新颖 84、质量 72"
+    ],
+    "summary_zh": null
+  },
+  "2612.36890v1": {
+    "paper_id": "2612.36890v1",
+    "title": "RAPID: Relaxed Acceptance for KL-Bounded Speculative Decoding with Target-Trajectory Distillation in Text-to-Speech",
+    "abstract": "Speculative decoding (SD) accelerates autoregressive inference by verifying multiple tokens proposed by a lightweight draft model, but strict verification yields low acceptance rates in LLM-based text-to-speech (TTS), limiting the achievable speedup. Existing SD relaxation methods increase draft-token acceptance but may cause the output distribution to deviate substantially from the target distribution, degrading generation quality. We propose RAPID, which formulates relaxed SD as a KL-constrained acceptance-maximization problem and derives the optimal acceptance criterion within a KL divergence budget. We further train the draft model through distillation on target-generated trajectories to align the model under inference-time contexts. Experiments show that RAPID achieves up to 1.96x speedup over target-only inference and a better speed-quality trade-off than prior relaxation methods. We release our code for the research community at https://github.com/slpr-lab/RAPID.",
+    "authors": [
+      "Seungbeom Kim",
+      "Junwon Moon",
+      "Hoseong Ahn",
+      "Yoonji Park",
+      "Kyuhong Shim"
+    ],
+    "published": "2026-12-22T12:11:20Z",
+    "updated": "2026-12-22T12:11:20Z",
+    "categories": [
+      "eess.AS",
+      "cs.CL"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.36890v1",
+    "abs_url": "http://arxiv.org/abs/2612.36890v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "serving": 0.63,
+      "efficiency": 0.63
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 63.0,
+      "quality": 56,
+      "novelty": 86.5,
+      "practical": 41,
+      "credibility": 35
+    },
+    "confidence": 51,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 59.6,
+    "score_reasons": [
+      "命中主题：推理系统、压缩与高效推理",
+      "优势：新颖 86、匹配 63"
+    ],
+    "summary_zh": null
+  },
+  "2612.37670v1": {
+    "paper_id": "2612.37670v1",
+    "title": "OTLA: Weighted Layer Alignment via Optimal Transport for Model Transfer Across Depths",
+    "abstract": "Task vectors encode task-specific adaptations as layer-wise differences between fine-tuned and pre-trained model weights. Existing re-basin methods transfer task vectors from a source to a target architecture by aligning layer representations, but rely on predefined layer correspondences when model depths differ. To relax this constraint, we extend these methods with a weighted formulation that assigns correspondence weights between source and target layers. For each target layer, these weights combine representations from different source layers for alignment and their corresponding layer-wise task vectors for transfer. To jointly estimate these weights, we propose Optimal Transport Layer Alignment (OTLA), a training-free method that casts layer correspondence estimation as a relaxed optimal transport problem. Using a small unlabeled calibration set, OTLA defines a transport cost combining representational dissimilarity using Centered Kernel Alignment with a relative-depth prior. Relaxed marginal constraints allow unequal contributions across source and target layers. Our approach supports expansion and compression across model depths in vision and language models without source architecture modification or additional fine-tuning. Across eight vision tasks, three Vision Transformer scales, and both model expansion and compression, OTLA achieves the highest average accuracy when integrated into existing re-basin methods. On Qwen2.5, it improves all four IFEval metrics in both expansion and compression. Code is publicly available at https://github.com/lorenzo-27/otla-rebasin",
+    "authors": [
+      "Lorenzo Benedetti",
+      "Simone Magistri",
+      "Aniello Panariello",
+      "Filippo Rinaldi",
+      "Angelo Porrello",
+      "Simone Calderara",
+      "Andrew D. Bagdanov"
+    ],
+    "published": "2026-12-22T18:35:22Z",
+    "updated": "2026-12-22T18:35:22Z",
+    "categories": [
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.37670v1",
+    "abs_url": "http://arxiv.org/abs/2612.37670v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "post-training": 0.81,
+      "efficiency": 0.18
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 81.0,
+      "quality": 30,
+      "novelty": 83.2,
+      "practical": 27,
+      "credibility": 35
+    },
+    "confidence": 35,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 57.4,
+    "score_reasons": [
+      "命中主题：微调与对齐、压缩与高效推理",
+      "优势：新颖 83、匹配 81"
+    ],
+    "summary_zh": null
+  },
+  "2612.37493v1": {
+    "paper_id": "2612.37493v1",
+    "title": "Catching Schemers in the Act: Training Online Monitors to Detect Covert Misalignment",
+    "abstract": "As LLM agents work longer with less supervision, oversight increasingly depends on monitors to detect scheming. Prior work typically employs scheming monitors that run asynchronously after the trajectory has completed, at which point harm may be irreversible. We build online black-box, action-only monitors that assess trajectories as they unfold. For this purpose, we construct a pipeline to augment datasets with per-step labels, and introduce timely metrics that credit a flag only while the harm can still be averted. Additionally, an online monitor must be accurate, cheap, and fast: prompted frontier monitors detect well but are costly and slow, while smaller prompted models are cheap but miss critical information. We train open-weight monitors, several of which are Pareto-optimal on both cost-performance and latency-performance curves. Under our approximate evaluation method, our trained Qwen3.8-27B outperforms GPT-5.6 Sol at $14\\times$ lower cost and half the latency, as well as Gemini 3.7 Flash and Claude Opus 4.8 at $2.7\\times$ and $28\\times$ lower cost and slightly lower latency. Only Gemini 3.1 Pro is marginally stronger, at $10\\times$ the cost and $2.6\\times$ the latency. We further analyze the relationship between the composition of the training mixture and OOD transfer, and find that many residual failures come from monitors misweighing evidence they have seen, rather than missing it. Together, our per-step labels, metrics, and trained monitors offer a practical recipe for low-cost, low-latency oversight of agents as they act.",
+    "authors": [
+      "Akshat Naik",
+      "Thierry Blankenstein",
+      "Aditya Sinha",
+      "Rich Barton-Cooper",
+      "Marius Hobbhahn"
+    ],
+    "published": "2026-12-22T17:08:47Z",
+    "updated": "2026-12-22T17:08:47Z",
+    "categories": [
+      "cs.AI",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.37493v1",
+    "abs_url": "http://arxiv.org/abs/2612.37493v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "post-training": 0.45
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 45.0,
+      "quality": 72,
+      "novelty": 86.0,
+      "practical": 36,
+      "credibility": 35
+    },
+    "confidence": 51,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 56.6,
+    "score_reasons": [
+      "命中主题：微调与对齐",
+      "优势：新颖 86、质量 72"
+    ],
+    "summary_zh": null
+  },
+  "2612.36803v1": {
+    "paper_id": "2612.36803v1",
+    "title": "InsightLeak: Shared Reasoning Traces Reveal Private Tasks in Multi-Agent Federation",
+    "abstract": "Sharing reasoning traces lets large language model (LLM) agents transfer experience, but can reveal the private tasks behind them. We present InsightLeak, a study of insight leakage in Federation over Text (FoT), where a server distills agents' traces into a shared library. Experiments across six agent models and three domains show that low verbatim overlap can coexist with substantial source exposure. On Qwen3-32B, BM25 retrieval links 46.7% of uploads to their source among 280 candidate tasks despite only 0.32% corpus 4-gram overlap. Matched deletion reveals that a few source constants and rare words, which we call source anchors, drive direct matching. We turn this finding into a lightweight client filter that uses the contributor's own task to remove these anchors before upload, without another model call. Direct matching drops sharply, and a controlled test recovers no newly sampled numeric facts from the filtered traces. However, an informed attacker with a candidate catalog containing the source, the model family, and the client prompts can match uploads to solutions it generates for each candidate and identify up to 77.8% of filtered uploads. The retained solution language thus carries a second source signal. As partial mitigations, grouping lowers per-record attribution but leaves group exposure, and the support gate stops isolated injections but not collusion. Privacy protection should begin before upload and address both source anchors and recognizable solutions.",
+    "authors": [
+      "Rui Sun",
+      "Elizabeth Lui",
+      "Zehua Cheng",
+      "Jiahao Sun",
+      "Zhipeng Wang"
+    ],
+    "published": "2026-12-22T11:15:53Z",
+    "updated": "2026-12-22T11:15:53Z",
+    "categories": [
+      "cs.CR",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.36803v1",
+    "abs_url": "http://arxiv.org/abs/2612.36803v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "reasoning": 0.63
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 63.0,
+      "quality": 51,
+      "novelty": 87.9,
+      "practical": 18,
+      "credibility": 35
+    },
+    "confidence": 43,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 56.1,
+    "score_reasons": [
+      "命中主题：推理时扩展",
+      "优势：新颖 88、匹配 63"
+    ],
+    "summary_zh": null
+  },
+  "2612.37417v1": {
+    "paper_id": "2612.37417v1",
+    "title": "Two-pass Trajectory Calibration for Post-training Quantization",
+    "abstract": "In post-training quantization (PTQ), learned per-row codebooks are typically fitted once on the weights where an error compensation engine such as GPTQ or LDLQ starts from. The engine, however, does not round those weights: after each column is rounded, the remaining columns are updated to compensate for its rounding error. By the time a later column is rounded, its values have therefore already been shifted by the compensation from every column rounded before it. We call this sequence of shifted values the layer's trajectory. We propose 2-Pass Trajectory Calibration (2PTC), a drop-in correction for the mismatch between the static weights a codebook is fit on and the shifted trajectory the engine actually rounds: run the engine once to record the trajectory, refit the codebook on it, and rerun the same engine on the same starting weights with the refitted grid. 2PTC stores a single codebook of the same memory size and leaves inference unchanged; it only costs one additional offline pass. A per-layer decision rule keeps the refitted codebook only if it lowers the layer's output error. Across six open LLMs and two compensation engines, on top of QEP inter-layer correction, per-channel 2PTC lowers perplexity at every bit-width with GPTQ and at 2 and 3 bits with LDLQ. The gains are largest at 2 bits: WikiText-2 perplexity decreases in 36 of 36 paired runs, by 15.5% on average with GPTQ and 5.7% with LDLQ, and average zero-shot accuracy improves by up to 9.4 points. The code is available at https://github.com/JosepPeiro/2PTC.",
+    "authors": [
+      "Josep Peiró Ramos",
+      "Ola Karlstad",
+      "Adrian Duric",
+      "Christina Runkel",
+      "Ali Ramezani-Kebrya"
+    ],
+    "published": "2026-12-22T16:26:35Z",
+    "updated": "2026-12-22T16:26:35Z",
+    "categories": [
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.37417v1",
+    "abs_url": "http://arxiv.org/abs/2612.37417v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "post-training": 0.63,
+      "efficiency": 0.63
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 63.0,
+      "quality": 42,
+      "novelty": 83.2,
+      "practical": 36,
+      "credibility": 35
+    },
+    "confidence": 35,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 54.9,
+    "score_reasons": [
+      "命中主题：微调与对齐、压缩与高效推理",
+      "优势：新颖 83、匹配 63"
+    ],
+    "summary_zh": null
+  },
+  "2612.37731v1": {
+    "paper_id": "2612.37731v1",
+    "title": "FARM: Cost-Effective Compiler Bug Detection via Agentic Reasoning and CPU Co-Allocation",
+    "abstract": "LLM coding agents excel at compiler wrong-code testing, where a deterministic C program free of undefined behavior prints different outputs at -O0 and -O3. Yet scaling these agents exposes a sharp throughput paradox: naive CPU offloading cuts token cost substantially and raises candidate volume 3.6x, yet finds fewer distinct valid bugs than standalone Claude Code because validity collapses from 68% to 22%. We show that this paradox arises because expensive LLMs write new generators dynamically while CPU execution remains an essential physical check whose feedback is sparse, delayed, and noisy with undefined behavior. We formulate this two-level orchestration problem and present FARM, a decoupled compiler-testing framework combining soft-doubling Thompson Sampling, validity-gated scheduling, event-triggered builder callbacks, and four-level lazy online deduplication. Across 28 paired dual-rater GCC runs, decoupled short-context execution consistently cuts per-run LLM cost by 42%-47% compared to standalone Claude Code. In our 16-run end-to-end comparison, 2-worker FARM leads every arm under exact single-commit bisection in mean yield, cross-run bug union, and cost per valid bug (\\$2.84 vs. \\$13.16 for standalone Claude Code), though small-sample variance remains wide. Across our project, our agents filed 218 real-world bug reports (156 confirmed, 68 fixed), including 107 GCC wrong-code reports (87 confirmed, 36 fixed), 71 LLVM reports (44 confirmed, 15 fixed), and 40 reports across Solidity compilers, SMT solvers, and the formally verified C compiler CompCert (2 fixed).",
+    "authors": [
+      "Zhiyang Chen",
+      "Fan Long",
+      "Zhendong Su"
+    ],
+    "published": "2026-12-22T18:56:53Z",
+    "updated": "2026-12-22T18:56:53Z",
+    "categories": [
+      "cs.PL",
+      "cs.AI",
+      "cs.CR",
+      "cs.SE"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.37731v1",
+    "abs_url": "http://arxiv.org/abs/2612.37731v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "reasoning": 0.45,
+      "serving": 0.18
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 45.0,
+      "quality": 54,
+      "novelty": 89.4,
+      "practical": 50,
+      "credibility": 35
+    },
+    "confidence": 35,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 53.9,
+    "score_reasons": [
+      "命中主题：推理时扩展、推理系统",
+      "优势：新颖 89、质量 54"
+    ],
+    "summary_zh": null
+  },
+  "2612.37536v1": {
+    "paper_id": "2612.37536v1",
+    "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+    "abstract": "Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost. We present MemoraX-Text-Writer-1.0 (MemoraX W1), a family of dedicated memory-writing models built on Qwen3.5-9B, together with the EvalFramework end-to-end evaluation framework and the MemoraX-MemBench private benchmark. Our models use a unified five-field protocol to produce structured, traceable memories. A content-driven multi-route data pipeline provides supervision for two-stage training. Supervised fine-tuning first produces an SFT model, followed by two sequential reinforcement learning phases that use the same reward formulation combining downstream answer quality with an output-length penalty. The first phase places greater emphasis on answer quality to obtain Quality Writer; the second continues from Quality Writer and places greater emphasis on output-length control to obtain Efficient Writer. On the three internal monitoring sets, the Efficient Writer reduces the total number of serialized memory tokens across valid outputs by 52.1% relative to Quality Writer, while mean offline QA decreases by 3.13 points. During evaluation, we hold the answer model and judge fixed, and assess performance on the private benchmark and eight public benchmarks. Across private and public evaluations, the highest score in each setting is achieved by a MemorySystem instance using either Quality Writer or Efficient Writer. Finally, offline experiments on quality-efficiency unification show that directional preference optimization followed by dual-teacher offline distillation enables a single dense model to switch between Quality and Efficient modes through a system prompt, providing a direction for future deployment.",
+    "authors": [
+      "Heng You",
+      "Jinyi Liu",
+      "Haoran Li",
+      "Yuanliang Zhu",
+      "Hao Wei",
+      "Xiaoyong Chen",
+      "Qiyu Wu",
+      "Dong Li",
+      "Yan Zheng",
+      "Jianye Hao"
+    ],
+    "published": "2026-12-22T17:26:59Z",
+    "updated": "2026-12-22T17:26:59Z",
+    "categories": [
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.37536v1",
+    "abs_url": "http://arxiv.org/abs/2612.37536v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "post-training": 0.36,
+      "efficiency": 0.18
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 36.0,
+      "quality": 72,
+      "novelty": 87.2,
+      "practical": 45,
+      "credibility": 35
+    },
+    "confidence": 51,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 54.4,
+    "score_reasons": [
+      "命中主题：微调与对齐、压缩与高效推理",
+      "优势：新颖 87、质量 72"
+    ],
+    "summary_zh": null
+  },
+  "2612.37199v1": {
+    "paper_id": "2612.37199v1",
+    "title": "Mi:dm K 3.0 Pro: From Intelligence to Action - Efficient AI for Korean Enterprises",
+    "abstract": "KT develops Mi:dm K 3.0 Pro as a foundation model for solving complex problems and carrying out practical tasks in Korean. Building on Mi:dm K 2.5 Pro, released in March 2026, we revise the model architecture, training data, training methods, and inference stack. We focus on domain-specific knowledge in Korean, reasoning on difficult problems, long-context understanding, and agentic capabilities. With a context window of up to 256K tokens and access to a range of tools, the model substantially improves on its predecessor in tasks such as document analysis, document generation, and software development. A hybrid mixture of experts (MoE) architecture, adjustable reasoning effort, and serving optimizations help control operating costs while maintaining high performance. We also emphasize safety and reliability for enterprise use. Our goal is to help customers complete tasks that extend beyond question answering, improve productivity, and create new business value. Mi:dm K 3.0 Pro is available via API through KT Token Factory (https://tokenfactory.kt.com/) and OpenRouter (https://openrouter.ai/kt/midm-k-3.0-pro).",
+    "authors": [
+      "AX Future Technology Institute"
+    ],
+    "published": "2026-12-22T14:43:18Z",
+    "updated": "2026-12-22T14:43:18Z",
+    "categories": [
+      "cs.CL",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.37199v1",
+    "abs_url": "http://arxiv.org/abs/2612.37199v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "pretraining": 0.36,
+      "reasoning": 0.18
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 36.0,
+      "quality": 42,
+      "novelty": 87.2,
+      "practical": 45,
+      "credibility": 28
+    },
+    "confidence": 35,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 45.8,
+    "score_reasons": [
+      "命中主题：预训练与优化、推理时扩展",
+      "优势：新颖 87、实用 45"
+    ],
+    "summary_zh": null
+  },
+  "2612.37439v1": {
+    "paper_id": "2612.37439v1",
+    "title": "BioSerenity-H1: Pretraining EEG Foundation Models with Entropy-Based Deep Clustering",
+    "abstract": "Foundation models pretrained without labels on large EEG corpora promise representations that transfer to clinical tasks, where labeled recordings are scarce. Most of them are pretrained by masked reconstruction, which gives no explicit control over the structure of their embedding space. We introduce BioSerenity-H1, a family of EEG foundation models that adds an entropy-based clustering regularizer of the embeddings to masked reconstruction. The clustering loss treats each embedding as cluster assignment logits. It lowers the entropy of each assignment and raises the entropy of their batch mean. We pretrain four model sizes, from 7.1M to 109.2M parameters, on up to 36k hours of clinical and sleep EEG. The clustering loss is compared with an effective-rank regularizer and with reconstruction alone. Both regularizers raise the effective rank for a few percent of the compute cost. The clustering loss reorganizes the embedding space into many small, tight groups. It keeps more of the spectral content of the patches than the effective-rank regularizer. Probing on 13 downstream tasks shows that a regularized backbone is the best at every size. The gain of the clustering loss over reconstruction alone grows with model size, up to +0.024 AUPRC for our largest model. On 20 tasks of the NeuralBench benchmark, with its leaderboard protocol, our largest model has the best average rank of 19 models (4.8, against 5.5 for LaBraM). On the 7 clinical tasks, it is second to BioSerenity-E1. It ranks first on sleep staging.",
+    "authors": [
+      "Antoine Honoré",
+      "Mohamed Rahmouni",
+      "Samuel Graepler",
+      "Ruggero G. Bettinardi",
+      "Ulysse Gimenez"
+    ],
+    "published": "2026-12-22T16:39:09Z",
+    "updated": "2026-12-22T16:39:09Z",
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.37439v1",
+    "abs_url": "http://arxiv.org/abs/2612.37439v1",
+    "source": "arXiv",
+    "venue": null,
+    "code_url": null,
+    "cited_by_count": null,
+    "topic_scores": {
+      "pretraining": 0.45
+    },
+    "semantic_score": null,
+    "personal_score": null,
+    "score_breakdown": {
+      "relevance": 45.0,
+      "quality": 63,
+      "novelty": 84.9,
+      "practical": 27,
+      "credibility": 35
+    },
+    "confidence": 43,
+    "risk_zh": null,
+    "llm_scores": {},
+    "score": 53.1,
+    "score_reasons": [
+      "命中主题：预训练与优化",
+      "优势：新颖 85、质量 63"
+    ],
+    "summary_zh": null
   }
 }
