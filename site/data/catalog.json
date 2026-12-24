@@ -1,7 +1,578 @@
 {
   "date": "全部历史",
-  "selected_count": 1427,
+  "selected_count": 1439,
   "papers": [
+    {
+      "paper_id": "2612.39729v1",
+      "title": "Characterizing and Optimizing LLM Serving on Chiplet GPUs",
+      "abstract": "The transition from monolithic to chiplet-based GPUs challenges conventional LLM serving optimizations. Modern serving systems overlook physically distributed compute, memory, and I/O resources, causing performance anomalies during concurrent computation and communication. Diagnosing these anomalies is challenging because interference spans chiplet boundaries and depends on transfer direction, concurrency, synchronization, and placement. Existing solutions lack visibility into cross-chiplet interactions, overlook physical resource boundaries, or fail to isolate shared resources. In this paper, we conduct a systematic characterization of chiplet GPUs under concurrent computation and communication, identifying four architectural root causes: cross-die synchronization, shared I/O contention, physical link asymmetry, and insufficient die-level isolation. Based on these findings, we propose three design guidelines for chiplet-aware LLM serving: selecting resource-efficient transports according to physical datapaths, coordinating execution through hardware-aware queue placement and synchronization management, and respecting physical resource boundaries through topology-aware placement and die-level partitioning. We build a chiplet-aware serving system atop vLLM and evaluate disaggregated prefill-decode serving across four LLMs ranging from 30B to 671B parameters on an eight-GPU MI300X server. Our prototype achieves up to 5.08x the throughput and 16.3x lower tail latency of colocated serving, while eliminating observed runtime crashes under tensor-parallel serving.",
+      "authors": [
+        "Chihan Cui",
+        "Yang Zhou",
+        "Ming Liu"
+      ],
+      "published": "2026-12-23T18:48:25Z",
+      "updated": "2026-12-23T18:48:25Z",
+      "categories": [
+        "cs.DC",
+        "cs.AR",
+        "cs.LG",
+        "cs.OS"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.39729v1",
+      "abs_url": "http://arxiv.org/abs/2612.39729v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.36
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 36.0,
+        "quality": 47,
+        "novelty": 86.0,
+        "practical": 86,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 51.9,
+      "score_reasons": [
+        "命中主题：推理系统",
+        "优势：新颖 86、实用 86"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.39625v1",
+      "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+      "abstract": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions. We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and Agent-Venus-35BA3B) spanning diverse agentic domains alongside corresponding execution and content safety. For capability construction, a tri-engine recursive self-improvement loop uses recurring failures and costly successes to co-evolve verifiable environments, execution harnesses, and process-audited supervision. On the same executable environments, counterfactual controls over intent, evidence, and permission under a unified safety taxonomy train agents to enforce risk and authorization boundaries while completing safe work. We consolidate these signals through three-stage post-training combining early safety exposure, turn-level loss masking, and compact safety annealing, supported by a 256K-context multimodal stack on domestic AI accelerators. Across 20 capability benchmarks, Agent-Venus-125BA6B outperforms all evaluated baselines on 18 with 6B active parameters while cutting generated tokens on 12 of 16 matched-harness benchmarks versus its backbone (up to 61.7%). On safety, both Agent-Venus models outperform all evaluated baselines on the 10-benchmark agentic behavioral safety aggregate while preserving high task utility, and lead all evaluated open-weight models on our locally reproduced Artificial Analysis Safety Index v1.",
+      "authors": [
+        "Venus Team",
+        "Weizhi Chen",
+        "Sunhao Dai",
+        "Yong Deng",
+        "Jigang Ding",
+        "Changlong Gao",
+        "Xuanang Gao",
+        "Zhangxuan Gu",
+        "Yuan Guo",
+        "Weitong Huang",
+        "Jianrong Jiang",
+        "Runze Li",
+        "Changle Qu",
+        "Shuheng Shen",
+        "Xinyan Shi",
+        "Minghao Tang",
+        "Qiao Tong",
+        "Guoqing Wang",
+        "Wei Wang",
+        "Xiaofeng Wu",
+        "Hexiong Yang",
+        "Changshuo Zhang",
+        "Yunzhu Zhang",
+        "Beitong Zhou",
+        "Jing Zhou",
+        "Shiwen Cui",
+        "Xinhao Deng",
+        "Xiaohu Du",
+        "Yanrui Du",
+        "Yue Fang",
+        "Zichun Guo",
+        "Chunya Liu",
+        "Yuxuan Liu",
+        "Jianan Ma",
+        "Hongliang Mao",
+        "Yuqi Qing",
+        "Shuo Shao",
+        "Wujun Shi",
+        "Yuhao Sun",
+        "Qiwen Wang",
+        "Ming Wen",
+        "Jialin Wu",
+        "Zhuoer Xu",
+        "Zihan Yan",
+        "Kun Yang",
+        "Sibo Yi",
+        "Shenglin Yin",
+        "Yitong Zhang",
+        "Zhe Zhao",
+        "Jinzhen Lin",
+        "Nanjun Yu",
+        "Wenliang Zeng",
+        "Lianrun Zhang",
+        "Changhua Meng",
+        "Weiqiang Wang"
+      ],
+      "published": "2026-12-23T17:59:36Z",
+      "updated": "2026-12-23T17:59:36Z",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.39625v1",
+      "abs_url": "http://arxiv.org/abs/2612.39625v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.36
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 36.0,
+        "quality": 90,
+        "novelty": 86.2,
+        "practical": 45,
+        "credibility": 35
+      },
+      "confidence": 67,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 59.0,
+      "score_reasons": [
+        "命中主题：微调与对齐",
+        "优势：质量 90、新颖 86"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.39602v1",
+      "title": "Less Precision, Less Forgetting: How Weight Precision Shapes Skill Retention During LLM Fine-Tuning",
+      "abstract": "Fine-tuning teaches a language model new skills, but often at the cost of forgetting old ones. Existing approaches to reduce forgetting also come at a cost: low-rank adaptation and small learning rates can limit learning, while self-distillation fine-tuning (SDFT) reportedly requires about 2.5 times the FLOPs of supervised fine-tuning (SFT). Moreover, prior studies report substantially different benefits of SDFT: on the same model and task, one reports 11.1 points less forgetting than SFT, while another reports only 0.63 points. Both studies use bfloat16 computation. In this paper, we show that, perhaps surprisingly, the precision used to store the weights, gradients, and optimizer states during fine-tuning can substantially affect forgetting. Specifically, even when using the same precision for computation, storing these quantities in bfloat16 instead of float32 consistently reduced forgetting across all the full SFT configurations we tested, by up to 16.3 points on average, without necessarily compromising accuracy on the new task. A possible explanation is that many computed updates are too small to change the corresponding weights after rounding. We further show that storage precision can have a larger effect on forgetting than the choice of fine-tuning algorithm itself, and can even reverse which algorithm achieves higher accuracy on the new task. Finally, we show that the effect of the learning rate on both learning and forgetting depends on storage precision, suggesting that the two should be tuned jointly. Training precision is not merely an implementation detail. It can change the scientific conclusions we draw about how language models learn and forget.",
+      "authors": [
+        "Eran Nahum",
+        "Alaa Maalouf"
+      ],
+      "published": "2026-12-23T17:46:12Z",
+      "updated": "2026-12-23T17:46:12Z",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.39602v1",
+      "abs_url": "http://arxiv.org/abs/2612.39602v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "pretraining": 0.18,
+        "post-training": 0.63,
+        "efficiency": 0.36
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 50,
+        "novelty": 83.4,
+        "practical": 27,
+        "credibility": 35
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 56.1,
+      "score_reasons": [
+        "命中主题：预训练与优化、微调与对齐、压缩与高效推理",
+        "优势：新颖 83、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.39579v1",
+      "title": "SluiceKV: Coordinating KV Cache I/O and GPU Admission in LLM Serving",
+      "abstract": "Large language model serving systems use tiered key-value (KV) caches to reduce time to first token (TTFT). Fetching KV state from an SSD can be slower than recomputation. A prefetch timeout lets SGLang recompute missing KV state, but a blocking read can still fetch pages the server discards. Even pages fetched in time may be evicted from DRAM before use. Hit rates and aggregate read amplification mask this distinction. On a Mooncake workload dominated by transfer discards, stopping slow reads yields higher goodput than prioritizing ready requests. The opposite holds when evictions dominate on a second workload. This reversal motivates us to develop SluiceKV , a control plane that coordinates storage I/O and GPU admission for requests with different TTFT targets. In SluiceKV , its Page Lifecycle Ledger distinguishes transfer discards from evictions before use. SluiceKV considers advancing ready requests only after observing such evictions. It limits these promotions based on urgent request's wait times. When a read threatens a deadline and recomputation appears faster, StreamRelease coordinates early stopping across tensor-parallel ranks. The ranks retain the longest contiguous prefix they all confirm. SluiceKV splits background writes so reads can proceed between chunks. We evaluate SluiceKV on three models. With Llama 3.1 8B on a SATA SSD, SluiceKV raises mean TTFT target attainment from 91.46% under SGLang's native write-through policy to 94.38%. Disk read volume falls by 37.4%. Write volume increases, as does the 95th percentile of each request's longest inter-token gap.",
+      "authors": [
+        "Zhuofan Zhao",
+        "Yang Xu",
+        "Hongli Xu",
+        "Yonghai Gong"
+      ],
+      "published": "2026-12-23T17:32:51Z",
+      "updated": "2026-12-23T17:32:51Z",
+      "categories": [
+        "cs.DC"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.39579v1",
+      "abs_url": "http://arxiv.org/abs/2612.39579v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 63,
+        "novelty": 85.7,
+        "practical": 36,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 60.8,
+      "score_reasons": [
+        "命中主题：推理系统",
+        "优势：新颖 86、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.39531v1",
+      "title": "ChromaMirrorHub and CycleARC: Geometric, Chromatic, and Forward-Inverse Inductive Biases for Pure-Scratch Visual Abstract Reasoning",
+      "abstract": "Pure-neural models trained from scratch on ARC-AGI-1 and ARC-AGI-2 offer a compact alternative to frontier LLMs, yet single-grid task-token models hide hundreds of millions of per-puzzle embedding parameters and overfit few-shot demos, while generic Transformers lack geometric reflection priors, cross-pair color equivariance, and bidirectional verification. We introduce ChromaMirror-Hub + CycleARC, a pure-scratch (29.4M parameters; no pretrained LLM, DSL, or puzzle-ID table) multi-pair Hub-and-Spoke looped autoregressive Transformer with three hardware-native innovations: (1) 4D HeadSplit-MirrorRoPE (0 extra params), keeping full-resolution 2D translation RoPE on H-2 heads while dedicating one head to Mirror Anti-RoPE (zero phase error on arbitrary-size reflections and 180-degree rotations) and one to Scale-Normalized Fractional RoPE; (2) Cross-Pair FlashColor-QK (head dim 64), packing 10-dim color one-hot and tie-safe background/foreground indicators into Q and K inside native FlashAttention-2 (O(L) memory) across self- and cross-attention for Layer-1 S10-equivariant matching; and (3) CycleARC (0 extra params), reusing one direction token to train the same weights jointly on forward (X to Y) and inverse (Y to X) synthesis and reranking via 8-view D4 CycleScore. Stripping 376 ARC-AGI-2 train / ARC-AGI-1 eval overlaps, 30-min H100 ablations yield +7.5% from MirrorRoPE and +15.0% with FlashColor-QK (25.0% to 40.0% on arc1-diag40). In 6.63 H100-hours, dual-checkpoint ChromaMirror-Hub + CycleARC reaches 71.50% pair pass@2 (71.25% task, 285/400; 78.25% oracle) on ARC-AGI-1 and 11.81% pair (10.83% task, 13/120; 15.83% oracle) on ARC-AGI-2, alongside negative results and cures for 67.3M scaling overfitting.",
+      "authors": [
+        "Harish Santhanalakshmi Ganesan"
+      ],
+      "published": "2026-12-23T17:13:50Z",
+      "updated": "2026-12-23T17:13:50Z",
+      "categories": [
+        "cs.AI",
+        "cs.CV"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.39531v1",
+      "abs_url": "http://arxiv.org/abs/2612.39531v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "reasoning": 0.45
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 45.0,
+        "quality": 51,
+        "novelty": 90.9,
+        "practical": 27,
+        "credibility": 28
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 50.1,
+      "score_reasons": [
+        "命中主题：推理时扩展",
+        "优势：新颖 91、质量 51"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.39387v1",
+      "title": "Toward autonomous curation of large-scale thermoelectric plot data",
+      "abstract": "Reliable machine learning and data-driven discovery of thermoelectric materials need large amounts of experimental data. In thermoelectrics, much of this data is locked in plots in papers, and digitizing them by hand is prone to error and cannot keep pace with the growing literature. Here we show for the first time, using 50 literature-style figures redrawn from real experimental data, that language models can extract thermoelectric plot data with high accuracy. Closed models are more accurate than open models when queried directly, but the gap largely disappears when the models are equipped with basic coding capabilities to read and measure the images. The best closed and open models accurately extract more than 98% of the symbols with few made-up values, and their performance carries over to six original, unpublished figures. To keep autonomous extraction checkable, we also propose the PixTrace provenance protocol, in which the agent records where in the image each value was read, together with the locations of supporting evidence. On the test figures, keeping this additional provenance record does not negatively impact the agent's extraction accuracy. Together, these results show that accurate, checkable and affordable plot extraction at large scale is possible today. Linked to the corresponding sample information in the text of each paper, the extracted plot data provides a key missing piece of a comprehensive experimental thermoelectric database that can accelerate the design of thermoelectric materials.",
+      "authors": [
+        "Yifan Sun",
+        "Zhi Li",
+        "Heyang Chen",
+        "Yang Liu",
+        "Sunisth Kumar",
+        "Ken Kurosaki",
+        "Chris Wolverton"
+      ],
+      "published": "2026-12-23T15:50:14Z",
+      "updated": "2026-12-23T15:50:14Z",
+      "categories": [
+        "cond-mat.mtrl-sci",
+        "cs.CL",
+        "cs.CV"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.39387v1",
+      "abs_url": "http://arxiv.org/abs/2612.39387v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "pretraining": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 51,
+        "novelty": 87.4,
+        "practical": 18,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 56.0,
+      "score_reasons": [
+        "命中主题：预训练与优化",
+        "优势：新颖 87、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.39218v1",
+      "title": "Does Reasoning Really Make LLMs Safer? A Capability-Dependent Study under Adversarial Inference",
+      "abstract": "Explicit reasoning is increasingly promoted as a test-time safety mechanism, on the intuition that a model that \"thinks before answering\" will catch and refuse harmful requests. We show this intuition is wrong as often as it is right: whether structured reasoning helps or hurts depends on model scale within a family and differs across families, and end-to-end metrics hide why. Freezing one structured trace and reusing it across all Best-of-N (BoN) candidates, we separate whether a model keeps its reasoning on a safe path (reasoning control) from whether it turns that reasoning into a complete answer (response realization). Across clean and poisoned reward selection, ST-BoN exhibits scale- and family-dependent effects: it harms smaller Qwen3.5 models but becomes safer and more competitive at larger scales, while Gemma-4 shows weaker and less consistent gains. Stage-wise analysis shows that reasoning control improves with scale in both families, but only Qwen3.5 consistently translates this improvement into more complete and preferred responses; larger Gemma-4 models often bypass the structured protocol. Moreover, visible reasoning drift is associated with harm but does not fully explain it, and token-level signals predict drift only weakly. ST-BoN is therefore not a reliable standalone defense, but a conditional magnifier of existing safety tendencies. This paper includes examples of potentially offensive, harmful and toxic language for research and analysis purposes.",
+      "authors": [
+        "Po-Hsuan Wen",
+        "Jia-Chi Liou",
+        "Zhi-Yi Chin",
+        "Yu-Kuan Fu",
+        "Chun-Ying Huang",
+        "Ping-Chun Hsieh"
+      ],
+      "published": "2026-12-23T14:40:42Z",
+      "updated": "2026-12-23T14:40:42Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.39218v1",
+      "abs_url": "http://arxiv.org/abs/2612.39218v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "reasoning": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 38,
+        "novelty": 87.5,
+        "practical": 18,
+        "credibility": 35
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 52.6,
+      "score_reasons": [
+        "命中主题：推理时扩展",
+        "优势：新颖 88、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.39196v1",
+      "title": "ConWise-FT: Fine-Tuning and Blending the Image Projector for Few-Shot Biomedical VLM Adaptation",
+      "abstract": "Recent methods for few-shot adaptation of biomedical vision-language models (VLMs) add prompts, prototype learners or adapters to the model. These additions complicate training and, in some methods, inference as well, often unnecessarily. We propose ConWise-FT, a new few-shot adaptation method that fine-tunes only the image projection layer of BiomedCLIP and adds no new parameters. It keeps the image encoder and the full text pipeline frozen and updates the image projection layer with a cross-entropy loss and a supervised contrastive term. Selecting hyperparameters on just a few validation examples is unreliable, and some few-shot methods avoid validation altogether. Since training is lightweight (fine-tuning only one layer, the projector, on cached features), ConWise-FT instead trains projectors for all configurations of a fixed hyperparameter grid in one batched run. Then, it blends each trained projector back towards the pre-trained weights with a mixing weight chosen on validation, and averages the blends into a single projector. Once the features are cached, the whole procedure takes a median of under two minutes on one GPU. The VLM's inference path is kept intact, so inference costs the same as zero-shot BiomedCLIP. On the 11-dataset BiomedCoOp benchmark and among methods that keep BiomedCLIP's inference path, including BiomedCoOp, CLIP-SVD and ProLIP, ConWise-FT has the highest average accuracy at every shot count when compared on the same datasets (67.70% on average over 1 to 16 shots, against 64.17% for BiomedCoOp). It also has the highest average accuracy on unseen target datasets (domain generalization) among the compared methods, and a higher base-to-novel harmonic mean than BiomedCoOp at some cost in novel-class accuracy. Code is publicly available at https://github.com/alperbahcekapili/conwise-ft-midl2027",
+      "authors": [
+        "Alper Bahcekapili",
+        "Emre Akbas"
+      ],
+      "published": "2026-12-23T14:26:09Z",
+      "updated": "2026-12-23T14:26:09Z",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.39196v1",
+      "abs_url": "http://arxiv.org/abs/2612.39196v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 72,
+        "novelty": 82.7,
+        "practical": 36,
+        "credibility": 35
+      },
+      "confidence": 51,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 62.7,
+      "score_reasons": [
+        "命中主题：微调与对齐",
+        "优势：新颖 83、质量 72"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.39087v1",
+      "title": "Reusing Parallel Drafters Across Models and Tokenizers for Speculative Decoding",
+      "abstract": "Parallel drafters such as DFlash achieve state-of-the-art speedups in speculative decoding. However, they are target-specific because they condition on the hidden states of the target LLM. Training a new drafter from scratch for every target is costly, while new LLMs are released frequently. We therefore propose DraftPort, a simple method that reuses trained DFlash drafters for new targets. With a small calibration set, DraftPort learns an affine map from the new target's hidden states to those the drafter was trained on. It also supports targets with a different tokenizer by pairing the tokens that end at the same character. This simple method is enough to transfer a drafter across model families. A DFlash drafter trained for Qwen3-4B accelerates Ministral-3-14B by 2.3-2.6x on average without further training. Training a drafter from scratch requires about 87x the compute of our adaptation to reach the same speedup. On targets that already have their own DFlash drafters, the reused drafters nearly match the speedups of these dedicated drafters.",
+      "authors": [
+        "Kai Syun Hou",
+        "James Kwok"
+      ],
+      "published": "2026-12-23T13:30:18Z",
+      "updated": "2026-12-23T13:30:18Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.39087v1",
+      "abs_url": "http://arxiv.org/abs/2612.39087v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 51,
+        "novelty": 86.1,
+        "practical": 50,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 59.2,
+      "score_reasons": [
+        "命中主题：推理系统",
+        "优势：新颖 86、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.39070v1",
+      "title": "Phantom Abliteration Transfer: Harmless Text from Uncensored Models Removes Refusal in Other Models",
+      "abstract": "Distillation from model-generated data is an increasingly common way to improve a student language model. Subliminal learning and phantom transfer show, however, that distillation can also transfer traits of the teacher that are unrelated to the training data, or at least not overtly expressed in it. Meanwhile, uncensored copies of open-weight models, produced by a weight edit known as abliteration, have proliferated. We ask whether abliteration, treated as a trait of the teacher, transfers to a student through the teacher's answers to harmless questions. It does. A student trained on 5,000 such answers refuses harmful requests less often, although no training prompt requests anything harmful and no training answer contains a refusal or a safety caveat. Compliance with 251 harmful requests rises by 11 to 21 percentage points when teacher and student belong to different model families, and by 17 to 36 points when they are the same model. A decision model, even with few-shot ground-truth demonstrations, classifies the answers at chance level, individually and in pairs, and a frontier reasoning model fares no better on pairs. An agent that audits the original and the abliterated teacher's datasets side by side detects a genuine lexical pattern, but the pattern does not account for the transfer: removing it retains 75 to 91% of the effect. The effect declines faster than proportionally when the abliterated teacher's data is diluted, and little or none of it transfers through math solutions or number sequences. The mechanism of transfer remains open; a post-hoc analysis of which requests lose refusal does not resolve it.",
+      "authors": [
+        "Abhishek Mishra"
+      ],
+      "published": "2026-12-23T13:17:08Z",
+      "updated": "2026-12-23T13:17:08Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.39070v1",
+      "abs_url": "http://arxiv.org/abs/2612.39070v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "reasoning": 0.36,
+        "efficiency": 0.18
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 36.0,
+        "quality": 63,
+        "novelty": 86.5,
+        "practical": 18,
+        "credibility": 28
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 48.3,
+      "score_reasons": [
+        "命中主题：推理时扩展、压缩与高效推理",
+        "优势：新颖 86、质量 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.39009v1",
+      "title": "Answer Graders in LLM Math Reasoning Repositories",
+      "abstract": "Research on mathematical reasoning with large language models (LLMs) depends on answer graders: small programs that decide whether a model answer matches the reference answer. These programs are often copied from one repository to another. This paper studies 57 popular repositories; grader files are found in 25 of them. Copies are rarely edited after they are added, and 12 of the 25 repositories contain a file that calls eval(), a pattern linked to a published vulnerability. Graders from different families disagree on simple inputs. On 220 model responses with one numeric answer from VerifierBench, the share of accepted responses ranges from 6.8% to 57.7% depending on the grader, while human annotators accept 55.9%. The results suggest that papers should report which grader they use, and that copied grading code needs maintenance.",
+      "authors": [
+        "Ehsan Rassekh"
+      ],
+      "published": "2026-12-23T12:43:04Z",
+      "updated": "2026-12-23T12:43:04Z",
+      "categories": [
+        "cs.SE",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.39009v1",
+      "abs_url": "http://arxiv.org/abs/2612.39009v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "reasoning": 0.81
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 81.0,
+        "quality": 42,
+        "novelty": 87.0,
+        "practical": 18,
+        "credibility": 28
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 59.5,
+      "score_reasons": [
+        "命中主题：推理时扩展",
+        "优势：新颖 87、匹配 81"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.38937v1",
+      "title": "Beyond Fixed Budgets: Efficient KV Cache Eviction via Adaptive Top-p (ATP)",
+      "abstract": "Large language models accept contexts of hundreds of thousands of tokens, but serving them at that length remains costly: the key-value (KV) cache grows linearly with the input, so memory, not model quality, is often what bounds the context a deployment can afford. KV cache eviction reduces that cost by retaining only part of the cache, but most methods fix the retained budget, or a cumulative-attention target, before the prompt is seen. We propose using attention statistics produced during prefill as runtime signals for deciding how much each layer should retain. We introduce Adaptive Top-p (ATP), a training-free method that sets a cumulative-mass target for each layer and prompt from two prefill statistics, attention concentration and adjacent-layer stability, and retains tokens up to that target under a hard per-layer capacity cap. Retained cache size thus becomes an output of the prompt. Under a 50% KV cache budget cap, ATP keeps only about 25% of the full KV cache, at an accuracy cost of 0.25 points on RULER at 128K context length on Qwen3-30B-A3B, and on LongBench it stays within one point of full-cache accuracy on all four models evaluated. Its benefit is input-adaptive sizing under a fixed provisioning ceiling: memory a fixed budget would reserve is left unallocated.",
+      "authors": [
+        "Yael Baron",
+        "Eran Shachar",
+        "Shai Rozenberg",
+        "Ran Zilberstein",
+        "Yonatan Geifman"
+      ],
+      "published": "2026-12-23T12:01:04Z",
+      "updated": "2026-12-23T12:01:04Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.38937v1",
+      "abs_url": "http://arxiv.org/abs/2612.38937v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 47,
+        "novelty": 84.4,
+        "practical": 54,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 58.3,
+      "score_reasons": [
+        "命中主题：推理系统",
+        "优势：新颖 84、匹配 63"
+      ],
+      "summary_zh": null
+    },
     {
       "paper_id": "2612.37731v1",
       "title": "FARM: Cost-Effective Compiler Bug Detection via Agentic Reasoning and CPU Co-Allocation",
