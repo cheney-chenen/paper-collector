@@ -1,7 +1,553 @@
 {
   "date": "全部历史",
-  "selected_count": 1468,
+  "selected_count": 1480,
   "papers": [
+    {
+      "paper_id": "2612.47059v1",
+      "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
+      "abstract": "Speculative decoding accelerates large language model inference by pairing a lightweight drafter with parallel target verification. In long-context scenarios, high acceptance depends on distant context, creating a memory-context trade-off: O(1) sliding-window drafters discard long-range evidence, whereas full-history drafters maintain an O(L) key-value (KV) cache that crowds out concurrent GPU requests or requires host offloading. To resolve this trade-off, we introduce BIFOCAL, which keeps an O(1) private ring for nearby tokens and reads distant KV directly from the target cache using one target layer as a parameter-free selector. For multi-head latent attention (MLA) targets, an MLA BIFOCAL drafter shares one compressed layout across near and far states. However, MLA drafting can increase compute-bound overhead at large batch sizes, and unaligned near-far KV mixing works only on MLA targets: on grouped-query attention (GQA) targets, combining independent private and target KV in one softmax starves final-layer far attention. To enable GQA drafting, we introduce BIFOCAL-ANCHOR, which aligns near and far subspaces via learned local residuals on the target KV basis. At 128K tokens, both designs cut private draft KV by over 99.6% without host offload. On LongCat-Flash-Lite, BIFOCAL achieves the highest acceptance across five long-context retrieval and agent benchmarks and serves 96 concurrent 64K-128K requests faster than host-offloaded HiDraft. On Qwen3-4B/8B, BIFOCAL-ANCHOR delivers strong long-context acceptance across eight benchmarks and higher concurrent 128K inference efficiency.",
+      "authors": [
+        "Jikai Wang",
+        "Mingliang Zhang",
+        "Haolin Chu",
+        "Zixv Jiang",
+        "Tianyu Liu",
+        "Jiacheng Li",
+        "Jianchao Tan",
+        "Fengcun Li",
+        "Jiaqi Zhang",
+        "Kefeng Zhang",
+        "Yuchen Xie",
+        "Xunliang Cai"
+      ],
+      "published": "2026-12-29T17:56:38Z",
+      "updated": "2026-12-29T17:56:38Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.47059v1",
+      "abs_url": "http://arxiv.org/abs/2612.47059v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 63,
+        "novelty": 83.6,
+        "practical": 36,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 60.5,
+      "score_reasons": [
+        "命中主题：推理系统",
+        "优势：新颖 84、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.47034v1",
+      "title": "LoRA Fine-Tuning of Small Language Models for CWE-Aware Software Vulnerability Detection: A Comparative Study of Four Instruction-Tuned Models",
+      "abstract": "Software vulnerability detection at function level remains a high-value but unreliable target for deep learning, and large language models that improve accuracy are often too costly or too slow for CI/CD pipelines, on-premise audits, or regulated environments. We fine-tune four general-purpose instruction-tuned small language models (SLMs), Qwen2.5-1.5B-Instruct, Gemma-2-2B-it, Llama-3.2-1B-Instruct, and SmolLM2-1.7B-Instruct, with one LoRA adapter each on a CWE-enriched C/C++ corpus derived from DiverseVul, and evaluate every model before and after fine-tuning on the same fixed 200-sample held-out test set. We report a label-based view (vulnerable/safe verdict and CWE exact match) and a semantic-similarity view (Sentence-BERT cosine similarity and BERTScore F1). Averaged across the four models, fine-tuning raises classification accuracy by 15.4 percentage points over the parseable subsets (from 6.8% to 63.6% when all 200 items are scored and unparseable outputs count as wrong), mean cosine similarity from 0.523 to 0.785, and mean BERTScore F1 from 0.816 to 0.937. CWE exact-match accuracy rises from 0.0% to an average of 25.75%, with a best of 40.0% for Gemma-2-2B-it. No fine-tuned model exceeds the F1 of a trivial always-vulnerable predictor (0.697), although three of four clearly exceed its accuracy and precision. GPT-4o-mini, evaluated without fine-tuning as an external reference, attains the highest coarse F1 (0.7229) among the fine-tuned and reference conditions but a CWE exact-match accuracy of only 8.5%. Much of the gain reflects learning the output format, and the results describe relative responsiveness to a shared fine-tuning recipe rather than deployment-grade detection accuracy.",
+      "authors": [
+        "Chamara Vishwajith",
+        "Viranga Weerabandara",
+        "Kavindu Rathnayaka",
+        "Dheera Warnakulasuriya"
+      ],
+      "published": "2026-12-29T17:47:39Z",
+      "updated": "2026-12-29T17:47:39Z",
+      "categories": [
+        "cs.CR",
+        "cs.SE"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.47034v1",
+      "abs_url": "http://arxiv.org/abs/2612.47034v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 63,
+        "novelty": 85.1,
+        "practical": 27,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 59.8,
+      "score_reasons": [
+        "命中主题：微调与对齐",
+        "优势：新颖 85、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.46826v1",
+      "title": "TopoBound: From Pixel Proximity to Path Topology for Vision-Language Reasoning on Dense Maps",
+      "abstract": "Parsing network connectivity and planning valid routes from dense 2D urban maps inherently suffers from a misalignment between 2D pixel proximity and 1D path topology. Although recent vision-language models (VLMs) incorporate local zooming, external tools, or reinforcement learning (RL) post-training, they remain constrained by two bottlenecks: vision encoders aggregate features by pixel proximity rather than true connectivity, while outcome-based post-training assigns uniform feedback such that a single step error invalidates the entire route, depriving rollouts of effective gradients and penalizing already correct connectivity judgments. To bridge this gap, we propose a Topology-Bounded framework (TopoBound). For perception, it leverages intrinsic cross-modal attention to focus on local regions and applies topological soft masking (TopoMask) before encoding to attenuate disconnected structures, reconstructing dense views into sparse visual subgraphs that highlight connected paths. Over these subgraphs, TopoBound stabilizes cold-start exploration via process supervised fine-tuning and employs topology-aware RL (Topo-GRPO) to route deterministic graph verification signals to their corresponding decision spans, enabling partially erroneous trajectories to yield independent policy updates. Experiments across public benchmarks show that TopoBound improves route planning accuracy by up to 35.9 percentage points, surpassing open-source and mainstream closed-source models with strong zero-shot generalization to cross-domain industrial piping diagrams. Our code will be publicly available soon.",
+      "authors": [
+        "Yixuan Wang",
+        "Pengyang Wang"
+      ],
+      "published": "2026-12-29T15:43:47Z",
+      "updated": "2026-12-29T15:43:47Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.46826v1",
+      "abs_url": "http://arxiv.org/abs/2612.46826v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.72,
+        "reasoning": 0.45
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 72.0,
+        "quality": 56,
+        "novelty": 85.8,
+        "practical": 18,
+        "credibility": 35
+      },
+      "confidence": 51,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 60.4,
+      "score_reasons": [
+        "命中主题：微调与对齐、推理时扩展",
+        "优势：新颖 86、匹配 72"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.46804v1",
+      "title": "Understanding and Predicting Majority Voting Scaling Dynamics: A Probabilistic Perspective",
+      "abstract": "Test-time scaling has been widely used to improve reasoning in large language models (LLMs) and multimodal LLMs. Existing studies mostly focus on scaling paradigms, whereas the effect of scaling configurations remains underexplored. In this paper, we systematically investigate majority voting scaling across 20 models, 5 prompting strategies, and 6 sampling parameter settings on 9 text-only benchmarks and 4 multimodal tasks. Our experiments reveal two counterintuitive phenomena: (1) configurations favored at small sample budgets can become suboptimal at larger budgets, and (2) under a fixed configuration, voting accuracy can exhibit non-monotonic or declining trends as the number of samples increases. We characterize these phenomena as Majority Voting Scaling Dynamics and develop a unified probabilistic framework to explain them. By modeling voting through the configuration-induced answer distribution, we show how its modal structure determines the asymptotic ceiling and long-run scaling behavior. We further derive exact exponential convergence rates and prove that uniformly distributing probability mass among erroneous answers maximizes voting accuracy at every sample budget. These results explain why early leaders can be overtaken and how questions converging at different speeds produce the non-monotonic majority voting accuracy curve on the full dataset. Furthermore, we propose Dirichlet-Inferred Prediction (DirIP) to forecast voting performance at scale from a small pilot run. DirIP estimates the underlying answer distribution using a conjugate Dirichlet prior and evaluates voting accuracy via multinomial Monte Carlo simulation with exact tie averaging. Our method reduces the overall mean absolute error from 0.713 to 0.390 percentage points compared with the strongest baseline.",
+      "authors": [
+        "Yexiang Liu",
+        "Jie Cao",
+        "Zekun Li",
+        "Zhi Fang",
+        "Huaibo Huang",
+        "Ran He"
+      ],
+      "published": "2026-12-29T15:33:28Z",
+      "updated": "2026-12-29T15:33:28Z",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.46804v1",
+      "abs_url": "http://arxiv.org/abs/2612.46804v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "reasoning": 0.36
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 36.0,
+        "quality": 99,
+        "novelty": 87.4,
+        "practical": 18,
+        "credibility": 35
+      },
+      "confidence": 75,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 58.7,
+      "score_reasons": [
+        "命中主题：推理时扩展",
+        "优势：质量 99、新颖 87"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.46670v1",
+      "title": "Structural-Content Decoupled Graph Neural Network for Efficient Web Agent World Modeling",
+      "abstract": "A world model-based web agent enhances its action policy by anticipating action-induced webpage state changes. Recent large language model (LLM)-based world models adopt autoregressive generation to forecast webpage variations, incurring heavy per-action latency that limits multi-candidate lookahead during web interaction. We observe that scoring an action often depends more on which Document Object Model (DOM) elements it will change or remove than on the exact content of the modified elements. In this paper, we reformulate web world modeling as node-level DOM mutation prediction. We decouple structure and content prediction using two heads of a single lightweight, action-conditioned graph neural network (GNN). A structural head labels each existing node as kept, modified, or deleted (which elements change), and a parallel, non-autoregressive content head predicts the updated attributes of modified nodes (what they become). Without language model fine-tuning, our GNN achieves a structural F1 of 0.843 on RLVR-World, close to the 0.847 achieved by a generative expert fine-tuned with reinforcement learning. On the same inputs, median latency per action is 16.1 ms for our GNN to locate changes and 2.92 s for the expert to generate edits, a roughly 180-fold difference. In a matched ablation with the same GNN backbone, separating change localization from attribute prediction raises mean full F1 from 0.591 to 0.612. These results show that separating change localization from content prediction enables web agents to efficiently compare multiple candidate actions. We release our code at https://github.com/theignorantt/WebGNN.",
+      "authors": [
+        "Jiayuan Zhang",
+        "Zhangcheng Wang",
+        "Kaiquan Chen",
+        "Juncheng Hu",
+        "Zhenji Li",
+        "Guotao Liang",
+        "Rijie Zeng",
+        "Jing Zhang"
+      ],
+      "published": "2026-12-29T14:22:38Z",
+      "updated": "2026-12-29T14:22:38Z",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.46670v1",
+      "abs_url": "http://arxiv.org/abs/2612.46670v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.36
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 36.0,
+        "quality": 63,
+        "novelty": 88.7,
+        "practical": 36,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 51.3,
+      "score_reasons": [
+        "命中主题：微调与对齐",
+        "优势：新颖 89、质量 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.46551v1",
+      "title": "SLIM-Q: Empirical Analysis of Tied-Embedding Compression, Vocabulary Pruning, and Asymmetric Quantization for Edge SLMs",
+      "abstract": "Deploying small language models (0.8B-8B-A1B) on mobile devices is constrained by LPDDR5 bandwidth, RAM/storage budgets, and uneven CPU/GPU kernel coverage. Extreme ternary (TQ2_0) and 1-bit (Q1_0) formats work on 35B-class MoEs but fail on 0.8B-2B dense models and narrow-expert MoEs (Ling-3.0-tiny). Auditing llama.cpp (b12774) shows ARM64 online CPU_REPACK accelerates 4-bit formats (Q4_0, Q4_K), whereas Q2_K and TQ2_0 lack ARM64 repack kernels, creating a decode-versus-prefill split. We present SLIM-Q, an empirical study pairing tied-embedding compression (Q6_K -> Q4_K) and script-scoped zero-dequantization BPE-closure pruning with optional role-asymmetric quantization (keeping full-attention, boundary, and ffn_down layers in Q4_0/Q4_K while quantizing interior DeltaNet or MoE gate/up experts to Q2_K). On a 200-case suite, SLIM-Q-4M reduces Qwen3.5-2B GGUF size by 16.4% (1020.7 MiB) at 83.0% accuracy with +18.5% x86 decode (+17.4% Pixel 7 Pro, -4.8% wall time); SLIM-Q-24R reaches 820.0 MiB (-32.9%) at 80.0% accuracy and +30.6% Pixel 7 Pro decode, trading prefill (59.20 vs. 97.67 t/s; 70.66 t/s with our NEON q2_K_8x8 kernel). On F16-origin public benchmarks (WikiText-2 BPB, BFCL-200, MMLU-300), ZH+EN BPE-closure pruning is near-lossless (0/500 discordant on SLIM-Q-4M, 1/500 on SLIM-Q-24R, <=+0.0011 BPB) while cutting GPU wall time by 19.2%-21.2%. Composing pruning orthogonally, pruned IQ4_XS (982.0 MiB) reaches 72.5% BFCL-200 and 46.3% MMLU-300 (vs. F16 70.5%/38.7%), and pruned Q4_0 (980.9 MiB) reaches 63.0%/44.0%, both beating SLIM-Q-4M (1060.9 MiB, 47.0%/40.7%) at ~80 MiB smaller size. At ~850 MiB, SLIM-Q-24R beats pruned IQ3_M on BFCL-200 (50.5% vs. 39.5%, p=0.0071) while trailing on MMLU-300 (25.0% vs. 39.3%, p=7.5e-5).",
+      "authors": [
+        "Wei Zhang"
+      ],
+      "published": "2026-12-29T13:13:54Z",
+      "updated": "2026-12-29T13:13:54Z",
+      "categories": [
+        "cs.LG",
+        "cs.AR",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.46551v1",
+      "abs_url": "http://arxiv.org/abs/2612.46551v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "pretraining": 0.18,
+        "efficiency": 1.0
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 100.0,
+        "quality": 63,
+        "novelty": 88.8,
+        "practical": 27,
+        "credibility": 28
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 73.2,
+      "score_reasons": [
+        "命中主题：预训练与优化、压缩与高效推理",
+        "优势：匹配 100、新颖 89"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.46503v1",
+      "title": "When Mismatches Overlap: Concurrent Verification for Speculative Decoding",
+      "abstract": "Speculative decoding (SD) accelerates large language model inference by verifying multiple draft tokens in a single target-model pass. Strict verification stops at the first mismatch and discards all remaining drafts, even though the target model has already computed predictions for later positions. Deferred verification addresses this waste by treating subsequent target outputs as evidence: instead of rejecting a mismatch immediately, the verifier continues and resolves it based on what follows. However, a later mismatch can arise before an earlier one is resolved, leaving multiple verification decisions pending simultaneously. Existing methods focus on the earliest pending mismatch: a later mismatch triggers rejection instead of becoming an independent verification decision, limiting draft reuse.We introduce PEND, a concurrent verifier that maintains a separate state for each pending mismatch while sharing subsequent target predictions across them. PEND adapts evidence requirements to target-relative support, weights subsequent observations by target confidence, and commits a draft segment only after all pending mismatches resolve. Using only cached target outputs from the current verification pass, PEND improves throughput by 46.6-70.3% (57.2% on average across the evaluated settings) relative to vanilla SD across two model families and four benchmarks, while keeping task quality close to strict verification and achieving better quality-efficiency trade-offs than recent deferred-verification baselines.",
+      "authors": [
+        "Zhenzhen Shen",
+        "Xiang Li",
+        "Lili Niu",
+        "Yang Xu",
+        "Juan Luo",
+        "Liantao Wu",
+        "Honglong Chen",
+        "Peng Sun"
+      ],
+      "published": "2026-12-29T12:30:55Z",
+      "updated": "2026-12-29T12:30:55Z",
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.46503v1",
+      "abs_url": "http://arxiv.org/abs/2612.46503v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "reasoning": 0.18,
+        "serving": 0.81
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 81.0,
+        "quality": 73,
+        "novelty": 80.0,
+        "practical": 27,
+        "credibility": 35
+      },
+      "confidence": 59,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 68.2,
+      "score_reasons": [
+        "命中主题：推理时扩展、推理系统",
+        "优势：匹配 81、新颖 80"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.46493v1",
+      "title": "CASS: Critical-Path-Aware Scheduling for Self-Speculative Decoding in Looped Language Models",
+      "abstract": "Looped language models scale effective depth and latent reasoning by reusing shared Transformer blocks, but sequential per-token recurrence severely bottlenecks autoregressive decoding. Self-speculative decoding pipelines candidate tokens across positions and depths; however, indiscriminately expanding execution batches wastes compute on rejected branches and inflates per-step latency. We propose CASS (Critical-Path-Aware Scheduling for Self-Speculative Decoding), an online framework that couples feedback-driven candidate lifecycle management with cost-aware speculative allocation. Across calls, CASS preserves cached hidden and KV states via reversible subtree pausing and defers suffix retrieval to the next executable main chain. Within each call, it bundles candidates with causal prerequisite ancestors and maximizes a one-step critical-path surrogate against marginal GPU latency. Under causal closure, this surrogate benefit reduces exactly to node-additive terminal probability mass, enabling fast joint batch selection priced by profiled Pre, Core, and Coda CUDA Graph costs. Across five checkpoints from two looped model families, CASS achieves $2.64\\times$--$6.48\\times$ speedups over full-depth AR on RTX 4090, outperforming the fastest competing method by 4.8%--18.1% across all ten evaluation panels. In controlled comparisons with maximum-width execution, CASS reduces recurrent computation by 37.9%--40.9% while improving throughput across all four model--GPU settings. On RTX A6000, CASS reaches $7.15\\times$ speedup over AR on the Main Suite.",
+      "authors": [
+        "Xinpei Gao"
+      ],
+      "published": "2026-12-29T12:22:34Z",
+      "updated": "2026-12-29T12:22:34Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.46493v1",
+      "abs_url": "http://arxiv.org/abs/2612.46493v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "reasoning": 0.18,
+        "serving": 0.81
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 81.0,
+        "quality": 60,
+        "novelty": 88.2,
+        "practical": 63,
+        "credibility": 28
+      },
+      "confidence": 51,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 69.1,
+      "score_reasons": [
+        "命中主题：推理时扩展、推理系统",
+        "优势：新颖 88、匹配 81"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.46444v1",
+      "title": "RelaySpec: Adapting Frozen Speculative Drafters With Linear Maps",
+      "abstract": "Speculative decoding accelerates autoregressive LLM inference by using a lightweight drafter to propose tokens that the target verifies in parallel. Recent high-performance drafters improve proposal quality by conditioning on intermediate features from the target model. This coupling, however, makes the drafter difficult to reuse when the target changes. LoRA adaptation shifts these features, and replacing the target can even change their dimensionality. We introduce RelaySpec, a method that adapts a pretrained drafter to a new target by learning a linear transformation of the new target's features, while keeping the drafter's transformer frozen. When transferring a Qwen3-4B drafter to Qwen3-8B with in-domain fitting data, the adapted drafter reaches 94--100\\% of native-drafter throughput across math, code, and chat. The reverse transfer, from Qwen3-8B to Qwen3-4B, reaches 88--97\\%. A single fit on mixed data reaches 99.4\\% of native throughput on Spec-Bench, and across model families, the Qwen3-4B drafter adapted to Llama3.1-8B is 1.83$\\times$ faster than autoregressive decoding. On five LoRA-fine-tuned targets, RelaySpec speeds up the unadapted DFlash drafter by 1.40$\\times$ on average, and by up to 2.42$\\times$ on two further targets. In vLLM serving, one frozen drafter serves Qwen3-4B, a LoRA fine-tune of it and Qwen3-8B together, with 2.91--3.83$\\times$ the throughput of autoregressive decoding. RelaySpec also generalizes to EAGLE-3, improving throughput by up to 105\\% over the unadapted drafter across three LoRA-fine-tuned targets. RelaySpec adapts an existing drafter with thousands of target-generated trajectories instead of training a new one from scratch, which for DFlash takes roughly 800,000 examples.",
+      "authors": [
+        "Aryama V Murthy",
+        "Yashas Kotre",
+        "Mukund Hebbar",
+        "Maneesh Kumar Singh",
+        "Priyesh Shukla"
+      ],
+      "published": "2026-12-29T11:48:28Z",
+      "updated": "2026-12-29T11:48:28Z",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "eess.SY"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.46444v1",
+      "abs_url": "http://arxiv.org/abs/2612.46444v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.72
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 72.0,
+        "quality": 54,
+        "novelty": 75.5,
+        "practical": 36,
+        "credibility": 35
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 60.1,
+      "score_reasons": [
+        "命中主题：推理系统",
+        "优势：新颖 76、匹配 72"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.46437v1",
+      "title": "Scaling General Architectures and Optimizers with Automatic Parameterization",
+      "abstract": "How should the initialization, learning rate, and other hyperparameters of a neural network scale with its width, depth, context length, or batch size? Existing answers have each been derived for a specific architecture, optimizer, and scaling axis, as in $μ$P for width, Depth-$μ$P and CompleteP for depth, and SDE models of stochastic gradient training for batch size. We show that these rules follow from a single principle: as the scaled sizes grow, the training program should approach a limit that is still the same program. Concretely, we require maximal balance, i.e., that no contribution to the input of a nonlinear instruction, whether from the initial weights, their updates, or constants such as Adam's $ε$, becomes negligible in the limit, a single condition that also ensures stability. We develop automatic parameterization (AutoP), a general formulation that turns the principle into inequalities on the exponents of all hyperparameters and solves them. AutoP recovers $μ$P, the depth scalings, and the SDE batch-size rules across architectures and optimizers. It also finds rules that transfer hyperparameters in settings without an accepted scaling rule, such as a learning rate that is linear in the batch size for Lion and decays as the inverse square root of the width for Hyperball. Applied without modification to all 35 Flax model families in the HuggingFace Transformers library, AutoP finds a unique scaling rule for each, under which the optimal learning rate transfers across widths for all twelve families we train. Its rules also transfer the optimal learning rate for seventeen optimizers. Much as automatic differentiation replaced the error-prone derivation of gradients, AutoP replaces the error-prone derivation and implementation of scaling rules, letting practitioners scale up new architectures and optimizers directly from their training code.",
+      "authors": [
+        "Shikai Qiu",
+        "Martin Marek",
+        "Zixi Chen",
+        "Andres Potapczynski",
+        "Andrew Gordon Wilson"
+      ],
+      "published": "2026-12-29T11:40:27Z",
+      "updated": "2026-12-29T11:40:27Z",
+      "categories": [
+        "cs.LG",
+        "stat.ML"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.46437v1",
+      "abs_url": "http://arxiv.org/abs/2612.46437v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "pretraining": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 26,
+        "novelty": 85.5,
+        "practical": 18,
+        "credibility": 35
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 49.1,
+      "score_reasons": [
+        "命中主题：预训练与优化",
+        "优势：新颖 86、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.46397v1",
+      "title": "Continual Self-Improvement for Personal Agents",
+      "abstract": "Reinforcement learning with verifiable rewards (RLVR) has unlocked strong reasoning and tool-use capabilities in large language models, yet bringing recursive self-improvement (RSI) to personal agents remains constrained by the cost of authoring user-specific tasks and verifiers without eroding general competence. We present an open-source framework for data-free agentic RSI in which a single shared policy acts as both proposer and solver inside isolated, tool-equipped executable environments. To prevent autonomous exploration from collapsing onto familiar topics (knowledge preference), we introduce coverage-oriented curriculum initialization via knowledge trees, local embedding-space seed sampling, and user-supplied context, alongside an experimental parametric memory module (Memory Pendant) coupled through a learned token-level router. Without a curated training set of problems and solutions, self-evolved Qwen3 instruct models at all three scales achieve higher mean scores across ten reasoning, knowledge, and coding benchmarks. The 4B model improves on all ten, gaining 1.73 percentage points on average. On a four-choice prediction task derived from PersonalWAB, a shared adapter trained on other users improves accuracy with the same user context. In a separate experiment, finetuning on each user's own history yields a mean paired gain of 3.33 percentage points across 100 users. We also document historical training failures, parametric memory trade-offs, and an end-to-end engineering audit (pr-world-smoke-3). The environment interfaces, task synthesis pipeline, and training cookbook are available in Twinkle at https://github.com/modelscope/twinkle.",
+      "authors": [
+        "Junming Liu",
+        "Zhicheng Zhang",
+        "Gongsheng Li",
+        "Yuze Zhao",
+        "Yingda Chen"
+      ],
+      "published": "2026-12-29T11:12:43Z",
+      "updated": "2026-12-29T11:12:43Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.46397v1",
+      "abs_url": "http://arxiv.org/abs/2612.46397v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.36,
+        "reasoning": 0.36
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 36.0,
+        "quality": 60,
+        "novelty": 85.9,
+        "practical": 36,
+        "credibility": 35
+      },
+      "confidence": 51,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 50.1,
+      "score_reasons": [
+        "命中主题：微调与对齐、推理时扩展",
+        "优势：新颖 86、质量 60"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.46383v1",
+      "title": "DiTQ: Timestep-Aware Rotation-Efficient Diffusion Transformers Quantization",
+      "abstract": "We aim to alleviate the substantial computational and memory demands of Diffusion Transformers (DiTs) via Post-Training Quantization (PTQ). State-of-the-art PTQ methods typically employ group quantization or rotation-based techniques to achieve low-bit quantization; however, directly applying these methods to DiT models introduces novel challenges: 1) the activation/outlier distributions vary significantly across timesteps, and 2) conditional inputs to the adaptive normalization layers (adaLN) prevent offline rotation and weight absorption (as the adaLN parameters, $γ$ and $β$, must be calculated online from these inputs). To address these challenges, we propose a timestep-aware and rotation-efficient Diffusion Transformer Quantization (DiTQ) framework. Concretely, our method performs group quantization by categorizing the channels into groups. To handle the first challenge, we introduce a Timestep-Aware Reordered Grouping (TAG) strategy, which creates timestep-dependent groups for dynamic group-wise quantization. To address the second challenge, we introduce Dynamic-Size Partial Rotation (DSPR), which applies local rotations to selected outlier groups. Empirically, DiTQ improves the FID by 2.42 points over the baseline for DiT-XL/2 under W4A4 quantization on ImageNet 256$\\times$256 with 100 denoising steps, while requiring only 2.39% of the online rotation computation cost of full rotation. Extensive experiments demonstrate the effectiveness and generalizability of our proposed DiTQ framework.",
+      "authors": [
+        "Guanru Wang",
+        "Yuan Gao",
+        "Weizhong Zhang",
+        "Jin-Gang Yu",
+        "Gui-Song Xia"
+      ],
+      "published": "2026-12-29T11:01:29Z",
+      "updated": "2026-12-29T11:01:29Z",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.46383v1",
+      "abs_url": "http://arxiv.org/abs/2612.46383v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "post-training": 0.18,
+        "efficiency": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 60,
+        "novelty": 86.6,
+        "practical": 45,
+        "credibility": 35
+      },
+      "confidence": 51,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 61.1,
+      "score_reasons": [
+        "命中主题：微调与对齐、压缩与高效推理",
+        "优势：新颖 87、匹配 63"
+      ],
+      "summary_zh": null
+    },
     {
       "paper_id": "2612.44628v1",
       "title": "GoodRUA: A Practical Recipe for Efficient Post-Training of Robot-Use Agents",
