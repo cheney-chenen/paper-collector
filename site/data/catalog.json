@@ -1,7 +1,531 @@
 {
   "date": "全部历史",
-  "selected_count": 1492,
+  "selected_count": 1504,
   "papers": [
+    {
+      "paper_id": "2612.51130v1",
+      "title": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning",
+      "abstract": "Frontier models meet long inputs by widening the context window. Complementary learning systems theory predicts that a transformer alone is incomplete: like a neocortex without a hippocampus, one substrate cannot serve both fast episodic recall and slow generalization. In Sapience, a replaceable transformer reader works beside a persistent, versioned store that keeps what it has read, records which facts replaced which, selects the few facts each question needs and supplies weight-update material. The theory is an analogy for testable predictions, with no anatomical claim. With the reader fixed, ~700 tokens from the store instead of a ~959K-token raw window lift 3-hop accuracy from 34.4% to 66.7%, mostly through fact extraction at ingest (all extracted facts: 67.8%; BM25+dense over them: 60.0%, 3 draws, n.s. vs the store). On one benchmark selection holds ~82% from 2M to 1B tokens (3 seeds at 2M-10M, n=100/scale/seed). The store's record of which value replaced which beats naive relevance retrieval by +40.4pp on real Wikipedia revision histories. In an internally pre-registered design, replay from the store (phase-1 training rows verbatim) cuts forgetting in two-phase LoRA of <=8B models by 47.0pp without hurting acquisition (+6.7pp; 97.5% lower bound +0.3pp paired, -0.2pp independent; post hoc 5pp margin). Generic replay keeps stale values (14/81 superseded probes). Current-only replay cut it to 0/81, unlike a volume-matched control (13.6%). On 11 retrieval-class tasks of RULER 128K, selection ties full-context reading with one matched reader and leads on the full response with a second (+3.9 pts, 95% CI [+1.6, +6.2]). The architecture also predicts where memory should not help or should stay off, both confirmed by the in-window tie and a lesion study in which all six brain-inspired memory features always on cost up to 47.2pp of P@1, while per-query routing gains 13-31pp.",
+      "authors": [
+        "Oliver Zahn"
+      ],
+      "published": "2026-12-31T18:45:25Z",
+      "updated": "2026-12-31T18:45:25Z",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.51130v1",
+      "abs_url": "http://arxiv.org/abs/2612.51130v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "reasoning": 0.45
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 45.0,
+        "quality": 51,
+        "novelty": 87.6,
+        "practical": 36,
+        "credibility": 28
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 50.6,
+      "score_reasons": [
+        "命中主题：推理时扩展",
+        "优势：新颖 88、质量 51"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.51096v1",
+      "title": "Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer",
+      "abstract": "Variable-loop transformers spend test-time compute vertically by repeating a recurrent layer block L times per token, rather than horizontally via longer Chain-of-Thought (CoT) traces. One might expect length-penalized reinforcement learning (RL) to push multi-loop models (L>1) to shift sequential reasoning from text into hidden loops. I test this via controlled GRPO on TML-d24-varloop-research (Thinking Machines Lab's 26.4B MoE model with 12 looped core layers), fixing base weights, prompts, LoRA layout, and seed on procedurally generated d-hop directed pointer chasing (d in {2,4,6,8,12,16}). Comparing unconstrained L=3 (R0), budget-squeezed L=1 (R1), and identically squeezed L=3 (R2), R2 uses 30-37% fewer tokens than R1 across depths (93.9 vs. 148.5 at d=12; 129.8 vs. 185.5 at unseen d=16) while holding 95.8-100% accuracy under a 320-token cap where R0 truncates (12.5% at d=12, 0% at d=16). Reducing R2 from L=3 to L=1 at test time re-expands CoT by +63.0% (93.9 to 153.1 tokens at d=12), while extrapolating to L in {5,7} holds d=12 steady and lifts unseen d=16 from 95.8% to 100.0%. Yet transcripts and dual-layer per-loop factored linear probes (400 unseen d=6 prompts; Layers 11 and 17) rule out latent multi-hop composition: squeezing boosts prompt-end decodability of start node s0 by +21 pp letter and +16 pp digit in Loop 2 vs. R0, while future hops s1...s6 stay at chance in every loop. R2 still prints every hop verbally, using extra loops for scaffolding compression (~5 vs. ~9 tokens/hop). Because R2 cuts a constant share of scaffolding while paying ~2.45x per-token decode cost (71.7 vs. 29.3 ms/tok on an A100-40GB), it runs 3.14x faster than R0 (21.12 s to 6.73 s at d=12) and leads on KV-cache footprint, yet still trails squeezed R1 in wall-clock latency (4.35 s vs. 6.73 s).",
+      "authors": [
+        "Shivesh Rane"
+      ],
+      "published": "2026-12-31T18:32:32Z",
+      "updated": "2026-12-31T18:32:32Z",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.51096v1",
+      "abs_url": "http://arxiv.org/abs/2612.51096v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "pretraining": 0.18,
+        "post-training": 0.63,
+        "reasoning": 0.18,
+        "efficiency": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 54,
+        "novelty": 87.9,
+        "practical": 50,
+        "credibility": 28
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 59.5,
+      "score_reasons": [
+        "命中主题：预训练与优化、微调与对齐、推理时扩展、压缩与高效推理",
+        "优势：新颖 88、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.51084v1",
+      "title": "Understanding the Principles and Techniques of Efficient LLM Inference",
+      "abstract": "On the same phone, a language model can process a prompt faster on the GPU and generate subsequent tokens faster on the CPU. On a server, batch size offers a way to balance aggregate throughput and responsiveness for individual users. We analyze how computation and memory traffic shape large language model (LLM) inference on CPUs, GPUs, and heterogeneous systems. Our analysis establishes a handoff threshold below which switching processors between prefill and decoding reduces end-to-end latency. For a fixed output length and a handoff delay that grows linearly with prompt length, we identify the range of prompt lengths that favor switching. We further bound the additional latency due to output length prediction errors and characterize when the selected execution strategy remains optimal. To assess the sensitivity of these decisions to throughput uncertainty, we derive a worst-case handoff threshold under bounded variations. Applying this analysis to published measurements across 20 model--device configurations, we find that 19 have a positive handoff threshold under nominal conditions, with 16 retaining a positive threshold under hypothetical throughput variations of $\\pm 5\\%$. We connect these analytical insights to inference techniques including weight representation, compute kernels, memory management, speculative decoding, and scheduling. Comparisons within published studies illustrate the role of numerical precision in processor selection, the influence of kernel design on the benefits of key--value (KV) cache compression, and the ability of chunked prefill to balance first-token and inter-token latency.",
+      "authors": [
+        "Zhenyu Wang",
+        "Shahriar Nirjon"
+      ],
+      "published": "2026-12-31T18:28:11Z",
+      "updated": "2026-12-31T18:28:11Z",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.51084v1",
+      "abs_url": "http://arxiv.org/abs/2612.51084v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.81,
+        "efficiency": 0.18
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 81.0,
+        "quality": 38,
+        "novelty": 84.5,
+        "practical": 63,
+        "credibility": 35
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 63.5,
+      "score_reasons": [
+        "命中主题：推理系统、压缩与高效推理",
+        "优势：新颖 84、匹配 81"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.50929v1",
+      "title": "EviFix: Strategy-Constrained Evidence Reasoning for Automated Vulnerability Repair",
+      "abstract": "In light of automated vulnerability repair (AVR), LLM-based approaches have emerged as a promising direction, yet they remain fundamentally limited: most existing approaches lack structured domain knowledge tailored to security repair, and rely heavily on statically pre-extracted context, limiting their ability to actively exploit repository-level information during reasoning. We present EviFix, a strategy-constrained evidence reasoning framework for AVR that grounds repair decisions in source-anchored facts and a curated strategy space. Taking only a sanitizer crash log and the vulnerable source code as input, EviFix centers on two interlocking components: a strategy database that encodes domain-expert knowledge as a hierarchical mapping from ten security invariants to concrete repair strategies, where each strategy carries a falsifiable applicability condition; and an evidence-exploration agent that actively navigates the codebase over Code Property Graph, with each step directed at confirming or falsifying one such condition, to collect source-anchored facts linking error symptoms to structural root causes. The agent jointly produces a structured evidence package and a set of priority-ranked repair plans. Independent generation agents then instantiate each plan into a candidate patch and validate it through compilation and PoC re-execution. Evaluated on real-world C/C++ vulnerabilities from the Vul4C benchmark, EviFix correctly repairs 82.8% of them, 17.1 percentage points above the strongest baseline. On a contamination-free set of 30 vulnerabilities disclosed after the LLM training cutoff, it correctly repairs 70.0% of them, matching the strongest baseline at about a quarter of its token cost. These results position strategy-constrained evidence reasoning as cost-efficient, targeted repair, and show that it repairs unseen vulnerabilities without relying on memorized patches.",
+      "authors": [
+        "Fujie Zhou",
+        "Yang Wang",
+        "Lyuye Zhang",
+        "Hui Li",
+        "Wei Wang",
+        "Haoye Tian"
+      ],
+      "published": "2026-12-31T17:13:44Z",
+      "updated": "2026-12-31T17:13:44Z",
+      "categories": [
+        "cs.SE",
+        "cs.CR"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.50929v1",
+      "abs_url": "http://arxiv.org/abs/2612.50929v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "reasoning": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 65,
+        "novelty": 86.9,
+        "practical": 36,
+        "credibility": 35
+      },
+      "confidence": 59,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 61.5,
+      "score_reasons": [
+        "命中主题：推理时扩展",
+        "优势：新颖 87、质量 65"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.50908v1",
+      "title": "More Than Meets the Eye: Measuring Logical Reasoning Beyond a Single Accuracy",
+      "abstract": "An increasing number of large language models (LLMs) have achieved high accuracy on existing logical reasoning benchmarks, demonstrating impressive performance. However, producing the correct answer does not necessarily imply that a model can reliably identify and respond to the logical relations underlying a problem. Recent studies have highlighted the limitations of using overall accuracy as the primary measure of logical reasoning ability and have turned to examining models' reasoning behavior. In this work, we introduce ReliLogic, a behavioral reliability evaluation framework based on propositional-logic entailment questions. The framework consists of a Representation Set containing four logically equivalent forms and an Intervention Set constructed through logic-preserving and logic-altering interventions. Beyond final accuracy, ReliLogic evaluates cross-representation reliability, selective logical responsiveness, and instance-level prediction stability, providing a more comprehensive characterization of logical reasoning ability from the perspective of model behavior. We conduct a series of evaluations across 74 language-model configurations and uncover multiple failure modes that are not reflected by accuracy alone.",
+      "authors": [
+        "Xingyi Li",
+        "MarkX Qian",
+        "Yiran Wang",
+        "Junfeng Yan",
+        "Biao Wu",
+        "Yiheng Li",
+        "Jin Jiang",
+        "Wenhao Wang"
+      ],
+      "published": "2026-12-31T17:05:00Z",
+      "updated": "2026-12-31T17:05:00Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.50908v1",
+      "abs_url": "http://arxiv.org/abs/2612.50908v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "reasoning": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 56,
+        "novelty": 86.1,
+        "practical": 27,
+        "credibility": 35
+      },
+      "confidence": 51,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 58.1,
+      "score_reasons": [
+        "命中主题：推理时扩展",
+        "优势：新颖 86、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.50820v1",
+      "title": "LoopDive: Cross-Depth Coupling for Speculative Decoding in Looped Transformers",
+      "abstract": "Looped language models reuse the same layers across depth, allowing a speculative decoder to verify one block while drafting the next. Starting early requires anticipating how many proposals the verifier will accept and which token it will emit next. Guessing this boundary incorrectly wastes the draft, while waiting leaves less time to prepare it. We introduce LoopDive, a speculative decoder built on the observation that a boundary can be hard to predict yet easy to preserve. Many boundaries may be plausible even when their probabilities barely change with depth. LoopDive previews the boundary midway through a verification stage and drafts in the remaining calls. During sampling, it keeps the sampled boundary whenever its probability exceeds a retained uniform height, maximizing uninterrupted agreement across consecutive checks while preserving exact autoregressive sampling. With identical drafter weights and runtime on Huginn, geometric mean speedup over autoregressive sampling rises from $7.32\\times$ for LoopMax to $8.80\\times$ for LoopDive.",
+      "authors": [
+        "Muhan Xiao",
+        "Shijian Li"
+      ],
+      "published": "2026-12-31T16:24:28Z",
+      "updated": "2026-12-31T16:24:28Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.50820v1",
+      "abs_url": "http://arxiv.org/abs/2612.50820v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "reasoning": 0.18,
+        "serving": 0.45
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 45.0,
+        "quality": 39,
+        "novelty": 85.6,
+        "practical": 36,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 47.8,
+      "score_reasons": [
+        "命中主题：推理时扩展、推理系统",
+        "优势：新颖 86、匹配 45"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.50731v1",
+      "title": "PURGE: Extreme MoE Pruning via Joint Reconstruction with Functional Token Weighting",
+      "abstract": "Leading language models increasingly use sparse mixture-of-experts (MoE) architectures, which can shift the bottleneck from computation to memory, and expert pruning can relieve it at a potential cost to accuracy or generalization. We introduce PURGE, a reconstruction-driven method for joint expert selection that accounts for native rerouting and gate renormalization. For each layer, PURGE solves a convex relaxation of a streaming quadratic surrogate that is exact for single and paired deletions and needs only two additional expert evaluations per token, then refines the selection with greedy swaps under native rerouting. The reconstruction objective supports functional token weighting, allowing each token's contribution to depend on its role in the response. Guided by our empirical observations, we exploit this flexibility to balance reconstruction across reasoning and answer tokens and to emphasize reasoning-transition positions. Under extreme pruning, PURGE outperforms the evaluated baselines in mean task retention without retraining.",
+      "authors": [
+        "Ruslan Berdichevsky",
+        "Oded Ovadia",
+        "Elad Ben-Zaken",
+        "Roei Zigelman"
+      ],
+      "published": "2026-12-31T15:43:44Z",
+      "updated": "2026-12-31T15:43:44Z",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.50731v1",
+      "abs_url": "http://arxiv.org/abs/2612.50731v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "pretraining": 0.63,
+        "reasoning": 0.18
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 49,
+        "novelty": 87.1,
+        "practical": 36,
+        "credibility": 35
+      },
+      "confidence": 59,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 57.3,
+      "score_reasons": [
+        "命中主题：预训练与优化、推理时扩展",
+        "优势：新颖 87、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.50590v1",
+      "title": "The Optimizer Behind the Recurrence: Stability-Aware Learning Rates for Test-Time Training",
+      "abstract": "Recent recurrent models, such as TTT and Titans, frame their state update as test-time optimization, achieving strong performance but lacking a theoretical understanding of how their internal optimizer configuration affects model quality. We analyze the convergence of the internal optimizers underlying these models, comparing gradient descent and momentum variants, characterizing how chunk size constrains the stable learning rate range, and revealing a direct connection between optimizer convergence properties and downstream model performance. This enables optimizer-informed architecture design, where model configurations are guided by theoretical stability guarantees rather than empirical search. Imposed on each chunk, these guarantees give the stability-aware step, an internal learning rate computed from the keys of the chunk, which matches or outperforms the best value found by grid search in language modeling, for both optimizers, with and without the decay gate, at every chunk size. We validate these findings on synthetic tasks and language modeling at 370M parameters, showing that the predicted stability landscapes match real pretraining behavior and establishing convergence analysis as a practical tool for designing future TTT-based recurrent models.",
+      "authors": [
+        "Yakov Golovanev",
+        "Anastasiia Chaikova",
+        "Hassan Jbara",
+        "Volker Tresp",
+        "Yunpu Ma"
+      ],
+      "published": "2026-12-31T14:32:41Z",
+      "updated": "2026-12-31T14:32:41Z",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.50590v1",
+      "abs_url": "http://arxiv.org/abs/2612.50590v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "pretraining": 0.81
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 81.0,
+        "quality": 47,
+        "novelty": 88.6,
+        "practical": 18,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 61.8,
+      "score_reasons": [
+        "命中主题：预训练与优化",
+        "优势：新颖 89、匹配 81"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.50500v1",
+      "title": "Moment-Matching Distillation: Which Moments Give Reliable Student Updates?",
+      "abstract": "Which moments on teacher prefixes tell a student how to update? On a finite generation tree, two critics can agree on every fitted value and Bellman residual yet give steps with opposite effects on the same return. We characterize the terminal rewards for which a fixed representation recovers the teacher-student return gap or its derivative. With fixed positive row weights and an exact, unregularized Bellman fit, at most $k+1$ additional frozen features recover the gap and its derivatives along $k$ chosen directions at one policy for every terminal reward, even when the residuals are nonzero. This count is sharp for the prescribed fit and readout. For a known reward family, we choose one student step by minimizing the largest linearized fitted gap. A bound on the true worst gap separates the decrease available to the student from fitting, solver and curvature errors. Over $T$ executed steps with exact models and solves, bounded curvature, a fixed velocity scale, and step size $T^{-1/2}$, the best iterate has at most $O(T^{-1/2})$ further decrease available in its linearized model. This does not imply distribution matching: for all $[0,1]$ terminal rewards the worst gap is total variation, which can stay positive when the student lacks a direction of motion. With fresh trajectories from both policies, we also exhibit a fitted objective that equals direct return matching on every batch. For one unknown reward, we give separate conditions under which preference comparisons certify a return-improving step.",
+      "authors": [
+        "Chen Jia"
+      ],
+      "published": "2026-12-31T13:46:43Z",
+      "updated": "2026-12-31T13:46:43Z",
+      "categories": [
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.50500v1",
+      "abs_url": "http://arxiv.org/abs/2612.50500v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "efficiency": 0.45
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 45.0,
+        "quality": 42,
+        "novelty": 86.5,
+        "practical": 18,
+        "credibility": 28
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 46.1,
+      "score_reasons": [
+        "命中主题：压缩与高效推理",
+        "优势：新颖 86、匹配 45"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.50393v1",
+      "title": "Share the Cache, Rewrite the State: Early-Exit Prefill for Hybrid Linear-Attention LLMs",
+      "abstract": "Hybrid linear-attention models replace most full-attention layers with linear attention to cut decoding KV-cache memory, yet long-context prefill still propagates every prompt token through all layers. Cross-layer cache sharing enables early-exit prefill at an intermediate layer, but existing designs target only full-attention or sparse-attention models. On hybrid linear-attention backbones, directly sharing their recurrent states degrades quality. Full attention has a bilinear readout whose query and output projections can absorb cross-layer KV differences, whereas a linear-attention state is a lossy compression whose discarded information cannot be recovered at readout. We therefore introduce HyBridge, where full-attention layers share the KV cache and linear-attention layers independently rewrite their states. This allows prefill to exit early at the split point while cutting the KV cache in half. We implement this early-exit prefill engine in SGLang, achieving a 1.95x prefill speedup at 1M context and a 1.83x gain in online serving throughput. Across four model scales from 1B to 9B, HyBridge consistently achieves lower language modeling loss than iso-compute baselines, while matching or outperforming them on general and long-context benchmarks, and further scales to a 32B model with consistent loss and downstream gains.",
+      "authors": [
+        "Yunjia Xi",
+        "Di Yin",
+        "Qiang Lin"
+      ],
+      "published": "2026-12-31T12:43:18Z",
+      "updated": "2026-12-31T12:43:18Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.50393v1",
+      "abs_url": "http://arxiv.org/abs/2612.50393v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.36,
+        "efficiency": 0.18
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 36.0,
+        "quality": 90,
+        "novelty": 83.9,
+        "practical": 68,
+        "credibility": 35
+      },
+      "confidence": 67,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 61.0,
+      "score_reasons": [
+        "命中主题：推理系统、压缩与高效推理",
+        "优势：质量 90、新颖 84"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.50345v1",
+      "title": "LLM Reasoning within Hierarchical Task Planning for UAV Teams under Unreliable Communication",
+      "abstract": "Teams of unmanned aerial vehicles (UAVs) often operate in conditions with unreliable communication and semantic information that is difficult to automatically incorporate into a conventional task planner. Existing task planners typically assume complete knowledge of the mission or reliable communication, whereas agents based on large language models (LLMs) plan unreliably and coordinate through verbose natural-language messages. We propose Shared Planning and Reasoning for Teams Across Networks (SPARTAN), a decentralized framework that places LLM reasoning within the hierarchical task planning of each UAV. In SPARTAN, all UAVs use an identical task tree that decomposes the mission into tasks, and each UAV plans its actions from this tree. The LLM fills in the missing information in the tree by estimating the requirements of each task from the operator's brief before launch, and during the mission execution, its fine-tuned version estimates what tasks silent teammates are currently working on (which tasks are \"covered\"). UAVs exchange messages encoded with a codebook derived from the same tree instead of natural language. We evaluate SPARTAN in simulated missions with ten UAVs, long communication outages, and tasks that need one, two, or three UAVs. When each UAV is in contact 20-40% of the time, SPARTAN reduces the mean mission duration by 8.6% compared to a hierarchical task planner (HTP) and by 36.1% compared to an LLM agent. The codebook also reduces the mean message size by 92.9% compared to the LLM agent, from 594 to 42 bits.",
+      "authors": [
+        "Jonah McFadden",
+        "Lianqi Yuan",
+        "Stanislav Ponomarev",
+        "Bishal Thapa",
+        "Christopher Brinton"
+      ],
+      "published": "2026-12-31T12:13:25Z",
+      "updated": "2026-12-31T12:13:25Z",
+      "categories": [
+        "cs.MA",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.50345v1",
+      "abs_url": "http://arxiv.org/abs/2612.50345v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "reasoning": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 63,
+        "novelty": 86.0,
+        "practical": 18,
+        "credibility": 35
+      },
+      "confidence": 43,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 58.9,
+      "score_reasons": [
+        "命中主题：推理时扩展",
+        "优势：新颖 86、匹配 63"
+      ],
+      "summary_zh": null
+    },
+    {
+      "paper_id": "2612.50328v1",
+      "title": "EntroMCU: A Hardware-Algorithm Vision for LLM Inference on Microcontrollers",
+      "abstract": "While small LLMs in the range of 100M-500M parameters have enabled on-device inference using edge GPUs, mobile SoCs, and even Pi-class systems, bare-metal microcontroller-based deployment remains open to this day for all models beyond a trivial size. The challenges include up to 1-2 MB of on-chip SRAM, no external DRAM, single in-order cores, low-power budgets of 10-100 mW, and an autoregressive loop causing a large KV cache and full vocabulary LM-head matmul every step. Deployments of LLMs on MCUs have been published so far only for synthetic children's stories trained with sub-15M-parameter models. In this paper we introduce three specific areas of research leading to deployment of models like Gemma 3 (270M) onto Cortex-M55-class commodity chips. The ideas proposed in this paper cover a ternary GEMM kernel with entropy-encoded weight transport, KV-aware memory management of SRAM/HyperRAM/Flash, and the graph manipulations required in ExecuTorch to put the pieces together.",
+      "authors": [
+        "Arnab Sanyal",
+        "Sandeep P. Chinchali",
+        "Gourav Datta"
+      ],
+      "published": "2026-12-31T12:01:56Z",
+      "updated": "2026-12-31T12:01:56Z",
+      "categories": [
+        "cs.AR",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.50328v1",
+      "abs_url": "http://arxiv.org/abs/2612.50328v1",
+      "source": "arXiv",
+      "venue": null,
+      "code_url": null,
+      "cited_by_count": null,
+      "topic_scores": {
+        "serving": 0.63
+      },
+      "semantic_score": null,
+      "personal_score": null,
+      "score_breakdown": {
+        "relevance": 63.0,
+        "quality": 42,
+        "novelty": 90.8,
+        "practical": 36,
+        "credibility": 35
+      },
+      "confidence": 35,
+      "risk_zh": null,
+      "llm_scores": {},
+      "score": 56.1,
+      "score_reasons": [
+        "命中主题：推理系统",
+        "优势：新颖 91、匹配 63"
+      ],
+      "summary_zh": null
+    },
     {
       "paper_id": "2612.49132v1",
       "title": "The Price of Proof: A Pilot Study of API Cost and Verifier Acceptance in LLM Generation of Formally Verified Code",
